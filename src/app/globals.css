@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from the Figma "design/home-page" frame (1440px desktop).
+ * Every color, font, radius and shadow used on the site comes from here.
+ */
+@theme {
+  /* Colors */
+  --color-brand-700: #0044a2; /* headings */
+  --color-brand-650: #004c99; /* "Established in" */
+  --color-brand-600: #07439d; /* links, CTA button text */
+  --color-brand-500: #276ab5; /* subheadings */
+  --color-ink: #102d50;
+  --color-charcoal: #363636;
+  --color-body: #989898;
+  --color-gray-5: #e5e5ea;
+  --color-cyan: #50d0f8;
+  --color-teal: #00dfbb;
+  --color-sky: #00d2fc;
+  --color-surface: #f1f7fb;
+  --color-footer: #082a59;
+  --color-footer-text: #c9dbee;
+  --color-footer-muted: #9cb5d0;
+  --color-hero-text: #fefefe;
+  --color-hero-subtitle: #ddfbf7;
+  --color-hero-gradient-from: #c8e6ff;
+  --color-hero-gradient-to: #2eeed9;
+
+  /* Fonts */
+  --font-sans: var(--font-helixa-face), ui-sans-serif, system-ui, sans-serif;
+  --font-helixa: var(--font-helixa-face), ui-sans-serif, system-ui, sans-serif;
+  --font-helixa-book: var(--font-helixa-book-face), var(--font-helixa-face), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter-face), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (size / line height) */
+  --text-hero: 60px;
+  --text-hero--line-height: 1.2;
+  --text-hero-sub: 28px;
+  --text-hero-sub--line-height: 1.2143;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 58px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 48px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 42px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 38px;
+  --text-xl: 20px;
+  --text-xl--line-height: 32px;
+  --text-lg: 18px;
+  --text-lg--line-height: normal;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-xs: 12px;
+  --text-xs--line-height: normal;
+
+  /* Layout */
+  --container-frame: 1440px;
+  --container-about: 1029px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Shadows */
+  --shadow-float: 0 0 2px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 16px 40px -12px rgba(8, 42, 89, 0.25);
+
+  /* Gradients */
+  --gradient-header: linear-gradient(90deg, #0044a2 22.115%, #00d2fc 70.192%, #00dfbb 100%);
+  --gradient-cta: linear-gradient(102.43deg, #0044a2 0.79%, #1264a3 33.22%, #2094c1 62.32%, #00dfbb 100%);
+  --gradient-hero-overlay: linear-gradient(180deg, rgba(0, 68, 162, 0.1) 0%, rgba(0, 150, 196, 0.1) 56.731%, rgba(0, 223, 187, 0.1) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.8) 100%);
+  --gradient-hero-title: linear-gradient(90deg, #c8e6ff 13.393%, #2eeed9 87.052%);
+  --gradient-card-fade: linear-gradient(0deg, #ffffff 22.6%, rgba(255, 255, 255, 0) 50%);
+
+  /* Motion: one duration and easing for the whole site */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --default-transition-duration: 250ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Map route arcs (from the "Jakarta Connections" artifact) */
+.map-arc {
+  fill: none;
+  stroke-width: 8.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: map-arc-draw 3.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes map-arc-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .map-arc {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
