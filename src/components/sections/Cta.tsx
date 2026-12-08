@@ -1,11 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import { AppLink as Link } from "@/components/ui/AppLink";
 import { Reveal } from "@/components/motion/Reveal";
-import { links } from "@/lib/site";
+import { localeHref, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/getDictionary";
+import { routes } from "@/lib/site";
 
-export function Cta() {
+export function Cta({ lang, dict }: { lang: Locale; dict: Dictionary["cta"] }) {
   return (
-    <section id="contact" aria-labelledby="cta-title" className="relative isolate overflow-hidden bg-(image:--gradient-cta)">
+    <section aria-labelledby="cta-title" className="relative isolate overflow-hidden bg-(image:--gradient-cta)">
       <div
         aria-hidden
         className="pointer-events-none absolute -z-10 h-[913px] w-[1030px] left-[calc(50%-186px)] top-[-285px] max-md:left-[10%] max-md:top-[-120px]"
@@ -15,18 +17,18 @@ export function Cta() {
 
       <Reveal className="mx-auto flex max-w-frame flex-col items-start gap-10 px-5 py-20 md:flex-row md:items-center md:justify-between md:px-10 lg:h-[372px] lg:px-20 lg:py-0">
         <div className="flex max-w-[1027px] flex-col gap-4 font-bold">
-          <p className="text-base text-cyan">LET’S TALK COLOR</p>
-          <h2 id="cta-title" className="text-[28px] leading-9 text-white md:text-4xl md:leading-12">
-            Your next idea starts
+          <p className="text-base text-cyan">{dict.eyebrow}</p>
+          <h2 id="cta-title" className="text-[28px] leading-9 text-white md:text-4xl md:leading-12 lg:text-5xl lg:leading-[58px]">
+            {dict.headlineLine1}
             <br />
-            with a conversation.
+            {dict.headlineLine2}
           </h2>
         </div>
         <Link
-          href={links.contact}
+          href={localeHref(lang, routes.contact)}
           className="group flex h-[50px] shrink-0 items-center gap-3 rounded-sm bg-white px-[22px] font-inter font-semibold text-lg text-brand-600 transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-8px_rgba(8,42,89,0.45)]"
         >
-          Contact us
+          {dict.button}
           <Image
             src="/icons/arrow-up-right-22.svg"
             alt=""
