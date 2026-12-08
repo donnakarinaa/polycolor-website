@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { localeHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
-import { COMPANY_PROFILE_PDF_URL, routes } from "@/lib/site";
+import { routes } from "@/lib/site";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 type NavbarProps = { lang: Locale; dict: Dictionary };
@@ -26,44 +26,15 @@ function Chevron({ open = false, className = "" }: { open?: boolean; className?:
   );
 }
 
-/** White "Download Company Profile" button. Opens the Drive download in a new tab. */
-function DownloadButton({
-  dict,
-  className = "",
-  full = false,
-  onClick,
-}: {
-  dict: Dictionary["nav"];
-  className?: string;
-  /** Always show the full label (the desktop bar uses the short one below 1280px). */
-  full?: boolean;
-  onClick?: () => void;
-}) {
-  return (
-    <a
-      href={COMPANY_PROFILE_PDF_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={dict.downloadProfileLabel}
-      onClick={onClick}
-      className={`group items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-white px-4 font-inter font-semibold text-[15px] text-brand-600 transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-8px_rgba(8,42,89,0.45)] ${className}`}
-    >
-      <span
-        aria-hidden
-        className="size-5 shrink-0 bg-current transition-transform group-hover:translate-y-0.5"
-        style={{ mask: "url(/icons/download.svg) center / contain no-repeat", WebkitMask: "url(/icons/download.svg) center / contain no-repeat" }}
-      />
-      {full ? (
-        <span>{dict.downloadProfile}</span>
-      ) : (
-        <>
-          <span className="xl:hidden">{dict.downloadProfileShort}</span>
-          <span className="hidden xl:inline">{dict.downloadProfile}</span>
-        </>
-      )}
-    </a>
-  );
-}
+/**
+ * Desktop scroll behaviour (md and up). The bar hides when the page scrolls in
+ * this direction and shows again in the other one. Mobile keeps the bar fixed.
+ */
+const HIDE_WHEN_SCROLLING: "up" | "down" = "up";
+/** Pixels the page must move in one direction before the bar toggles (stops flicker). */
+const SCROLL_THRESHOLD = 12;
+/** Near the top of the page the bar always stays visible. */
+const TOP_OFFSET = 82;
 
 export function Navbar({ lang, dict }: NavbarProps) {
   const nav = dict.nav;
@@ -71,6 +42,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const productsRef = useRef<HTMLLIElement>(null);
 
   const href = (path: string) => localeHref(lang, path);
@@ -109,10 +81,53 @@ export function Navbar({ lang, dict }: NavbarProps) {
     };
   }, []);
 
+  // Show/hide on scroll for md and up. Direction changes are only counted once the
+  // page has moved SCROLL_THRESHOLD px, and the bar always shows near the top.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    let lastY = window.scrollY;
+    let anchorY = lastY;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      if (!desktop.matches || y <= TOP_OFFSET) {
+        setHidden(false);
+        anchorY = lastY = y;
+        return;
+      }
+      const direction = y > lastY ? "down" : y < lastY ? "up" : null;
+      const previous = lastY > anchorY ? "down" : lastY < anchorY ? "up" : null;
+      if (direction && previous && direction !== previous) anchorY = lastY; // direction changed
+      lastY = y;
+      if (Math.abs(y - anchorY) < SCROLL_THRESHOLD || !direction) return;
+      setHidden(direction === HIDE_WHEN_SCROLLING);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    desktop.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      desktop.removeEventListener("change", update);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  // Keep the bar in view while one of its menus is open.
+  const barHidden = hidden && !mobileOpen && !productsOpen;
+
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-(image:--gradient-header)">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 bg-(image:--gradient-header) transition-transform duration-300 ease-brand motion-reduce:transition-none ${
+        barHidden ? "md:-translate-y-full" : ""
+      }`}
+    >
       <nav aria-label={nav.label} className="mx-auto flex max-w-frame items-center justify-between gap-4 px-5 py-3 md:px-8">
         <Link href={href(routes.home)} className="relative block h-[58px] w-[55px] shrink-0" aria-label={dict.common.homeLabel}>
           <Image src="/images/logo-mark.png" alt={dict.common.logoAlt} fill sizes="55px" preload className="object-cover" />
@@ -194,7 +209,6 @@ export function Navbar({ lang, dict }: NavbarProps) {
 
         <div className="flex items-center gap-1 lg:gap-3">
           <LanguageSwitcher lang={lang} dict={dict.language} />
-          <DownloadButton dict={nav} className="hidden h-10 lg:flex" />
 
           <button
             type="button"
@@ -283,9 +297,6 @@ export function Navbar({ lang, dict }: NavbarProps) {
             ),
           )}
         </ul>
-        <div className="px-5 pb-5 md:px-8">
-          <DownloadButton dict={nav} full onClick={closeMobile} className="flex h-12 w-full sm:w-auto" />
-        </div>
       </div>
     </header>
   );

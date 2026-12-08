@@ -18,10 +18,7 @@
     "productsMenuToggle": "Show product pages",
     "productsMenuLabel": "Product pages",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "downloadProfile": "Download Company Profile",
-    "downloadProfileShort": "Company Profile",
-    "downloadProfileLabel": "Download Company Profile (PDF, opens in a new tab)"
+    "closeMenu": "Close menu"
   },
   "language": {
     "label": "Language",

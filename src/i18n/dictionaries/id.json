@@ -18,10 +18,7 @@
     "productsMenuToggle": "Tampilkan halaman produk",
     "productsMenuLabel": "Halaman produk",
     "openMenu": "Buka menu",
-    "closeMenu": "Tutup menu",
-    "downloadProfile": "Unduh Profil Perusahaan",
-    "downloadProfileShort": "Profil Perusahaan",
-    "downloadProfileLabel": "Unduh Profil Perusahaan (PDF, terbuka di tab baru)"
+    "closeMenu": "Tutup menu"
   },
   "language": {
     "label": "Bahasa",
