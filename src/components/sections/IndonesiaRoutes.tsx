@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { format } from "@/i18n/getDictionary";
 
 /*
  * Map and animated routes from the "Jakarta Connections" artifact.
@@ -58,14 +59,13 @@ const routes = cities.map((city, i) => {
   };
 });
 
-export function IndonesiaRoutes() {
+/** altTemplate takes {count} and {cities}. */
+export function IndonesiaRoutes({ altTemplate }: { altTemplate: string }) {
   return (
     <figure className="relative aspect-[5020/1857] w-full">
       <Image
         src="/images/indonesia-map.png"
-        alt={`Map of Indonesia showing Polycolor distribution routes from Jakarta to ${cities.length} cities, including ${cities
-          .map((c) => c.name)
-          .join(", ")}.`}
+        alt={format(altTemplate, { count: cities.length, cities: cities.map((c) => c.name).join(", ") })}
         fill
         sizes="(min-width: 1440px) 1320px, 100vw"
         className="object-contain"

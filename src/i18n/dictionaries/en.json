@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Polycolor | Your partner in mastering plastics",
+    "description": "PT Polycolor Prima Perkasa is a leading Indonesian provider of vibrant, high quality plastic colorant solutions: masterbatch, powder colorants and plastic additives."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "homeLabel": "Polycolor home",
+    "logoAlt": "Polycolor"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "about": "About Us",
+    "products": "Our Products",
+    "careers": "Careers",
+    "contact": "Contact Us",
+    "productsMenuToggle": "Show product pages",
+    "productsMenuLabel": "Product pages",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "downloadProfile": "Download Company Profile",
+    "downloadProfileShort": "Company Profile",
+    "downloadProfileLabel": "Download Company Profile (PDF, opens in a new tab)"
+  },
+  "language": {
+    "label": "Language",
+    "current": "Language: English. Change language",
+    "en": "English",
+    "id": "Bahasa Indonesia"
+  },
+  "productNames": {
+    "polymaster": { "name": "Polymaster", "category": "Masterbatch" },
+    "polydry": { "name": "Polydry", "category": "Powder" },
+    "polyadd": { "name": "Polyadd", "category": "Additives" }
+  },
+  "hero": {
+    "titleLine1": "Your partner in",
+    "titleLine2": "mastering plastics",
+    "subtitle": "Leading Indonesian provider of vibrant, high quality plastic colorant solutions",
+    "products": "Our Products",
+    "companyProfile": "Company Profile",
+    "companyProfileLabel": "Download Company Profile (PDF, opens in a new tab)"
+  },
+  "about": {
+    "videoTitle": "PT Polycolor Prima Perkasa company profile video",
+    "playVideo": "Play company profile video",
+    "establishedLabel": "Established in",
+    "establishedDate": "May 20, 2006",
+    "experience": "Over 25 years of combined industry experience",
+    "isoAlt": "ISO 9001:2015 certified",
+    "halalAlt": "Halal certified",
+    "title": "PT Polycolor Prima Perkasa",
+    "lead": "Is a leading Indonesian provider of vibrant, high quality plastic colorant solutions",
+    "body": "We specialize in high-quality plastic colorants that enhance products across diverse Indonesian industries. Our commitment to quality is reflected in our ISO 9001:2015 and halal certification, a globally recognized standard for quality management, ensuring that we meet and exceed customer expectations with every product."
+  },
+  "products": {
+    "eyebrow": "OUR PRODUCTS",
+    "title": "Three ways to bring color to life.",
+    "viewAll": "View all products",
+    "discoverMore": "Discover more",
+    "discoverMoreLabel": "Discover more about {name}",
+    "items": {
+      "polymaster": "A masterbatch available in round and cylindrical cuts, processed through cutting-edge extruders and mesh systems to ensure the highest quality.",
+      "polydry": "A fine powder formulation that delivers vibrant, consistent color with excellent dispersion across a wide range of resins.",
+      "polyadd": "A high-performance plastic additive that enhances the functionality of plastics beyond aesthetics, adding specific properties such as antistatic capabilities."
+    }
+  },
+  "map": {
+    "title": "Powering plastic colors across Indonesia",
+    "subtitle": "Polycolor distributes color and additive solutions to industries nationwide",
+    "alt": "Map of Indonesia showing Polycolor distribution routes from Jakarta to {count} cities: {cities}."
+  },
+  "cta": {
+    "eyebrow": "LET’S TALK COLOR",
+    "headlineLine1": "Your next idea starts",
+    "headlineLine2": "with a conversation.",
+    "button": "Contact us"
+  },
+  "footer": {
+    "tagline": "Integrity, Honesty, and Reliability.",
+    "explore": "EXPLORE",
+    "products": "PRODUCTS",
+    "getInTouch": "GET IN TOUCH",
+    "homepage": "Homepage",
+    "about": "About Us",
+    "careers": "Careers",
+    "phone": "Phone",
+    "copyright": "© POLYCOLOR. All rights reserved.",
+    "slogan": "Coloring possibilities.",
+    "whatsapp": "WhatsApp",
+    "wechat": "WeChat",
+    "email": "Email"
+  },
+  "chat": {
+    "whatsapp": "Chat with us on WhatsApp",
+    "wechat": "Chat with us on WeChat",
+    "wechatIdLabel": "Add us on WeChat",
+    "wechatHint": "Search this ID in WeChat to start a chat.",
+    "copy": "Copy ID",
+    "copied": "Copied!",
+    "close": "Close"
+  }
+}

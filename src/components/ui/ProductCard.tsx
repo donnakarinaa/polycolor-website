@@ -1,53 +1,64 @@
 import Image from "next/image";
-import Link from "next/link";
+import { AppLink as Link } from "@/components/ui/AppLink";
 
 export type ProductImage = {
   src: string;
-  /** Position and size of the image box as a % of the card, taken from the Figma crop. */
-  box: { left: string; top: string; width: string; height: string };
-  position?: string;
+  /**
+   * Position and size of the photo inside the 258px image area, as a % of that
+   * area, taken from the Figma crop. Omit to fill the area with object-cover.
+   */
+  box?: { left: string; top: string; width: string; height: string };
 };
 
 type ProductCardProps = {
   name: string;
-  number: string;
+  category: string;
+  description: string;
   href: string;
+  linkLabel: string;
+  linkAriaLabel: string;
   image: ProductImage;
-  nameColor: "ink" | "charcoal";
 };
 
-export function ProductCard({ name, number, href, image, nameColor }: ProductCardProps) {
+/** Figma "Product card": photo on top, name, description and a "Discover more" link. */
+export function ProductCard({ name, category, description, href, linkLabel, linkAriaLabel, image }: ProductCardProps) {
   return (
-    <article className="group relative flex h-[500px] flex-col justify-end overflow-hidden rounded-lg bg-white transition-[translate,box-shadow] hover:-translate-y-1 hover:shadow-card-hover focus-within:-translate-y-1 focus-within:shadow-card-hover">
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute transition-transform duration-300 group-hover:scale-[1.03]" style={image.box}>
-          <Image
-            src={image.src}
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 640px, (min-width: 768px) 50vw, 100vw"
-            className={image.position ?? "object-cover"}
-          />
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg bg-white transition-[translate,box-shadow] hover:-translate-y-1 hover:shadow-card-hover focus-within:-translate-y-1 focus-within:shadow-card-hover">
+      <div aria-hidden className="relative h-[220px] shrink-0 overflow-hidden rounded-t-lg sm:h-[258px]">
+        <div className="absolute inset-0 transition-transform duration-300 group-hover:scale-[1.04]">
+          {image.box ? (
+            <div className="absolute" style={image.box}>
+              <Image src={image.src} alt="" fill sizes="(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw" />
+            </div>
+          ) : (
+            <Image
+              src={image.src}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          )}
         </div>
-        <div className="absolute inset-0 bg-(image:--gradient-card-fade)" />
       </div>
 
-      <div className="relative flex flex-col gap-4 p-7">
-        <h3 className="flex items-start gap-2 font-bold">
-          <span className={`text-3xl ${nameColor === "ink" ? "text-ink" : "text-charcoal"}`}>{name}</span>
-          <span className="text-base text-ink">{number}</span>
+      <div className="flex flex-1 flex-col items-start gap-3 p-7">
+        <h3 className="flex flex-col">
+          <span className="font-black text-2xl uppercase text-ink">{name}</span>
+          <span className="sr-only"> – {category}</span>
         </h3>
+        <p className="font-helixa-book text-base text-slate">{description}</p>
         <Link
           href={href}
-          aria-label={`Discover more about ${name}`}
-          className="flex items-center gap-1 font-bold text-sm text-brand-600 after:absolute after:inset-0 after:content-['']"
+          aria-label={linkAriaLabel}
+          className="mt-auto flex items-center gap-1 font-black text-lg leading-[30px] text-brand-600 after:absolute after:inset-0 after:content-['']"
         >
-          <span className="underline-offset-4 group-hover:underline">Discover more</span>
+          <span className="link-underline">{linkLabel}</span>
           <Image
-            src="/icons/arrow-up-right-18.svg"
+            src="/icons/chevron-diagonal-32.svg"
             alt=""
-            width={18}
-            height={18}
+            width={32}
+            height={32}
             unoptimized
             className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           />

@@ -11,6 +11,7 @@
   --color-brand-600: #07439d; /* links, CTA button text */
   --color-brand-500: #276ab5; /* subheadings */
   --color-ink: #102d50;
+  --color-slate: #60758a; /* product card descriptions */
   --color-charcoal: #363636;
   --color-body: #989898;
   --color-gray-5: #e5e5ea;
@@ -69,6 +70,8 @@
   /* Shadows */
   --shadow-float: 0 0 2px rgba(0, 0, 0, 0.25);
   --shadow-card-hover: 0 16px 40px -12px rgba(8, 42, 89, 0.25);
+  --shadow-section-inset: inset 0 4px 4px 0 rgba(165, 165, 165, 0.25);
+  --shadow-menu: 0 18px 40px -12px rgba(8, 42, 89, 0.35);
 
   /* Gradients */
   --gradient-header: linear-gradient(90deg, #0044a2 22.115%, #00d2fc 70.192%, #00dfbb 100%);
@@ -99,6 +102,37 @@ body {
   outline: 2px solid var(--color-cyan);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/*
+ * Hover underline for navigation links: a 2px bar that grows from the center.
+ * Used on the navbar, its dropdown, the mobile menu and the language menu.
+ * Shows on hover, keyboard focus, tap (:active) and for the current page.
+ */
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 250ms var(--ease-brand);
+}
+
+:is(a, button):hover > .link-underline::after,
+:is(a, button):focus-visible > .link-underline::after,
+:is(a, button):active > .link-underline::after,
+[aria-current="page"] > .link-underline::after {
+  transform: scaleX(1);
 }
 
 /* Map route arcs (from the "Jakarta Connections" artifact) */

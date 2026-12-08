@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "title": "Polycolor | Mitra Anda menuju keunggulan plastik",
+    "description": "PT Polycolor Prima Perkasa adalah penyedia solusi pewarna plastik terkemuka di Indonesia: masterbatch, pewarna bubuk, dan aditif plastik dengan warna cerah dan kualitas tinggi."
+  },
+  "common": {
+    "skipToContent": "Langsung ke konten",
+    "homeLabel": "Beranda Polycolor",
+    "logoAlt": "Polycolor"
+  },
+  "nav": {
+    "label": "Utama",
+    "home": "Beranda",
+    "about": "Tentang Kami",
+    "products": "Produk Kami",
+    "careers": "Karier",
+    "contact": "Hubungi Kami",
+    "productsMenuToggle": "Tampilkan halaman produk",
+    "productsMenuLabel": "Halaman produk",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "downloadProfile": "Unduh Profil Perusahaan",
+    "downloadProfileShort": "Profil Perusahaan",
+    "downloadProfileLabel": "Unduh Profil Perusahaan (PDF, terbuka di tab baru)"
+  },
+  "language": {
+    "label": "Bahasa",
+    "current": "Bahasa: Indonesia. Ganti bahasa",
+    "en": "English",
+    "id": "Bahasa Indonesia"
+  },
+  "productNames": {
+    "polymaster": { "name": "Polymaster", "category": "Masterbatch" },
+    "polydry": { "name": "Polydry", "category": "Pewarna Bubuk" },
+    "polyadd": { "name": "Polyadd", "category": "Aditif Plastik" }
+  },
+  "hero": {
+    "titleLine1": "Mitra Anda menuju",
+    "titleLine2": "keunggulan plastik",
+    "subtitle": "Penyedia solusi pewarna plastik terkemuka di Indonesia, dengan warna cerah dan kualitas tinggi",
+    "products": "Produk Kami",
+    "companyProfile": "Profil Perusahaan",
+    "companyProfileLabel": "Unduh Profil Perusahaan (PDF, terbuka di tab baru)"
+  },
+  "about": {
+    "videoTitle": "Video profil PT Polycolor Prima Perkasa",
+    "playVideo": "Putar video profil perusahaan",
+    "establishedLabel": "Berdiri sejak",
+    "establishedDate": "20 Mei 2006",
+    "experience": "Lebih dari 25 tahun pengalaman gabungan di industri",
+    "isoAlt": "Bersertifikat ISO 9001:2015",
+    "halalAlt": "Bersertifikat halal",
+    "title": "PT Polycolor Prima Perkasa",
+    "lead": "Penyedia solusi pewarna plastik terkemuka di Indonesia, dengan warna cerah dan kualitas tinggi",
+    "body": "Kami berfokus pada pewarna plastik berkualitas tinggi yang meningkatkan nilai produk di berbagai sektor industri di Indonesia. Komitmen kami terhadap mutu dibuktikan melalui sertifikasi ISO 9001:2015, standar sistem manajemen mutu yang diakui secara global, serta sertifikasi halal. Dengan begitu, setiap produk kami mampu memenuhi, bahkan melampaui, harapan pelanggan."
+  },
+  "products": {
+    "eyebrow": "PRODUK KAMI",
+    "title": "Tiga cara menghidupkan warna.",
+    "viewAll": "Lihat semua produk",
+    "discoverMore": "Selengkapnya",
+    "discoverMoreLabel": "Selengkapnya tentang {name}",
+    "items": {
+      "polymaster": "Masterbatch dalam bentuk potongan bulat dan silinder, diproses menggunakan ekstruder dan sistem mesh mutakhir untuk menjamin kualitas terbaik.",
+      "polydry": "Pewarna berbentuk bubuk halus yang menghasilkan warna cerah dan konsisten, dengan dispersi yang sangat baik pada berbagai jenis resin.",
+      "polyadd": "Aditif plastik berperforma tinggi yang meningkatkan fungsi plastik melampaui estetika, dengan menambahkan sifat khusus seperti kemampuan antistatis."
+    }
+  },
+  "map": {
+    "title": "Menghadirkan warna plastik ke seluruh Indonesia",
+    "subtitle": "Polycolor mendistribusikan solusi pewarna dan aditif untuk berbagai industri di seluruh Nusantara",
+    "alt": "Peta Indonesia yang menunjukkan jalur distribusi Polycolor dari Jakarta ke {count} kota: {cities}."
+  },
+  "cta": {
+    "eyebrow": "MARI BICARAKAN WARNA",
+    "headlineLine1": "Ide Anda berikutnya",
+    "headlineLine2": "berawal dari percakapan.",
+    "button": "Hubungi kami"
+  },
+  "footer": {
+    "tagline": "Integritas, Kejujuran, dan Keandalan.",
+    "explore": "JELAJAHI",
+    "products": "PRODUK",
+    "getInTouch": "HUBUNGI KAMI",
+    "homepage": "Beranda",
+    "about": "Tentang Kami",
+    "careers": "Karier",
+    "phone": "Telepon",
+    "copyright": "© POLYCOLOR. Hak cipta dilindungi undang-undang.",
+    "slogan": "Mewarnai setiap kemungkinan.",
+    "whatsapp": "WhatsApp",
+    "wechat": "WeChat",
+    "email": "Email"
+  },
+  "chat": {
+    "whatsapp": "Chat dengan kami via WhatsApp",
+    "wechat": "Chat dengan kami via WeChat",
+    "wechatIdLabel": "Tambahkan kami di WeChat",
+    "wechatHint": "Cari ID ini di WeChat untuk memulai percakapan.",
+    "copy": "Salin ID",
+    "copied": "Tersalin!",
+    "close": "Tutup"
+  }
+}
