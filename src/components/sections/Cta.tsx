@@ -5,7 +5,14 @@ import { localeHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
 import { routes } from "@/lib/site";
 
-export function Cta({ lang, dict }: { lang: Locale; dict: Dictionary["cta"] }) {
+type CtaProps = {
+  lang: Locale;
+  dict: Dictionary["cta"];
+  /** Where the button goes. Defaults to the Contact Us page; the Contact page itself points it at its form. */
+  href?: string;
+};
+
+export function Cta({ lang, dict, href }: CtaProps) {
   return (
     <section aria-labelledby="cta-title" className="relative isolate overflow-hidden bg-(image:--gradient-cta)">
       <div
@@ -25,7 +32,7 @@ export function Cta({ lang, dict }: { lang: Locale; dict: Dictionary["cta"] }) {
           </h2>
         </div>
         <Link
-          href={localeHref(lang, routes.contact)}
+          href={href ?? localeHref(lang, routes.contact)}
           className="group flex h-[50px] shrink-0 items-center gap-3 rounded-sm bg-white px-[22px] font-inter font-semibold text-lg text-brand-600 transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-8px_rgba(8,42,89,0.45)]"
         >
           {dict.button}

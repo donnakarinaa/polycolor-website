@@ -101,6 +101,11 @@ body {
   border-radius: 4px;
 }
 
+/* Form fields draw their own focus ring (see ContactForm), so they skip the global outline. */
+:is(input, select, textarea):focus-visible {
+  outline: none;
+}
+
 /*
  * Hover underline for navigation links: a 2px bar that grows from the center.
  * Used on the navbar, its dropdown, the mobile menu and the language menu.
