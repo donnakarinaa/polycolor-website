@@ -22,7 +22,7 @@ export const heroVideos = {
   home: { src: "/videos/hero.mp4", poster: "/images/hero-poster.jpg" },
   about: { src: undefined, poster: undefined },
   products: { src: "/videos/products-hero.mp4", poster: "/images/products/products-hero-poster.jpg" },
-  careers: { src: undefined, poster: undefined },
+  careers: { src: "/videos/careers-hero.mp4", poster: "/images/careers-hero-poster.jpg" },
   contact: { src: "/videos/contact-hero.mp4", poster: "/images/contact-hero-poster.jpg" },
 } satisfies Record<string, HeroVideoSource>;
 
