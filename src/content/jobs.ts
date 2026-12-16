@@ -39,18 +39,19 @@ const en: Job[] = [
       "Join our finance team in Cikarang and keep Polycolor’s tax and financial reporting accurate, compliant and on time.",
     ],
     responsibilities: [
-      "Prepare and review monthly, quarterly and annual tax filings, including PPh and PPN.",
       "Manage withholding tax calculations and e-Faktur processing in line with regulations.",
       "Coordinate tax audits and respond to inquiries from the Directorate General of Taxes.",
       "Support month-end closing and prepare financial statements for management review.",
       "Monitor changes in tax regulations and recommend improvements to company processes.",
+      "Prepare and review monthly, quarterly, and annual tax filings, including PPh and PPN.",
     ],
     requirements: [
-      "Minimum 3 years of experience in tax, finance or accounting.",
-      "Bachelor’s degree in Accounting, Finance or a related field.",
+      "Minimum 3 years of experience in tax, finance, or accounting.",
+      "Bachelor’s degree in Accounting, Finance, or a related field.",
       "Solid understanding of Indonesian tax laws and regulations.",
       "Proficient in Microsoft Excel and accounting software such as SAP or Accurate.",
       "Fluent in English and Bahasa Indonesia, both spoken and written.",
+      "Detail-oriented, organized, and able to meet tight deadlines.",
     ],
   },
   {

@@ -1,16 +1,17 @@
 "use server";
 
-import { hasLocale } from "@/i18n/config";
 import { getJob } from "@/content/jobs";
+import { hasLocale } from "@/i18n/config";
+import { fileFields, validateApplication, type ApplicationField } from "@/lib/application";
 import { deliverApplication } from "@/lib/delivery";
-import { checkCv, checkText, compact, text, type FormState } from "@/lib/forms";
+import { text, type FormState } from "@/lib/forms";
 
-export type ApplicationField = "name" | "email" | "phone" | "link" | "coverLetter" | "cv" | "consent";
 export type ApplicationState = FormState<ApplicationField>;
 
-/** Job application form with CV upload. Public endpoint: validates every field again on the server. */
+/** Job application form with file uploads. Public endpoint: validates every field again on the server. */
 export async function submitApplication(prev: ApplicationState, data: FormData): Promise<ApplicationState> {
   const attempt = (prev.attempt ?? 0) + 1;
+  // Honeypot: people never fill this field, simple bots do.
   if (text(data, "website")) return { status: "success", attempt };
 
   const locale = text(data, "locale");
@@ -18,29 +19,27 @@ export async function submitApplication(prev: ApplicationState, data: FormData):
   const job = getJob(lang, text(data, "job"));
   if (!job) return { status: "error", attempt };
 
-  const values = {
-    name: text(data, "name"),
-    email: text(data, "email"),
-    phone: text(data, "phone"),
-    link: text(data, "link"),
-    coverLetter: text(data, "coverLetter"),
-  };
-  const cv = data.get("cv");
-
-  const errors = compact<ApplicationField>({
-    name: checkText(values.name, { required: true, max: 120 }),
-    email: checkText(values.email, { required: true, max: 200, kind: "email" }),
-    phone: checkText(values.phone, { required: true, max: 30, kind: "phone" }),
-    link: checkText(values.link, { max: 300, kind: "url" }),
-    coverLetter: checkText(values.coverLetter, { max: 5000 }),
-    cv: checkCv(cv),
-    consent: data.get("consent") ? undefined : "consent",
-  });
-
+  const { values, errors } = validateApplication(data);
   if (Object.keys(errors).length > 0) return { status: "error", errors, values, attempt };
 
+  const files = Object.fromEntries(
+    fileFields.map((key) => {
+      const file = data.get(key);
+      return [key, file instanceof File && file.size > 0 ? file : undefined];
+    }),
+  ) as Record<(typeof fileFields)[number], File | undefined>;
+
   try {
-    await deliverApplication({ ...values, cv: cv as File, jobSlug: job.slug, jobTitle: job.title, locale: lang });
+    await deliverApplication({
+      ...values,
+      resume: files.resume!,
+      photo: files.photo!,
+      portfolio: files.portfolio,
+      certificate: files.certificate,
+      jobSlug: job.slug,
+      jobTitle: job.title,
+      locale: lang,
+    });
   } catch (error) {
     console.error("[application] delivery failed", error);
     return { status: "error", values, attempt };

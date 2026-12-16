@@ -18,11 +18,21 @@ export type JobApplication = {
   jobSlug: string;
   jobTitle: string;
   name: string;
-  email: string;
+  gender: string;
+  /** YYYY-MM-DD */
+  birthdate: string;
   phone: string;
-  link: string;
-  coverLetter: string;
-  cv: File;
+  email: string;
+  address: string;
+  degree: string;
+  study: string;
+  employmentStatus: string;
+  experience: string;
+  skills: string;
+  resume: File;
+  photo: File;
+  portfolio?: File;
+  certificate?: File;
   locale: string;
 };
 
@@ -32,7 +42,16 @@ export async function deliverInquiry(inquiry: Inquiry) {
 }
 
 export async function deliverApplication(application: JobApplication) {
-  // TODO: send to the HR inbox / applicant tracking system, with the CV attached.
-  const { cv, coverLetter, ...rest } = application;
-  console.info("[application]", { ...rest, coverLetter: `${coverLetter.length} chars`, cv: `${cv.name} (${cv.size} bytes)` });
+  // TODO: send to the HR inbox / applicant tracking system, with the files attached.
+  // Logs no personal details, only what arrived.
+  const { resume, photo, portfolio, certificate, jobSlug, locale } = application;
+  const describe = (file?: File) => (file ? `${file.name} (${file.size} bytes)` : "none");
+  console.info("[application]", {
+    jobSlug,
+    locale,
+    resume: describe(resume),
+    photo: describe(photo),
+    portfolio: describe(portfolio),
+    certificate: describe(certificate),
+  });
 }

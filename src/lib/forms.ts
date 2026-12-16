@@ -8,8 +8,11 @@ export type FieldError =
   | "url"
   | "tooLong"
   | "fileRequired"
-  | "fileType"
+  | "filePdf"
+  | "fileImage"
   | "fileSize"
+  | "date"
+  | "choice"
   | "consent";
 
 export type FormState<F extends string> = {
@@ -40,22 +43,6 @@ export function checkText(value: string, { required = false, max = 200, kind }: 
       return "url";
     }
   }
-  return undefined;
-}
-
-export const CV_MAX_BYTES = 5 * 1024 * 1024;
-export const CV_TYPES = [
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-];
-export const CV_ACCEPT = ".pdf,.doc,.docx";
-
-export function checkCv(file: FormDataEntryValue | null): FieldError | undefined {
-  if (!(file instanceof File) || file.size === 0) return "fileRequired";
-  const extOk = /\.(pdf|docx?)$/i.test(file.name);
-  if (!extOk || (file.type && !CV_TYPES.includes(file.type))) return "fileType";
-  if (file.size > CV_MAX_BYTES) return "fileSize";
   return undefined;
 }
 

@@ -122,10 +122,13 @@
       "phone": "Enter a valid phone number.",
       "url": "Enter a valid link starting with https://",
       "tooLong": "This is too long.",
-      "fileRequired": "Attach your CV.",
-      "fileType": "Upload a PDF, DOC or DOCX file.",
+      "fileRequired": "Please attach this file.",
       "fileSize": "The file must be 5 MB or smaller.",
-      "consent": "Please confirm to continue."
+      "consent": "Please agree before submitting.",
+      "filePdf": "Upload a PDF file.",
+      "fileImage": "Upload a PNG or JPG image.",
+      "date": "Enter a valid date of birth.",
+      "choice": "Please choose an option."
     }
   },
   "productsPage": {
@@ -503,34 +506,131 @@
     }
   },
   "jobPage": {
-    "back": "All positions",
-    "onThisSection": "ON THIS SECTION",
+    "breadcrumb": "Careers",
+    "jobTags": "Job details",
+    "applyNow": "Apply Now",
+    "viewDetails": "View Details",
+    "onThisPage": "ON THIS PAGE",
     "sections": {
       "overview": "Job Overview",
       "responsibilities": "Responsibilities",
       "requirements": "Requirements",
       "apply": "Apply Now"
     },
-    "hrTitle": "Have questions?",
-    "hrBody": "Contact our HR team about this role or the hiring process.",
-    "hrButton": "Contact HR",
-    "applyIntro": "Send us your details and CV. Fields marked * are required.",
-    "fields": {
-      "name": "Full name",
-      "email": "Email",
-      "phone": "Phone",
-      "link": "LinkedIn or portfolio link",
-      "coverLetter": "Cover letter",
-      "coverLetterPlaceholder": "Tell us why you are a great fit for this role.",
-      "cv": "CV / Resume",
-      "cvHint": "PDF, DOC or DOCX, up to 5 MB",
-      "cvChoose": "Choose file",
-      "cvNone": "No file chosen",
-      "consent": "I agree that PT Polycolor Prima Perkasa may store and use my data to process this application."
+    "overview": {
+      "position": "Position",
+      "level": "Level",
+      "employmentType": "Employment type",
+      "location": "Location",
+      "datePosted": "Date posted"
     },
-    "submit": "Submit application",
+    "hrTitle": "Questions?",
+    "hrBodyStart": "Contact our HR team at",
+    "hrBodyMiddle": "or message us on",
+    "hrWhatsapp": "WhatsApp",
+    "groups": {
+      "personal": "Personal Data",
+      "education": "Educational Background",
+      "professional": "Professional Background"
+    },
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "e.g. Jane Doe"
+      },
+      "gender": {
+        "label": "Gender",
+        "options": {
+          "male": "Male",
+          "female": "Female"
+        }
+      },
+      "birthdate": {
+        "label": "Date of Birth"
+      },
+      "phone": {
+        "label": "Phone Number",
+        "placeholder": "+6281200000000"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "example@mail.com"
+      },
+      "address": {
+        "label": "Address",
+        "placeholder": "Your current address (street, city, province)"
+      },
+      "degree": {
+        "label": "Highest Degree",
+        "placeholder": "Please select",
+        "options": {
+          "highSchool": "High school",
+          "diploma": "Diploma",
+          "bachelor": "Bachelor’s degree",
+          "master": "Master’s degree",
+          "doctorate": "Doctorate",
+          "other": "Other"
+        }
+      },
+      "study": {
+        "label": "Field of Study",
+        "placeholder": "e.g. Accounting"
+      },
+      "employmentStatus": {
+        "label": "Current Employment Status",
+        "placeholder": "e.g. Employed, Freelance, Job Seeker",
+        "hint": "Your current role or employment situation"
+      },
+      "experience": {
+        "label": "Years of Experience",
+        "placeholder": "Please select",
+        "hint": "Relevant experience",
+        "options": {
+          "lessThan1": "Less than 1 year",
+          "1to2": "1 to 2 years",
+          "3to5": "3 to 5 years",
+          "6to10": "6 to 10 years",
+          "moreThan10": "More than 10 years"
+        }
+      },
+      "skills": {
+        "label": "Key Skills",
+        "placeholder": "e.g. Microsoft Excel, Public Speaking, Financial Reporting",
+        "hint": "List your relevant skills separated by commas"
+      },
+      "resume": {
+        "label": "Resume",
+        "hint": "Upload resume (PDF) max 5 MB"
+      },
+      "photo": {
+        "label": "Professional Photo",
+        "hint": "Upload professional photo (PNG/JPG) max 5 MB"
+      },
+      "portfolio": {
+        "label": "Portfolio (if any)",
+        "hint": "Upload portfolio (PDF) max 5 MB"
+      },
+      "certificate": {
+        "label": "Certificate (if any)",
+        "hint": "Upload certificate (PDF) max 5 MB"
+      },
+      "consent": "By submitting, you agree that we may process your data for recruitment purposes."
+    },
+    "upload": {
+      "choose": "Upload Files",
+      "replace": "Replace File",
+      "remove": "Remove",
+      "drop": "Drop the file here",
+      "chooseLabel": "Upload {label}",
+      "replaceLabel": "Replace {label}",
+      "removeLabel": "Remove {label}"
+    },
+    "requiredNote": "Fields marked * are required.",
+    "reset": "Reset",
+    "submit": "Submit",
+    "submitting": "Submitting",
     "successTitle": "Application sent",
-    "successBody": "Thank you for applying for {title}. Our HR team will review your application and contact you if your profile matches the role.",
+    "successBody": "Thank you for applying for the {title} position. Our HR team will review your application and contact you if your profile matches the role.",
     "backToPositions": "Back to all positions"
   }
 }
