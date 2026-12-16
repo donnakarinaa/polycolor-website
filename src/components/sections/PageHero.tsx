@@ -1,57 +1,71 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { StaggerItem, StaggerOnLoad } from "@/components/motion/Stagger";
-import { HeroVideo, type HeroVideoProps } from "./HeroVideo";
+import type { HeroVideoSource } from "@/lib/media";
+import { HeroVideo } from "./HeroVideo";
 
 type PageHeroProps = {
   id: string;
-  eyebrow: string;
+  eyebrow?: ReactNode;
   title: string;
-  subtitle?: string;
-  /** Video settings. Leave `src` empty to show the placeholder until a video is attached. */
-  video: HeroVideoProps;
-  /** Extra content under the subtitle, such as anchor links. */
-  children?: ReactNode;
+  subtitle?: ReactNode;
+  /** Background: a video slot (see lib/media.ts) or a static photo. */
+  media: { video: HeroVideoSource } | { image: string };
+  /** Pinned to the bottom of the banner, e.g. the SectionTabs row. */
+  bottom?: ReactNode;
+  /** "full" matches the 826px Figma product hero; "compact" is for pages without a bottom row. */
+  size?: "full" | "compact";
 };
 
 /**
- * Full-width hero for inner pages (Figma "Contact Us" hero, 826px tall at 1440).
- * The video settles in from a slight zoom while the text fades up line by line.
+ * Figma "Our Products" hero (Frame 223): dark overlay on a full-bleed video,
+ * a Book eyebrow, a 60/86 Bold title and a 24/38 Book subtitle in a 700px
+ * column, with an optional row pinned to the bottom edge.
  */
-export function PageHero({ id, eyebrow, title, subtitle, video, children }: PageHeroProps) {
-  const reduce = useReducedMotion();
+export function PageHero({ id, eyebrow, title, subtitle, media, bottom, size = "full" }: PageHeroProps) {
+  const height =
+    size === "full"
+      ? "min-h-[620px] md:min-h-[760px] lg:h-[826px] lg:min-h-0"
+      : "min-h-[520px] md:min-h-[600px] lg:h-[640px] lg:min-h-0";
 
   return (
-    <section aria-labelledby={id} className="relative isolate min-h-[620px] overflow-hidden bg-black md:h-[826px]">
-      <motion.div
-        className="absolute inset-0 -z-10"
-        initial={reduce ? false : { scale: 1.08 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <HeroVideo {...video} />
+    <section aria-labelledby={id} className={`relative isolate flex flex-col overflow-hidden bg-black ${height}`}>
+      <div className="absolute inset-0 -z-10">
+        {"video" in media ? (
+          <HeroVideo {...media.video} />
+        ) : (
+          <Image src={media.image} alt="" fill preload sizes="100vw" className="object-cover" />
+        )}
         <div className="absolute inset-0 bg-(image:--gradient-hero-overlay)" />
-      </motion.div>
+      </div>
 
-      <div className="mx-auto h-full max-w-frame px-5 pb-36 pt-[178px] md:px-8 md:pb-0 md:pt-[250px]">
-        <StaggerOnLoad className="flex max-w-[646px] flex-col">
-          <StaggerItem>
-            <p className="text-xl leading-[1.58] text-hero-subtitle md:text-2xl">{eyebrow}</p>
-          </StaggerItem>
-          <StaggerItem className="mt-6 md:mt-8">
-            <h1 id={id} className="max-w-[600px] text-[clamp(38px,5vw,60px)] font-bold leading-[1.43] tracking-[-0.025em] text-hero-text">
-              {title}
-            </h1>
-          </StaggerItem>
-          {subtitle && (
-            <StaggerItem className="mt-3">
-              <p className="max-w-[548px] text-xl leading-[1.58] text-hero-subtitle md:text-2xl">{subtitle}</p>
+      <div className="mx-auto flex w-full max-w-frame flex-1 flex-col px-5 pb-6 pt-[150px] md:px-8 md:pt-[200px] lg:pt-[250px]">
+        <StaggerOnLoad className="flex w-full max-w-[700px] flex-col gap-6 md:gap-8">
+          {eyebrow && (
+            <StaggerItem>
+              <div className="font-helixa-book text-lg leading-[1.6] text-hero-subtitle md:text-2xl">{eyebrow}</div>
             </StaggerItem>
           )}
-          {children && <StaggerItem className="mt-8">{children}</StaggerItem>}
+          <div className="flex flex-col gap-4">
+            <StaggerItem>
+              <h1
+                id={id}
+                className="font-bold text-[36px] leading-[1.25] text-hero-text sm:text-[44px] md:text-[52px] lg:text-[60px] lg:leading-[86px]"
+              >
+                {title}
+              </h1>
+            </StaggerItem>
+            {subtitle && (
+              <StaggerItem>
+                <div className="max-w-[548px] font-helixa-book text-lg leading-[1.6] text-hero-subtitle md:text-2xl md:leading-[38px]">
+                  {subtitle}
+                </div>
+              </StaggerItem>
+            )}
+          </div>
         </StaggerOnLoad>
+
+        {bottom && <div className="mt-auto pt-14">{bottom}</div>}
       </div>
     </section>
   );

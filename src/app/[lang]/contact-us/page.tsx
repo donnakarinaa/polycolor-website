@@ -3,22 +3,12 @@ import { notFound } from "next/navigation";
 import { ChannelCards } from "@/components/contact/ChannelCards";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { VisitSection } from "@/components/contact/VisitSection";
-import { PageShell } from "@/components/layout/PageShell";
 import { Cta } from "@/components/sections/Cta";
 import { PageHero } from "@/components/sections/PageHero";
 import { hasLocale, localeHref, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
+import { heroVideos } from "@/lib/media";
 import { routes } from "@/lib/site";
-
-/** Contact Us hero video. Swap the files in public/, or set src to "" to show the placeholder. */
-const HERO_VIDEO = {
-  src: "/videos/contact-hero.mp4",
-  poster: "/images/contact-hero-poster.jpg",
-  autoPlay: true,
-  muted: true,
-  loop: true,
-  playsInline: true,
-};
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact-us">): Promise<Metadata> {
   const { lang } = await params;
@@ -40,13 +30,29 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const t = dict.contactPage;
 
   return (
-    <PageShell lang={lang} dict={dict}>
-      <PageHero id="contact-hero-title" eyebrow={t.hero.eyebrow} title={t.hero.title} subtitle={t.hero.subtitle} video={HERO_VIDEO} />
+    <>
+      <PageHero
+        id="contact-hero-title"
+        eyebrow={<p>{t.hero.eyebrow}</p>}
+        title={t.hero.title}
+        subtitle={<p>{t.hero.subtitle}</p>}
+        media={{ video: heroVideos.contact }}
+      />
       <ContactForm dict={t.form} />
       <ChannelCards dict={t.channels} chat={dict.chat} />
       <VisitSection dict={t.visit} />
       {/* On this page the CTA scrolls back up to the enquiry form. */}
-      <Cta lang={lang} dict={dict.cta} href="#enquiry" />
-    </PageShell>
+      <Cta
+        eyebrow={dict.cta.eyebrow}
+        title={
+          <>
+            {dict.cta.headlineLine1}
+            <br />
+            {dict.cta.headlineLine2}
+          </>
+        }
+        actions={[{ label: dict.cta.button, href: "#enquiry" }]}
+      />
+    </>
   );
 }

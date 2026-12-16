@@ -3,6 +3,7 @@ import { AppLink as Link } from "@/components/ui/AppLink";
 import { StaggerItem, StaggerOnLoad } from "@/components/motion/Stagger";
 import { localeHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
+import { heroVideos } from "@/lib/media";
 import { COMPANY_PROFILE_PDF_URL, routes } from "@/lib/site";
 import { HeroVideo } from "./HeroVideo";
 
@@ -33,7 +34,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary["hero"] })
   return (
     <section aria-labelledby="hero-title" className="relative isolate h-[640px] overflow-hidden bg-black md:h-[750px]">
       <div className="absolute inset-0 -z-10">
-        <HeroVideo />
+        <HeroVideo {...heroVideos.home} />
         <div className="absolute inset-0 bg-(image:--gradient-hero-overlay)" />
       </div>
 

@@ -21,8 +21,16 @@ export const COMPANY_PROFILE_PDF_URL = `https://drive.google.com/uc?export=downl
 export const COMPANY_VIDEO_ID = "1boyehEgwmERd_ve5di6uNejT3yE7Hn5m";
 export const COMPANY_VIDEO_EMBED_URL = `https://drive.google.com/file/d/${COMPANY_VIDEO_ID}/preview`;
 
+export const productKeys = ["polymaster", "polydry", "polyadd"] as const;
+export type ProductKey = (typeof productKeys)[number];
+export const isProductKey = (value: string): value is ProductKey => (productKeys as readonly string[]).includes(value);
+
 /**
  * Routes that exist in src/app. Links to any other route skip prefetching,
  * so unbuilt pages don't log 404s in the console. Add a route here once its page is built.
+ * An entry ending in "/*" covers every page under it (e.g. each job posting).
  */
-export const builtRoutes: readonly string[] = [routes.home, routes.about, routes.careers, routes.contact];
+export const builtRoutes: readonly string[] = [...Object.values(routes), `${routes.careers}/*`];
+
+/** Contact page link that pre-selects a product in the enquiry form. */
+export const enquireHref = (product: ProductKey) => `${routes.contact}?product=${product}#enquiry`;

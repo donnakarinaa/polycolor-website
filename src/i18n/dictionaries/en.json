@@ -18,7 +18,9 @@
     "productsMenuToggle": "Show product pages",
     "productsMenuLabel": "Product pages",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "companyProfile": "Company Profile",
+    "companyProfileLabel": "Download Company Profile (PDF, opens in a new tab)"
   },
   "language": {
     "label": "Language",
@@ -107,6 +109,253 @@
     "copy": "Copy ID",
     "copied": "Copied!",
     "close": "Close"
+  },
+  "form": {
+    "required": "Required",
+    "optional": "Optional",
+    "sending": "Sending…",
+    "errorSummary": "Please check the highlighted fields.",
+    "errorGeneric": "Something went wrong while sending. Please try again, or reach us on WhatsApp or email.",
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "phone": "Enter a valid phone number.",
+      "url": "Enter a valid link starting with https://",
+      "tooLong": "This is too long.",
+      "fileRequired": "Attach your CV.",
+      "fileType": "Upload a PDF, DOC or DOCX file.",
+      "fileSize": "The file must be 5 MB or smaller.",
+      "consent": "Please confirm to continue."
+    }
+  },
+  "productsPage": {
+    "metaTitle": "Our Products | Polycolor",
+    "metaDescription": "Polymaster masterbatch, Polydry powder colorants and Polyadd plastic additives from PT Polycolor Prima Perkasa.",
+    "heroEyebrow": "Our Products",
+    "heroTitle": "Commitment To Quality and Precision",
+    "heroSubtitle": "Quality is at the heart of everything we do at PT Polycolor Prima Perkasa.",
+    "tabsLabel": "Product lines",
+    "isoAlt": "ISO 9001:2015 certified",
+    "halalAlt": "Halal Indonesia certified",
+    "enquire": "Enquire about {name}",
+    "viewPage": "View {name} page",
+    "ctaEyebrow": "LET’S TALK COLOR",
+    "ctaButton": "Contact us",
+    "overviewCtaTitle": "Not sure which product fits your process?",
+    "overviewCtaDescription": "Tell us your resin and application and our R&D team will recommend the right solution.",
+    "items": {
+      "polymaster": {
+        "metaDescription": "Polymaster masterbatch in round and cylindrical cuts for PP, PE, PC, ABS, PS, PET, NYLON and POM resin carriers.",
+        "description": "A masterbatch available in round and cylindrical cuts, is processed through cutting-edge extruders and mesh systems to ensure the highest quality.",
+        "imageAlt": "Hands holding teal Polymaster masterbatch pellets above a production tray",
+        "listIntro": "Below are the types of resin carrier that we can produce into masterbatch :",
+        "list": [
+          "PP",
+          "PC",
+          "ABS",
+          "PE (LLDPE, LDPE, HDPE)",
+          "POM",
+          "PET",
+          "NYLON",
+          "PS (HIPS, GPPS, AS, SAN)"
+        ],
+        "applicationsIntro": "Suitable for application such as :",
+        "applications": [
+          "Injection",
+          "Blow Molding",
+          "Blow Film",
+          "Thermoforming",
+          "Extrusion Lamination",
+          "Extrusion Cable"
+        ]
+      },
+      "polydry": {
+        "metaDescription": "Polydry fine powder colorants for vibrant color consistency and dispersion across PP, PE, PC, ABS, PS, PET, NYLON and POM.",
+        "description": "A fine powder formulation, carefully mixed and refined for various applications, that offers vibrant color consistency and excellent dispersion.",
+        "imageAlt": "A small mound of blue Polydry powder colorant on a white surface",
+        "listIntro": "Below are the types of resin carrier that we can produce into powder :",
+        "list": [
+          "PP",
+          "PE",
+          "PC",
+          "ABS",
+          "PS",
+          "PET",
+          "NYLON",
+          "POM"
+        ],
+        "applicationsIntro": "Suitable for application such as :",
+        "applications": [
+          "Injection",
+          "Blow Molding",
+          "Blow Film",
+          "Thermoforming",
+          "Extrusion Lamination",
+          "Extrusion Cable",
+          "Plastic Extrusion"
+        ]
+      },
+      "polyadd": {
+        "metaDescription": "Polyadd plastic additives: antistatic, UV stabilization, impact resistance, flame retardancy, anti-blocking, foaming and biodegradability.",
+        "description": "A high-performance plastic additive that enhances the functionality of plastics beyond aesthetics, adding specific properties to your products.",
+        "imageAlt": "Rows of small sample bottles filled with colorful Polycolor pellets",
+        "listIntro": "Below are the functional properties we can add to your plastics :",
+        "list": [
+          "Antistatic",
+          "UV Stabilization",
+          "Impact Resistance",
+          "Flame Retardancy",
+          "Anti-blocking",
+          "Foaming",
+          "Biodegradability"
+        ],
+        "applicationsIntro": "",
+        "applications": []
+      }
+    }
+  },
+  "aboutPage": {
+    "metaTitle": "About Us | Polycolor",
+    "metaDescription": "Since 2006, PT Polycolor Prima Perkasa has made plastic colorants for Indonesian industry. Our vision, mission, values and color development process.",
+    "heroEyebrow": "About Us",
+    "heroTitle": "Coloring possibilities since 2006",
+    "heroSubtitle": "The people, process and standards behind every Polycolor product.",
+    "anchorsLabel": "Sections on this page",
+    "anchors": {
+      "values": "Vision, Mission & Core Values",
+      "why": "Why Polycolor",
+      "process": "Our Process",
+      "distribution": "Distribution"
+    },
+    "values": {
+      "eyebrow": "WHO WE ARE",
+      "title": "Vision, Mission & Core Values",
+      "tabsLabel": "Vision, mission and core values",
+      "tabs": {
+        "vision": "Vision",
+        "mission": "Mission",
+        "coreValues": "Core Values"
+      },
+      "vision": "To be Indonesia’s leading manufacturer of plastic colorants, setting the standard for excellence.",
+      "mission": [
+        {
+          "title": "Customers",
+          "body": "Deliver consistent, high quality colorants and additives with responsive service and technical support that helps our customers succeed."
+        },
+        {
+          "title": "Employees",
+          "body": "Build a safe, respectful workplace where our people grow their skills and take pride in what they make."
+        },
+        {
+          "title": "Shareholders",
+          "body": "Grow steadily and responsibly, creating lasting value through operational excellence and trusted partnerships."
+        },
+        {
+          "title": "Environment",
+          "body": "Reduce waste and energy use in our processes, and develop solutions that support more sustainable plastics."
+        }
+      ],
+      "coreValues": [
+        {
+          "title": "Integrity",
+          "body": "We do what is right, keep our commitments and hold ourselves to the same standard whether or not anyone is watching."
+        },
+        {
+          "title": "Honesty",
+          "body": "We communicate openly and transparently with customers, colleagues and partners."
+        },
+        {
+          "title": "Reliability",
+          "body": "Every batch, every delivery: our customers count on consistent quality and on time supply."
+        }
+      ]
+    },
+    "why": {
+      "eyebrow": "WHY POLYCOLOR",
+      "title": "A partner built for precision",
+      "subtitle": "What sets us apart, from the lab to your production line",
+      "items": [
+        {
+          "title": "Certified quality",
+          "body": "ISO 9001:2015 quality management and Halal certification, audited and maintained."
+        },
+        {
+          "title": "In-house R&D color matching",
+          "body": "Our laboratory matches your target color and verifies it with spectrophotometric analysis."
+        },
+        {
+          "title": "Modern production",
+          "body": "Cutting-edge extruders and mesh systems for consistent dispersion, batch after batch."
+        },
+        {
+          "title": "Wide resin compatibility",
+          "body": "Solutions for PP, PE, PC, ABS, PS, PET, NYLON and POM across major processing methods."
+        },
+        {
+          "title": "25+ years of experience",
+          "body": "A team with deep industry knowledge that understands your process and your market."
+        },
+        {
+          "title": "Nationwide reach",
+          "body": "Reliable distribution from our Cikarang facility to industries across Indonesia."
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "OUR PROCESS",
+      "title": "New Color Development Process",
+      "subtitle": "Seven steps from your idea to scheduled production",
+      "steps": [
+        {
+          "title": "Customer Color Request",
+          "body": "You share a target color, sample or reference and your application details."
+        },
+        {
+          "title": "R&D Color Matching",
+          "body": "Our R&D team formulates the color for your resin and process."
+        },
+        {
+          "title": "Spectrophotometric Analysis",
+          "body": "Each match is measured against the target for precise, repeatable results."
+        },
+        {
+          "title": "Sample Creation",
+          "body": "We produce a physical sample for you to test and evaluate."
+        },
+        {
+          "title": "Customer Approval",
+          "body": "You review the sample and approve it, or we refine it with your feedback."
+        },
+        {
+          "title": "Order Placement",
+          "body": "Once approved, you place your order with the confirmed formulation."
+        },
+        {
+          "title": "Production Scheduling",
+          "body": "Your order is scheduled for production and delivered on time."
+        }
+      ]
+    },
+    "gallery": {
+      "eyebrow": "INSIDE POLYCOLOR",
+      "title": "Where color comes to life",
+      "subtitle": "Our facilities, laboratory, production floor and people",
+      "captions": {
+        "facility": "Our facility in Cikarang Industrial Estate",
+        "laboratory": "Color evaluation in the laboratory",
+        "production": "Extrusion on the production floor",
+        "controlRoom": "Process control",
+        "pellets": "Finished masterbatch pellets",
+        "team": "Welcome to Polycolor"
+      }
+    },
+    "cta": {
+      "eyebrow": "LET’S TALK COLOR",
+      "title": "Bring your perspective, build what comes next",
+      "description": "Explore the people and possibilities behind our work",
+      "contact": "Contact us",
+      "careers": "Explore careers"
+    }
   },
   "contactPage": {
     "meta": {
@@ -198,9 +447,78 @@
       "mapTitle": "Map showing PT Polycolor Prima Perkasa in Cikarang Industrial Estate"
     }
   },
-  "comingSoon": {
-    "eyebrow": "COMING SOON",
-    "body": "We’re putting the finishing touches on this page. In the meantime, our team is happy to help with anything you need.",
-    "cta": "Contact us"
+  "careersPage": {
+    "metaTitle": "Careers | Polycolor",
+    "metaDescription": "Join PT Polycolor Prima Perkasa. Explore open roles in production, quality, R&D, sales and more.",
+    "heroEyebrow": "Careers",
+    "heroTitle": "Build a colorful career with us",
+    "heroSubtitle": "Grow with a team that brings color to industries across Indonesia.",
+    "listEyebrow": "OPEN POSITIONS",
+    "listTitle": "Search opportunities",
+    "searchLabel": "Search by job title or description",
+    "searchPlaceholder": "Search by job title or keyword",
+    "filtersLabel": "Filter positions",
+    "employmentType": "Employment Type",
+    "department": "Department",
+    "level": "Job Level",
+    "all": "All",
+    "clearFilters": "Clear filters",
+    "results": "{count} open positions",
+    "resultsOne": "1 open position",
+    "noResultsTitle": "No positions match your search",
+    "noResultsBody": "Try another keyword or clear the filters.",
+    "viewRole": "View role",
+    "viewRoleLabel": "View role: {title}",
+    "options": {
+      "employmentType": {
+        "fullTime": "Full-time",
+        "contract": "Contract",
+        "internship": "Internship"
+      },
+      "department": {
+        "production": "Production",
+        "quality": "Quality Control",
+        "rnd": "Research & Development",
+        "sales": "Sales & Marketing",
+        "warehouse": "Warehouse & Logistics"
+      },
+      "level": {
+        "entry": "Entry Level",
+        "staff": "Staff",
+        "supervisor": "Supervisor",
+        "manager": "Manager"
+      }
+    }
+  },
+  "jobPage": {
+    "back": "All positions",
+    "onThisSection": "ON THIS SECTION",
+    "sections": {
+      "overview": "Job Overview",
+      "responsibilities": "Responsibilities",
+      "requirements": "Requirements",
+      "apply": "Apply Now"
+    },
+    "hrTitle": "Have questions?",
+    "hrBody": "Contact our HR team about this role or the hiring process.",
+    "hrButton": "Contact HR",
+    "applyIntro": "Send us your details and CV. Fields marked * are required.",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "link": "LinkedIn or portfolio link",
+      "coverLetter": "Cover letter",
+      "coverLetterPlaceholder": "Tell us why you are a great fit for this role.",
+      "cv": "CV / Resume",
+      "cvHint": "PDF, DOC or DOCX, up to 5 MB",
+      "cvChoose": "Choose file",
+      "cvNone": "No file chosen",
+      "consent": "I agree that PT Polycolor Prima Perkasa may store and use my data to process this application."
+    },
+    "submit": "Submit application",
+    "successTitle": "Application sent",
+    "successBody": "Thank you for applying for {title}. Our HR team will review your application and contact you if your profile matches the role.",
+    "backToPositions": "Back to all positions"
   }
 }

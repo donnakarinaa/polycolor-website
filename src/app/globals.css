@@ -12,6 +12,7 @@
   --color-ink: #102d50;
   --color-slate: #60758a; /* product card descriptions */
   --color-charcoal: #363636;
+  --color-graphite: #343434; /* product page body copy */
   --color-gray-5: #e5e5ea;
   --color-cyan: #50d0f8;
   --color-teal: #00dfbb;
@@ -58,6 +59,7 @@
   /* Layout */
   --container-frame: 1440px;
   --container-about: 1029px;
+  --container-content: 1027px; /* product, about and careers content column */
 
   /* Radius */
   --radius-xs: 4px;
@@ -86,6 +88,19 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Anchored sections stop below the fixed 82px navbar. */
+[data-anchor] {
+  scroll-margin-top: 104px;
+}
+
+/* Horizontal tab rows scroll on small screens without showing a scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -133,7 +148,8 @@ body {
 :is(a, button):hover > .link-underline::after,
 :is(a, button):focus-visible > .link-underline::after,
 :is(a, button):active > .link-underline::after,
-[aria-current="page"] > .link-underline::after {
+[aria-current="page"] > .link-underline::after,
+[aria-current="true"] > .link-underline::after {
   transform: scaleX(1);
 }
 

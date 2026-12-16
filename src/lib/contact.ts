@@ -11,6 +11,9 @@ export const WECHAT_ID = "ivhanricardo";
 /** Public email address. */
 export const CONTACT_EMAIL = "hello@polycolor.co.id";
 
+/** HR inbox shown on job postings ("Have questions? Contact HR"). */
+export const HR_EMAIL = "[HR_EMAIL]";
+
 /** Office lines: `display` is what visitors read, `tel` is what their phone dials. */
 export const PHONE_NUMBERS = [
   { display: "(021) 89840297", tel: "+622189840297" },
@@ -26,4 +29,5 @@ export const MAPS_EMBED_URL =
 
 export const whatsappUrl = `https://wa.me/${WA_NUMBER}`;
 export const emailUrl = `mailto:${CONTACT_EMAIL}`;
+export const hrEmailUrl = `mailto:${HR_EMAIL}`;
 export const telUrl = (tel: string) => `tel:${tel}`;

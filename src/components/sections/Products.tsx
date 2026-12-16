@@ -73,7 +73,7 @@ export function Products({ lang, dict, names }: ProductsProps) {
                   name={names[key].name}
                   category={names[key].category}
                   description={dict.items[key]}
-                  href={`${productsHref}#${key}`}
+                  href={localeHref(lang, routes[key])}
                   linkLabel={dict.discoverMore}
                   linkAriaLabel={format(dict.discoverMoreLabel, { name: names[key].name })}
                   image={image}

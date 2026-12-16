@@ -105,6 +105,14 @@ export function ContactForm({ dict }: { dict: Dict }) {
     return result;
   }, initialState);
 
+  // Product pages link here with ?product=<key>; pre-select it in the form.
+  useEffect(() => {
+    const product = new URLSearchParams(window.location.search).get("product");
+    if (!product || !(PRODUCT_INTEREST as readonly string[]).includes(product)) return;
+    const frame = requestAnimationFrame(() => setValues((v) => (v.product ? v : { ...v, product })));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   // Move focus to the confirmation so screen readers announce it.
   useEffect(() => {
     if (sent) successRef.current?.focus();

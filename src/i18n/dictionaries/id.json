@@ -18,7 +18,9 @@
     "productsMenuToggle": "Tampilkan halaman produk",
     "productsMenuLabel": "Halaman produk",
     "openMenu": "Buka menu",
-    "closeMenu": "Tutup menu"
+    "closeMenu": "Tutup menu",
+    "companyProfile": "Profil Perusahaan",
+    "companyProfileLabel": "Unduh Profil Perusahaan (PDF, terbuka di tab baru)"
   },
   "language": {
     "label": "Bahasa",
@@ -197,10 +199,5 @@
       "buttonLabel": "Buka lokasi kami di Google Maps (tab baru)",
       "mapTitle": "Peta lokasi PT Polycolor Prima Perkasa di Kawasan Industri Cikarang"
     }
-  },
-  "comingSoon": {
-    "eyebrow": "SEGERA HADIR",
-    "body": "Kami sedang menyempurnakan halaman ini. Sementara itu, tim kami siap membantu kebutuhan Anda.",
-    "cta": "Hubungi kami"
   }
 }
