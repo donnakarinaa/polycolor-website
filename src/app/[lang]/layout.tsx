@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
+import { FloatingChat } from "@/components/layout/FloatingChat";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import "../globals.css";
@@ -50,10 +53,23 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
 
+  // Header, footer and the floating WhatsApp / WeChat widget are shared by every page.
   return (
     <html lang={lang} className={`${helixa.variable} ${helixaBook.variable} ${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-brand-700"
+        >
+          {dict.common.skipToContent}
+        </a>
+        <Navbar lang={lang} dict={dict} />
+        <main id="main">{children}</main>
+        <Footer lang={lang} dict={dict} />
+        <FloatingChat dict={dict.chat} />
+      </body>
     </html>
   );
 }
