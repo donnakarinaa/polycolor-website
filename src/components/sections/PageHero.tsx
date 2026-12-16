@@ -17,14 +17,14 @@ type PageHeroProps = {
 };
 
 /**
- * Full-width hero for inner pages (Figma "Contact Us" hero, 825px tall at 1440).
+ * Full-width hero for inner pages (Figma "Contact Us" hero, 826px tall at 1440).
  * The video settles in from a slight zoom while the text fades up line by line.
  */
 export function PageHero({ id, eyebrow, title, subtitle, video, children }: PageHeroProps) {
   const reduce = useReducedMotion();
 
   return (
-    <section aria-labelledby={id} className="relative isolate h-[640px] overflow-hidden bg-black md:h-[825px]">
+    <section aria-labelledby={id} className="relative isolate min-h-[620px] overflow-hidden bg-black md:h-[826px]">
       <motion.div
         className="absolute inset-0 -z-10"
         initial={reduce ? false : { scale: 1.08 }}
@@ -35,19 +35,19 @@ export function PageHero({ id, eyebrow, title, subtitle, video, children }: Page
         <div className="absolute inset-0 bg-(image:--gradient-hero-overlay)" />
       </motion.div>
 
-      <div className="mx-auto h-full max-w-frame px-5 pt-[180px] md:px-8 md:pt-[250px]">
-        <StaggerOnLoad className="flex max-w-[614px] flex-col">
+      <div className="mx-auto h-full max-w-frame px-5 pb-36 pt-[178px] md:px-8 md:pb-0 md:pt-[250px]">
+        <StaggerOnLoad className="flex max-w-[646px] flex-col">
           <StaggerItem>
-            <p className="text-lg leading-[1.6] text-hero-text md:text-2xl">{eyebrow}</p>
+            <p className="text-xl leading-[1.58] text-hero-subtitle md:text-2xl">{eyebrow}</p>
           </StaggerItem>
           <StaggerItem className="mt-6 md:mt-8">
-            <h1 id={id} className="max-w-[560px] text-[40px] leading-[1.3] text-hero-text md:text-hero md:leading-[1.43]">
+            <h1 id={id} className="max-w-[600px] text-[clamp(38px,5vw,60px)] font-bold leading-[1.43] tracking-[-0.025em] text-hero-text">
               {title}
             </h1>
           </StaggerItem>
           {subtitle && (
-            <StaggerItem className="mt-3 md:mt-2">
-              <p className="max-w-[540px] text-xl leading-[1.5] text-hero-text md:text-2xl">{subtitle}</p>
+            <StaggerItem className="mt-3">
+              <p className="max-w-[548px] text-xl leading-[1.58] text-hero-subtitle md:text-2xl">{subtitle}</p>
             </StaggerItem>
           )}
           {children && <StaggerItem className="mt-8">{children}</StaggerItem>}

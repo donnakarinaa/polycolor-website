@@ -27,7 +27,7 @@ type Dict = Dictionary["contactPage"]["form"];
 const initialState: InquiryState = { status: "idle" };
 
 const control =
-  "w-full rounded-md border bg-white px-3.5 text-base shadow-[0_1px_2px_rgba(16,45,80,0.04)] placeholder:text-[#9a9aa0] transition-[border-color,box-shadow] duration-200 focus:border-brand-600 focus:shadow-[0_0_0_4px_rgba(7,67,157,0.12)] focus:outline-none focus-visible:outline-none";
+  "w-full rounded-[10px] border bg-white px-2.5 text-lg shadow-[0_1px_1px_rgba(0,0,0,0.05)] placeholder:text-[#737373] transition-[border-color,box-shadow] duration-200 focus:border-brand-600 focus:shadow-[0_0_0_4px_rgba(7,67,157,0.12)] focus:outline-none focus-visible:outline-none";
 
 const autoComplete: Record<InquiryField, string> = {
   name: "name",
@@ -152,7 +152,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
   };
 
   const border = (name: InquiryField) =>
-    errors[name] ? "border-red-600 focus:border-red-600 focus:shadow-[0_0_0_4px_rgba(220,38,38,0.12)]" : "border-gray-5 hover:border-[#c7d3e0]";
+    errors[name] ? "border-red-600 focus:border-red-600 focus:shadow-[0_0_0_4px_rgba(220,38,38,0.12)]" : "border-[#e5e5e5] hover:border-[#c7d3e0]";
 
   /** Label + control + animated error. The label turns brand blue while its field has focus. */
   const field = (name: InquiryField, control: ReactNode, className = "") => {
@@ -161,10 +161,10 @@ export function ContactForm({ dict }: { dict: Dict }) {
       <StaggerItem key={name} className={`group/field flex flex-col ${className}`}>
         <label
           htmlFor={`inquiry-${name}`}
-          className="mb-3 text-base text-charcoal transition-colors group-focus-within/field:text-brand-600"
+          className="mb-2 text-lg font-bold leading-[30px] text-[#09090b] transition-colors group-focus-within/field:text-brand-600"
         >
           {dict.fields[name].label}
-          <span aria-hidden className="ml-2.5 text-red-600">
+          <span aria-hidden className="ml-2.5 font-normal text-base text-[#e7000b]">
             *
           </span>
         </label>
@@ -188,7 +188,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
     <section
       id="enquiry"
       aria-labelledby="enquiry-title"
-      className="mx-auto max-w-about scroll-mt-20 px-5 py-20 md:px-10 lg:box-content lg:py-[100px]"
+      className="mx-auto scroll-mt-20 max-w-[1092px] px-5 py-16 md:px-8 md:py-[100px]"
     >
       <Reveal>
         <SectionHeading id="enquiry-title" title={dict.title} subtitle={dict.subtitle} />
@@ -205,7 +205,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.5, ease: MOTION_EASE }}
-            className="mt-12 flex flex-col items-start gap-6 rounded-md bg-surface p-7 outline-none sm:p-10 lg:mt-14"
+            className="mt-10 flex flex-col items-start gap-6 rounded-md bg-surface p-7 outline-none sm:p-10 md:mt-[52px]"
           >
             <span aria-hidden className="flex size-14 items-center justify-center rounded-full bg-(image:--gradient-cta)">
               <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
@@ -229,7 +229,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
             <button
               type="button"
               onClick={() => setSent(false)}
-              className="inline-flex h-[50px] items-center rounded-sm border border-brand-700 px-[22px] text-lg text-brand-700 transition-colors hover:bg-brand-700 hover:text-white"
+              className="inline-flex min-h-[50px] items-center rounded-sm border border-brand-600 px-[22px] font-bold text-lg text-brand-600 transition-colors hover:bg-brand-600 hover:text-white"
             >
               {dict.sendAnother}
             </button>
@@ -243,7 +243,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
             noValidate
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: MOTION_EASE }}
-            className="relative mt-12 lg:mt-14"
+            className="relative mt-10 md:mt-[52px]"
           >
             <p className="sr-only">{dict.requiredNote}</p>
             <div aria-live="polite">
@@ -261,7 +261,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
               </Collapse>
             </div>
 
-            <StaggerInView className="grid grid-cols-1 gap-x-7 gap-y-7 sm:grid-cols-2 md:gap-y-8">
+            <StaggerInView className="grid grid-cols-1 gap-7 sm:grid-cols-2">
               {textInputs.map(({ name, type }) =>
                 field(
                   name,
@@ -270,7 +270,7 @@ export function ContactForm({ dict }: { dict: Dict }) {
                     type={type}
                     placeholder={dict.fields[name].placeholder}
                     onChange={(e) => update(name, e.target.value)}
-                    className={`${control} ${border(name)} h-12 text-charcoal`}
+                    className={`${control} ${border(name)} h-12 text-[#09090b]`}
                   />,
                 ),
               )}
@@ -286,14 +286,14 @@ export function ContactForm({ dict }: { dict: Dict }) {
                       setErrors((er) => ({ ...er, product: validateField("product", value) }));
                     }}
                     className={`${control} ${border("product")} h-12 cursor-pointer appearance-none pr-12 ${
-                      values.product ? "text-charcoal" : "text-[#9a9aa0]"
+                      values.product ? "text-[#09090b]" : "text-[#737373]"
                     }`}
                   >
                     <option value="" disabled>
                       {dict.fields.product.placeholder}
                     </option>
                     {PRODUCT_INTEREST.map((key) => (
-                      <option key={key} value={key} className="text-charcoal">
+                      <option key={key} value={key} className="text-[#09090b]">
                         {dict.products[key]}
                       </option>
                     ))}
@@ -320,16 +320,16 @@ export function ContactForm({ dict }: { dict: Dict }) {
                   rows={1}
                   placeholder={dict.fields.message.placeholder}
                   onChange={(e) => update("message", e.target.value)}
-                  className={`${control} ${border("message")} text-charcoal field-sizing-content min-h-12 max-h-60 resize-none py-[11px] leading-6`}
+                  className={`${control} ${border("message")} text-[#09090b] field-sizing-content min-h-12 max-h-60 resize-none py-[11px] leading-6`}
                 />,
                 "sm:col-span-2",
               )}
 
-              <StaggerItem className="pt-4 sm:col-span-2">
+              <StaggerItem className="pt-5 sm:col-span-2">
                 <button
                   type="submit"
                   disabled={pending}
-                  className="group inline-flex h-[50px] w-full items-center justify-center gap-3 rounded-sm bg-brand-700 px-[22px] text-lg text-white transition-[translate,box-shadow,background-color,opacity] hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-[0_10px_24px_-8px_rgba(8,42,89,0.45)] disabled:translate-y-0 disabled:cursor-wait disabled:opacity-80 disabled:shadow-none sm:w-auto"
+                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-1 rounded-sm bg-brand-600 px-[22px] font-bold text-xl text-white transition-[translate,box-shadow,background-color,opacity] hover:-translate-y-0.5 hover:bg-[#05347c] hover:shadow-[0_10px_24px_-8px_rgba(8,42,89,0.45)] disabled:translate-y-0 disabled:cursor-wait disabled:opacity-80 disabled:shadow-none sm:w-auto"
                 >
                   {pending ? (
                     <>
@@ -340,12 +340,12 @@ export function ContactForm({ dict }: { dict: Dict }) {
                     <>
                       {dict.submit}
                       <Image
-                        src="/icons/arrow-up-right-18.svg"
+                        src="/icons/arrow-up-right-white-24.svg"
                         alt=""
-                        width={18}
-                        height={18}
+                        width={24}
+                        height={24}
                         unoptimized
-                        className="brightness-0 invert transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       />
                     </>
                   )}
