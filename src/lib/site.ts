@@ -25,4 +25,4 @@ export const COMPANY_VIDEO_EMBED_URL = `https://drive.google.com/file/d/${COMPAN
  * Routes that exist in src/app. Links to any other route skip prefetching,
  * so unbuilt pages don't log 404s in the console. Add a route here once its page is built.
  */
-export const builtRoutes: readonly string[] = [routes.home];
+export const builtRoutes: readonly string[] = [routes.home, routes.contact];

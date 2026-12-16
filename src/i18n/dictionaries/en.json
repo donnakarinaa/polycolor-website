@@ -107,5 +107,98 @@
     "copy": "Copy ID",
     "copied": "Copied!",
     "close": "Close"
+  },
+  "contactPage": {
+    "meta": {
+      "title": "Contact Us | Polycolor",
+      "description": "Get in touch with PT Polycolor Prima Perkasa about masterbatch, powder colorants and plastic additives. Send an enquiry, chat on WhatsApp or WeChat, email or call our Cikarang office."
+    },
+    "hero": {
+      "eyebrow": "Contact Us",
+      "title": "Let’s start with your next idea",
+      "subtitle": "Quality is at the heart of everything we do at PT Polycolor Prima Perkasa"
+    },
+    "form": {
+      "title": "Tell us what you’re working on",
+      "subtitle": "Discover your opportunities and schedule a consult with our team",
+      "requiredNote": "Fields marked with an asterisk are required.",
+      "fields": {
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Your name"
+        },
+        "company": {
+          "label": "Company",
+          "placeholder": "Company name"
+        },
+        "email": {
+          "label": "Email address",
+          "placeholder": "you@company.com"
+        },
+        "phone": {
+          "label": "Phone / WhatsApp",
+          "placeholder": "WhatsApp number"
+        },
+        "product": {
+          "label": "Product interest",
+          "placeholder": "Select a product"
+        },
+        "message": {
+          "label": "Your message",
+          "placeholder": "Tell us about your application, material and target color"
+        }
+      },
+      "products": {
+        "polymaster": "Polymaster (Masterbatch)",
+        "polydry": "Polydry (Powder)",
+        "polyadd": "Polyadd (Additives)",
+        "other": "Other / not sure yet"
+      },
+      "errors": {
+        "required": "Please fill in this field.",
+        "email": "Please enter a valid email address.",
+        "phone": "Please enter a valid phone or WhatsApp number.",
+        "tooLong": "This is too long. Please shorten it.",
+        "tooShort": "Please tell us a little more (at least 10 characters).",
+        "summary": "Please check the highlighted fields."
+      },
+      "submit": "Send enquiry",
+      "sending": "Sending…",
+      "failed": "We couldn’t send your enquiry right now. Please try again, or email us at",
+      "successTitle": "Thank you, your enquiry has been sent",
+      "successBody": "Our team will review your message and get back to you soon. For anything urgent, reach us on WhatsApp.",
+      "sendAnother": "Send another enquiry"
+    },
+    "channels": {
+      "eyebrow": "OTHER WAYS TO REACH US",
+      "title": "Prefer a conversation?",
+      "subtitle": "Choose the channel that works for you.",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "Chat with us on WhatsApp at {number} (opens in a new tab)",
+      "email": "Email",
+      "emailLabel": "Send an email to {email}",
+      "wechat": "微信",
+      "wechatName": "WeChat",
+      "wechatId": "ID: {id}",
+      "phone": "Phone",
+      "callLabel": "Call {number}",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyLabel": "Copy {value}"
+    },
+    "visit": {
+      "title": "Plan your visit",
+      "subtitle": "Get directions to our headquarters and manufacturing plant below.",
+      "label": "HQ & Factory",
+      "name": "PT Polycolor Prima Perkasa",
+      "address": [
+        "Jl. Jababeka XVII A Blok V No. 83 B",
+        "Cikarang Industrial Estate, Karangbaru",
+        "North Cikarang, Bekasi, West Java 17832"
+      ],
+      "button": "Google Maps",
+      "buttonLabel": "Open our location in Google Maps (opens in a new tab)",
+      "mapTitle": "Map showing PT Polycolor Prima Perkasa in Cikarang Industrial Estate"
+    }
   }
 }

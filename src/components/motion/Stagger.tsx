@@ -19,7 +19,39 @@ export function StaggerOnLoad({ children, className }: { children: ReactNode; cl
   );
 }
 
-export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
+/** Same sequence as StaggerOnLoad, but plays once when the group scrolls into view. */
+export function StaggerInView({
+  children,
+  className,
+  as = "div",
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "div" | "ul";
+}) {
+  const reduce = useReducedMotion();
+  const variants: Variants = {
+    hidden: {},
+    show: { transition: reduce ? {} : { staggerChildren: MOTION_STAGGER * 0.7 } },
+  };
+  const Tag = as === "ul" ? motion.ul : motion.div;
+
+  return (
+    <Tag className={className} variants={variants} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
+      {children}
+    </Tag>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className,
+  as = "div",
+}: {
+  children: ReactNode;
+  className?: string;
+  as?: "div" | "li";
+}) {
   const reduce = useReducedMotion();
   const variants: Variants = {
     hidden: { opacity: 0, y: MOTION_OFFSET_Y },
@@ -30,9 +62,11 @@ export function StaggerItem({ children, className }: { children: ReactNode; clas
     },
   };
 
+  const Tag = as === "li" ? motion.li : motion.div;
+
   return (
-    <motion.div className={className} variants={variants}>
+    <Tag className={className} variants={variants}>
       {children}
-    </motion.div>
+    </Tag>
   );
 }
