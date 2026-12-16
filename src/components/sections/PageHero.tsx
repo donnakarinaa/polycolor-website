@@ -9,6 +9,8 @@ type PageHeroProps = {
   eyebrow?: ReactNode;
   title: string;
   subtitle?: ReactNode;
+  /** Links under the subtitle, e.g. the "About Us" arrow link on Careers. */
+  actions?: ReactNode;
   /** Background: a video slot (see lib/media.ts) or a static photo. */
   media: { video: HeroVideoSource } | { image: string };
   /** Pinned to the bottom of the banner, e.g. the SectionTabs row. */
@@ -22,7 +24,7 @@ type PageHeroProps = {
  * a Book eyebrow, a 60/86 Bold title and a 24/38 Book subtitle in a 700px
  * column, with an optional row pinned to the bottom edge.
  */
-export function PageHero({ id, eyebrow, title, subtitle, media, bottom, size = "full" }: PageHeroProps) {
+export function PageHero({ id, eyebrow, title, subtitle, actions, media, bottom, size = "full" }: PageHeroProps) {
   const height =
     size === "full"
       ? "min-h-[620px] md:min-h-[760px] lg:h-[826px] lg:min-h-0"
@@ -63,6 +65,7 @@ export function PageHero({ id, eyebrow, title, subtitle, media, bottom, size = "
               </StaggerItem>
             )}
           </div>
+          {actions && <StaggerItem>{actions}</StaggerItem>}
         </StaggerOnLoad>
 
         {bottom && <div className="mt-auto pt-14">{bottom}</div>}

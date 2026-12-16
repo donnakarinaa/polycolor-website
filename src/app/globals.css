@@ -18,6 +18,8 @@
   --color-teal: #00dfbb;
   --color-sky: #00d2fc;
   --color-surface: #f1f7fb;
+  --color-edge: rgba(201, 216, 236, 0.5); /* careers search card and job card borders */
+  --color-muted: #656c74; /* careers card meta (department, date posted) */
   --color-footer: #102d50;
   --color-footer-text: #c9dbee;
   --color-footer-muted: #9cb5d0;
