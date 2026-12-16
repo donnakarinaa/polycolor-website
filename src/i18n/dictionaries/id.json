@@ -181,10 +181,7 @@
       "wechatName": "WeChat",
       "wechatId": "ID: {id}",
       "phone": "Telepon",
-      "callLabel": "Telepon {number}",
-      "copy": "Salin",
-      "copied": "Tersalin",
-      "copyLabel": "Salin {value}"
+      "callLabel": "Telepon {number}"
     },
     "visit": {
       "title": "Rencanakan kunjungan Anda",
@@ -200,5 +197,10 @@
       "buttonLabel": "Buka lokasi kami di Google Maps (tab baru)",
       "mapTitle": "Peta lokasi PT Polycolor Prima Perkasa di Kawasan Industri Cikarang"
     }
+  },
+  "comingSoon": {
+    "eyebrow": "SEGERA HADIR",
+    "body": "Kami sedang menyempurnakan halaman ini. Sementara itu, tim kami siap membantu kebutuhan Anda.",
+    "cta": "Hubungi kami"
   }
 }

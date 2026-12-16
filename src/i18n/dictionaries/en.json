@@ -181,10 +181,7 @@
       "wechatName": "WeChat",
       "wechatId": "ID: {id}",
       "phone": "Phone",
-      "callLabel": "Call {number}",
-      "copy": "Copy",
-      "copied": "Copied",
-      "copyLabel": "Copy {value}"
+      "callLabel": "Call {number}"
     },
     "visit": {
       "title": "Plan your visit",
@@ -200,5 +197,10 @@
       "buttonLabel": "Open our location in Google Maps (opens in a new tab)",
       "mapTitle": "Map showing PT Polycolor Prima Perkasa in Cikarang Industrial Estate"
     }
+  },
+  "comingSoon": {
+    "eyebrow": "COMING SOON",
+    "body": "We’re putting the finishing touches on this page. In the meantime, our team is happy to help with anything you need.",
+    "cta": "Contact us"
   }
 }
