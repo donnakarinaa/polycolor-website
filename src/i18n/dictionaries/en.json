@@ -27,9 +27,18 @@
     "id": "Bahasa Indonesia"
   },
   "productNames": {
-    "polymaster": { "name": "Polymaster", "category": "Masterbatch" },
-    "polydry": { "name": "Polydry", "category": "Powder" },
-    "polyadd": { "name": "Polyadd", "category": "Additives" }
+    "polymaster": {
+      "name": "Polymaster",
+      "category": "Masterbatch"
+    },
+    "polydry": {
+      "name": "Polydry",
+      "category": "Powder"
+    },
+    "polyadd": {
+      "name": "Polyadd",
+      "category": "Additives"
+    }
   },
   "hero": {
     "titleLine1": "Your partner in",
@@ -53,13 +62,13 @@
   },
   "products": {
     "eyebrow": "OUR PRODUCTS",
-    "title": "Three ways to bring color to life.",
+    "title": "Three ways to bring color to life",
     "viewAll": "View all products",
     "discoverMore": "Discover more",
     "discoverMoreLabel": "Discover more about {name}",
     "items": {
       "polymaster": "A masterbatch available in round and cylindrical cuts, processed through cutting-edge extruders and mesh systems to ensure the highest quality.",
-      "polydry": "A fine powder formulation that delivers vibrant, consistent color with excellent dispersion across a wide range of resins.",
+      "polydry": "A fine powder formulation, carefully mixed and refined for various applications, that offers the same vibrant color solution as our Polymaster masterbatches.",
       "polyadd": "A high-performance plastic additive that enhances the functionality of plastics beyond aesthetics, adding specific properties such as antistatic capabilities."
     }
   },
@@ -71,7 +80,7 @@
   "cta": {
     "eyebrow": "LET’S TALK COLOR",
     "headlineLine1": "Your next idea starts",
-    "headlineLine2": "with a conversation.",
+    "headlineLine2": "with a conversation",
     "button": "Contact us"
   },
   "footer": {
@@ -90,6 +99,7 @@
     "email": "Email"
   },
   "chat": {
+    "contactUs": "Contact us: show chat options",
     "whatsapp": "Chat with us on WhatsApp",
     "wechat": "Chat with us on WeChat",
     "wechatIdLabel": "Add us on WeChat",

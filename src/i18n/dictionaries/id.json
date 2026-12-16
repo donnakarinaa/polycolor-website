@@ -27,9 +27,18 @@
     "id": "Bahasa Indonesia"
   },
   "productNames": {
-    "polymaster": { "name": "Polymaster", "category": "Masterbatch" },
-    "polydry": { "name": "Polydry", "category": "Pewarna Bubuk" },
-    "polyadd": { "name": "Polyadd", "category": "Aditif Plastik" }
+    "polymaster": {
+      "name": "Polymaster",
+      "category": "Masterbatch"
+    },
+    "polydry": {
+      "name": "Polydry",
+      "category": "Pewarna Bubuk"
+    },
+    "polyadd": {
+      "name": "Polyadd",
+      "category": "Aditif Plastik"
+    }
   },
   "hero": {
     "titleLine1": "Mitra Anda menuju",
@@ -53,13 +62,13 @@
   },
   "products": {
     "eyebrow": "PRODUK KAMI",
-    "title": "Tiga cara menghidupkan warna.",
+    "title": "Tiga cara menghidupkan warna",
     "viewAll": "Lihat semua produk",
     "discoverMore": "Selengkapnya",
     "discoverMoreLabel": "Selengkapnya tentang {name}",
     "items": {
       "polymaster": "Masterbatch dalam bentuk potongan bulat dan silinder, diproses menggunakan ekstruder dan sistem mesh mutakhir untuk menjamin kualitas terbaik.",
-      "polydry": "Pewarna berbentuk bubuk halus yang menghasilkan warna cerah dan konsisten, dengan dispersi yang sangat baik pada berbagai jenis resin.",
+      "polydry": "Formulasi bubuk halus yang dicampur dan diolah secara cermat untuk beragam aplikasi, dengan solusi warna cerah yang sama seperti masterbatch Polymaster kami.",
       "polyadd": "Aditif plastik berperforma tinggi yang meningkatkan fungsi plastik melampaui estetika, dengan menambahkan sifat khusus seperti kemampuan antistatis."
     }
   },
@@ -71,7 +80,7 @@
   "cta": {
     "eyebrow": "MARI BICARAKAN WARNA",
     "headlineLine1": "Ide Anda berikutnya",
-    "headlineLine2": "berawal dari percakapan.",
+    "headlineLine2": "berawal dari percakapan",
     "button": "Hubungi kami"
   },
   "footer": {
@@ -90,6 +99,7 @@
     "email": "Email"
   },
   "chat": {
+    "contactUs": "Hubungi kami: tampilkan opsi chat",
     "whatsapp": "Chat dengan kami via WhatsApp",
     "wechat": "Chat dengan kami via WeChat",
     "wechatIdLabel": "Tambahkan kami di WeChat",

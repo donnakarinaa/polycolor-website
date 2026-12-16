@@ -16,7 +16,10 @@ const products: { key: "polymaster" | "polydry" | "polyadd"; image: ProductImage
   },
   {
     key: "polydry",
-    image: { src: "/images/product-polydry.png" },
+    image: {
+      src: "/images/card-polydry.jpg",
+      box: { left: "-138.94%", top: "-189.46%", width: "357.84%", height: "426%" },
+    },
   },
   {
     key: "polyadd",
@@ -37,12 +40,12 @@ export function Products({ lang, dict, names }: ProductsProps) {
   const productsHref = localeHref(lang, routes.products);
 
   return (
-    <section id="products" aria-labelledby="products-title" className="bg-surface shadow-section-inset">
-      <div className="mx-auto flex max-w-[1344px] flex-col justify-center gap-10 px-5 py-16 md:px-8 lg:min-h-[827px] lg:gap-20 lg:py-[60px]">
+    <section id="products" aria-labelledby="products-title" className="bg-surface">
+      <div className="mx-auto flex max-w-frame flex-col gap-10 px-5 py-16 md:px-10 lg:gap-[72px] lg:px-20 lg:py-[100px]">
         <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div className="flex max-w-[780px] flex-col gap-1 font-bold">
-            <p className="text-xs leading-4 text-brand-600">{dict.eyebrow}</p>
-            <h2 id="products-title" className="text-[32px] leading-10 text-ink md:text-5xl">
+          <div className="flex max-w-[780px] flex-col gap-2 text-brand-600">
+            <p className="text-base">{dict.eyebrow}</p>
+            <h2 id="products-title" className="font-bold text-[28px] leading-9 md:text-4xl">
               {dict.title}
             </h2>
           </div>
