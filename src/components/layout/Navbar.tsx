@@ -70,6 +70,8 @@ export function Navbar({ lang, dict }: NavbarProps) {
   // Section links (Our Products, Careers) also light up on their sub-pages.
   const inSection = (path: string) =>
     pathname === href(path) ? "page" : path !== routes.home && pathname.startsWith(`${href(path)}/`) ? "true" : undefined;
+  // Job postings (/careers/[job-slug]) follow the Figma header, which has no Company Profile button.
+  const showCompanyProfile = !pathname.startsWith(`${href(routes.careers)}/`);
 
   const items = [
     // Same order as the Figma navbar.
@@ -232,7 +234,9 @@ export function Navbar({ lang, dict }: NavbarProps) {
         </ul>
 
         <div className="flex items-center gap-1 lg:gap-3">
-          <CompanyProfileLink label={nav.companyProfile} ariaLabel={nav.companyProfileLabel} className="hidden lg:flex" />
+          {showCompanyProfile && (
+            <CompanyProfileLink label={nav.companyProfile} ariaLabel={nav.companyProfileLabel} className="hidden lg:flex" />
+          )}
           <LanguageSwitcher lang={lang} dict={dict.language} />
 
           <button
@@ -321,9 +325,11 @@ export function Navbar({ lang, dict }: NavbarProps) {
               </li>
             ),
           )}
-          <li className="pb-4 pt-3">
-            <CompanyProfileLink label={nav.companyProfile} ariaLabel={nav.companyProfileLabel} className="h-11 w-full sm:w-auto" />
-          </li>
+          {showCompanyProfile && (
+            <li className="pb-4 pt-3">
+              <CompanyProfileLink label={nav.companyProfile} ariaLabel={nav.companyProfileLabel} className="h-11 w-full sm:w-auto" />
+            </li>
+          )}
         </ul>
       </div>
     </header>

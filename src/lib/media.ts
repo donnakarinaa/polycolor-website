@@ -26,8 +26,8 @@ export const heroVideos = {
   contact: { src: "/videos/contact-hero.mp4", poster: "/images/contact-hero-poster.jpg" },
 } satisfies Record<string, HeroVideoSource>;
 
-/** Static banner photo for /careers/[job-slug] (the one page without a hero video). */
-export const jobHeroImage = "/images/hero-poster.jpg";
+/** Static banner photo for /careers/[job-slug] (the one page without a hero video): the Figma team photo. */
+export const jobHeroImage = "/images/careers/job-hero.jpg";
 
 /** Product page photos (1027 x 638 in Figma). No third-party logos or client brands. */
 export const productImages = {

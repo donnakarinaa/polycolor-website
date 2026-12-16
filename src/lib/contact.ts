@@ -12,7 +12,7 @@ export const WECHAT_ID = "ivhanricardo";
 export const CONTACT_EMAIL = "hello@polycolor.co.id";
 
 /** HR inbox shown on job postings ("Have questions? Contact HR"). */
-export const HR_EMAIL = "[HR_EMAIL]";
+export const HR_EMAIL = "hr@polycolor.co.id";
 
 /** Office lines: `display` is what visitors read, `tel` is what their phone dials. */
 export const PHONE_NUMBERS = [

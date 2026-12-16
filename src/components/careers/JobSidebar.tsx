@@ -1,67 +1,136 @@
 "use client";
 
-import { useId } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/getDictionary";
-import { hrEmailUrl, HR_EMAIL } from "@/lib/contact";
+import { hrEmailUrl, HR_EMAIL, whatsappUrl } from "@/lib/contact";
+import { MOTION_EASE } from "@/lib/motion";
 import { useScrollSpy } from "@/lib/useScrollSpy";
 
 export const jobSections = ["overview", "responsibilities", "requirements", "apply"] as const;
+type Section = (typeof jobSections)[number];
+const isSection = (id: string): id is Section => (jobSections as readonly string[]).includes(id);
+
+type Dict = Dictionary["jobPage"];
 
 /**
- * "ON THIS SECTION" navigation for a job posting, plus the HR contact box.
- * Sticky beside the content on desktop; on smaller screens the links become a
- * scrollable row and the HR box sits under the form (see the page layout).
+ * Smooth-scrolls to a section and moves focus there (for keyboard and screen
+ * reader users) without a second jump. Calls `done` once scrolling settles.
  */
-export function JobSectionNav({ dict }: { dict: Dictionary["jobPage"] }) {
-  const active = useScrollSpy(jobSections) ?? "overview";
+function scrollToSection(id: Section, reduce: boolean, done: () => void) {
+  const target = document.getElementById(id);
+  if (!target) return done();
+  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  history.replaceState(null, "", `#${id}`);
+  target.focus({ preventScroll: true });
+
+  let timer = 0;
+  const finish = () => {
+    window.removeEventListener("scrollend", finish);
+    window.clearTimeout(timer);
+    done();
+  };
+  window.addEventListener("scrollend", finish, { once: true });
+  // Browsers without `scrollend`, or a target that is already in place.
+  timer = window.setTimeout(finish, reduce ? 50 : 1200);
+}
+
+/**
+ * Left column of a job posting: the "ON THIS PAGE" links and the HR card.
+ * Sticky beside the content from tablet up; on phones it stacks above the
+ * content as a two column grid, like the Figma mobile frame.
+ */
+export function JobSidebar({ dict }: { dict: Dict }) {
+  const reduce = !!useReducedMotion();
+  const spied = useScrollSpy(jobSections);
+  // While a click-triggered scroll runs, the clicked item stays highlighted
+  // instead of the indicator flicking through every section on the way.
+  const [pinned, setPinned] = useState<Section | null>(null);
+  const reduceRef = useRef(reduce);
+  useEffect(() => {
+    reduceRef.current = reduce;
+  }, [reduce]);
+
+  const active: Section = pinned ?? (spied && isSection(spied) ? spied : "overview");
+
+  // Handles these links and the hero's "Apply Now" / "View Details" links alike.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element).closest?.("a[href^='#']");
+      const id = link?.getAttribute("href")?.slice(1) ?? "";
+      if (!isSection(id)) return;
+      event.preventDefault();
+      setPinned(id);
+      scrollToSection(id, reduceRef.current, () => setPinned(null));
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   return (
-    <nav aria-labelledby="on-this-section" className="flex flex-col gap-4">
-      <p id="on-this-section" className="font-inter font-semibold text-sm tracking-wide text-cyan">
-        {dict.onThisSection}
-      </p>
-      <ol className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-8 md:px-8 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:border-l-2 lg:border-gray-5 lg:px-0">
-        {jobSections.map((key, i) => {
-          const current = active === key;
-          return (
-            <li key={key} className="shrink-0">
-              <a
-                href={`#${key}`}
-                aria-current={current ? "location" : undefined}
-                className={`flex items-center gap-3 whitespace-nowrap rounded-sm px-4 py-2.5 font-bold text-base transition-colors lg:-ml-0.5 lg:rounded-none lg:border-l-2 lg:py-2 ${
-                  current
-                    ? "bg-brand-600 text-white lg:border-brand-600 lg:bg-transparent lg:text-brand-600"
-                    : "bg-surface text-slate hover:text-brand-600 lg:border-transparent lg:bg-transparent"
-                }`}
-              >
-                <span aria-hidden className="font-inter text-xs opacity-70">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {dict.sections[key]}
-              </a>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
+    <aside className="flex flex-col gap-7 md:sticky md:top-[106px]">
+      <nav aria-labelledby="on-this-page" className="flex flex-col gap-4">
+        <h2 id="on-this-page" className="font-black text-xl text-brand-700">
+          {dict.onThisPage}
+        </h2>
+        <ul className="grid grid-cols-2 md:grid-cols-1">
+          {jobSections.map((id) => {
+            const current = active === id;
+            return (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={current ? "location" : undefined}
+                  className={`relative isolate flex min-h-[52px] items-center rounded-xs p-2.5 text-base leading-8 transition-colors duration-300 sm:text-xl ${
+                    current ? "font-bold text-brand-700" : "text-[#71849b] hover:bg-[#c8e6ff50] hover:text-brand-600"
+                  }`}
+                >
+                  {current && (
+                    <motion.span
+                      layoutId="job-section-indicator"
+                      aria-hidden
+                      transition={{ duration: reduce ? 0 : 0.4, ease: MOTION_EASE }}
+                      className="absolute inset-0 -z-10 rounded-xs bg-[#c8e6ff80]"
+                    >
+                      <span className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-brand-700" />
+                    </motion.span>
+                  )}
+                  {dict.sections[id]}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <HrCard dict={dict} />
+    </aside>
   );
 }
 
-export function HrContactBox({ dict }: { dict: Dictionary["jobPage"] }) {
-  const titleId = useId();
+/** Figma "Questions?" card: brand blue to teal gradient, 20/32 white copy. */
+function HrCard({ dict }: { dict: Dict }) {
+  const link = "underline decoration-white/50 underline-offset-4 transition-[text-decoration-color] hover:decoration-white";
   return (
-    <aside aria-labelledby={titleId} className="flex flex-col gap-3 rounded-lg bg-(image:--gradient-cta) p-6 text-white">
-      <h2 id={titleId} className="font-bold text-xl">
+    <section
+      aria-labelledby="hr-card-title"
+      className="flex flex-col gap-2.5 rounded-md bg-[linear-gradient(90deg,#0044a2_0%,#008377_108%)] px-5 py-3.5 text-lg leading-8 text-hero-text transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-card-hover sm:text-xl"
+    >
+      <h2 id="hr-card-title" className="font-black">
         {dict.hrTitle}
       </h2>
-      <p className="font-helixa-book text-base leading-[1.6] text-hero-subtitle">{dict.hrBody}</p>
-      <a
-        href={hrEmailUrl}
-        className="mt-1 flex h-11 items-center justify-center gap-2 self-start rounded-sm bg-white px-4 font-inter font-semibold text-base text-brand-600 transition-[translate] hover:-translate-y-0.5"
-      >
-        {dict.hrButton}
-      </a>
-      <p className="break-all font-inter text-sm text-hero-subtitle">{HR_EMAIL}</p>
-    </aside>
+      <p>
+        {dict.hrBodyStart}{" "}
+        <a href={hrEmailUrl} className={`break-words ${link}`}>
+          {HR_EMAIL}
+        </a>{" "}
+        {dict.hrBodyMiddle}{" "}
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className={link}>
+          {dict.hrWhatsapp}
+        </a>
+        .
+      </p>
+    </section>
   );
 }

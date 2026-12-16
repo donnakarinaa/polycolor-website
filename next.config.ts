@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
-    // Job applications upload a CV of up to 5 MB (see src/lib/forms.ts) through a Server Action.
-    serverActions: { bodySizeLimit: "6mb" },
+    // Job applications upload up to four files of 5 MB each (see src/lib/application.ts) through a Server Action.
+    serverActions: { bodySizeLimit: "21mb" },
   },
   turbopack: {
     rules: {
