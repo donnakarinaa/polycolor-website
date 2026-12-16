@@ -51,7 +51,7 @@ export function ProductCard({ name, category, description, href, linkLabel, link
         <Link
           href={href}
           aria-label={linkAriaLabel}
-          className="mt-auto flex items-center gap-1 font-black text-lg leading-[30px] text-brand-600 after:absolute after:inset-0 after:content-['']"
+          className="mt-auto flex items-center gap-1 font-bold text-lg leading-[30px] text-brand-600 after:absolute after:inset-0 after:content-['']"
         >
           <span className="link-underline">{linkLabel}</span>
           <Image

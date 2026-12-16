@@ -5,7 +5,7 @@ import { VideoFrame } from "./VideoFrame";
 
 export function About({ dict }: { dict: Dictionary["about"] }) {
   return (
-    <section id="about" aria-labelledby="about-title" className="px-5 py-20 md:px-8 lg:py-[120px]">
+    <section id="about" aria-labelledby="about-title" className="px-5 py-20 md:px-8 lg:py-[100px]">
       <div className="mx-auto flex max-w-about flex-col items-center gap-10 lg:gap-[60px]">
         <Reveal className="w-full">
           <VideoFrame title={dict.videoTitle} playLabel={dict.playVideo} />
@@ -13,13 +13,12 @@ export function About({ dict }: { dict: Dictionary["about"] }) {
 
         <Reveal className="flex w-full flex-col gap-10 lg:flex-row lg:items-center lg:gap-4">
           <div className="flex w-full flex-col gap-8 lg:w-[332.5px] lg:shrink-0 lg:gap-[119px]">
-            <div className="flex items-start gap-20">
-              <div className="flex w-[228px] flex-col gap-1.5 text-brand-650">
+            <div className="flex items-start">
+              <div className="flex w-[228px] flex-col gap-1.5 text-brand-600">
                 <p className="font-helixa-book text-2xl">{dict.establishedLabel}</p>
                 <p className="font-bold text-4xl">{dict.establishedDate}</p>
-                <p className="mt-1.5 font-helixa-book text-base text-brand-500">{dict.experience}</p>
+                <p className="mt-1.5 font-helixa-book text-base text-slate">{dict.experience}</p>
               </div>
-              <Image src="/icons/chevron-blue.svg" alt="" width={24} height={24} unoptimized className="hidden lg:block" />
             </div>
 
             <div className="flex items-center gap-5">
@@ -36,14 +35,14 @@ export function About({ dict }: { dict: Dictionary["about"] }) {
 
           <div className="flex w-full flex-col gap-7 lg:max-w-[680px] lg:flex-1">
             <div className="flex flex-col gap-3">
-              <h2 id="about-title" className="font-bold text-4xl text-brand-700 md:text-5xl">
+              <h2 id="about-title" className="font-bold text-4xl text-brand-600 md:text-5xl">
                 {dict.title} <span className="text-[0.75em]" aria-hidden>Ⓒ</span>
               </h2>
-              <p className="text-2xl text-brand-500 md:text-3xl">
+              <p className="text-2xl text-brand-600 md:text-3xl">
                 {dict.lead}
               </p>
             </div>
-            <p className="text-lg leading-[30px] text-body md:text-xl md:leading-8">
+            <p className="text-lg leading-[30px] text-slate md:text-xl md:leading-8">
               {dict.body}
             </p>
           </div>

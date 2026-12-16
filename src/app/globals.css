@@ -7,19 +7,17 @@
 @theme {
   /* Colors */
   --color-brand-700: #0044a2; /* headings */
-  --color-brand-650: #004c99; /* "Established in" */
   --color-brand-600: #07439d; /* links, CTA button text */
   --color-brand-500: #276ab5; /* subheadings */
   --color-ink: #102d50;
   --color-slate: #60758a; /* product card descriptions */
   --color-charcoal: #363636;
-  --color-body: #989898;
   --color-gray-5: #e5e5ea;
   --color-cyan: #50d0f8;
   --color-teal: #00dfbb;
   --color-sky: #00d2fc;
   --color-surface: #f1f7fb;
-  --color-footer: #082a59;
+  --color-footer: #102d50;
   --color-footer-text: #c9dbee;
   --color-footer-muted: #9cb5d0;
   --color-hero-text: #fefefe;
@@ -70,7 +68,6 @@
   /* Shadows */
   --shadow-float: 0 0 2px rgba(0, 0, 0, 0.25);
   --shadow-card-hover: 0 16px 40px -12px rgba(8, 42, 89, 0.25);
-  --shadow-section-inset: inset 0 4px 4px 0 rgba(165, 165, 165, 0.25);
   --shadow-menu: 0 18px 40px -12px rgba(8, 42, 89, 0.35);
 
   /* Gradients */
