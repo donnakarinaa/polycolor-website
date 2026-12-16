@@ -358,42 +358,94 @@
     }
   },
   "contactPage": {
-    "metaTitle": "Contact Us | Polycolor",
-    "metaDescription": "Contact PT Polycolor Prima Perkasa in Cikarang, Bekasi. Send an inquiry or reach us on WhatsApp, WeChat or email.",
-    "heroEyebrow": "Contact Us",
-    "heroTitle": "Let’s talk color",
-    "heroSubtitle": "Tell us about your next project. Our team will get back to you shortly.",
-    "formEyebrow": "SEND AN INQUIRY",
-    "formTitle": "How can we help?",
-    "formIntro": "Fill in the form and our sales team will reply within one business day.",
-    "fields": {
-      "name": "Name",
-      "company": "Company",
-      "email": "Email",
-      "phone": "Phone",
-      "product": "Product interest",
-      "productPlaceholder": "Select a product",
-      "productGeneral": "Not sure yet / General inquiry",
-      "message": "Message",
-      "messagePlaceholder": "Tell us about your resin, application, target color and quantity."
+    "meta": {
+      "title": "Contact Us | Polycolor",
+      "description": "Get in touch with PT Polycolor Prima Perkasa about masterbatch, powder colorants and plastic additives. Send an enquiry, chat on WhatsApp or WeChat, email or call our Cikarang office."
     },
-    "submit": "Send inquiry",
-    "successTitle": "Thank you, your inquiry has been sent",
-    "successBody": "Our team will review your message and get back to you within one business day.",
-    "sendAnother": "Send another inquiry",
-    "channelsTitle": "Chat with us directly",
-    "channelsIntro": "Prefer a quick chat? Reach our team on your favorite channel.",
-    "whatsapp": "WhatsApp",
-    "wechat": "WeChat",
-    "email": "Email",
-    "addressTitle": "Visit our factory",
-    "phoneLabel": "Phone",
-    "directions": "Get directions",
-    "directionsLabel": "Get directions in Google Maps (opens in a new tab)",
-    "ctaEyebrow": "LET’S TALK COLOR",
-    "ctaLine1": "Your next idea starts",
-    "ctaLine2": "with a conversation",
-    "ctaButton": "Send an inquiry"
+    "hero": {
+      "eyebrow": "Contact Us",
+      "title": "Let’s start with your next idea",
+      "subtitle": "Quality is at the heart of everything we do at PT Polycolor Prima Perkasa"
+    },
+    "form": {
+      "title": "Tell us what you’re working on",
+      "subtitle": "Discover your opportunities and schedule a consult with our team",
+      "requiredNote": "Fields marked with an asterisk are required.",
+      "fields": {
+        "name": {
+          "label": "Full Name",
+          "placeholder": "Your name"
+        },
+        "company": {
+          "label": "Company",
+          "placeholder": "Company name"
+        },
+        "email": {
+          "label": "Email address",
+          "placeholder": "you@company.com"
+        },
+        "phone": {
+          "label": "Phone / WhatsApp",
+          "placeholder": "WhatsApp number"
+        },
+        "product": {
+          "label": "Product interest",
+          "placeholder": "Select a product"
+        },
+        "message": {
+          "label": "Your message",
+          "placeholder": "Tell us about your application, material and target color"
+        }
+      },
+      "products": {
+        "polymaster": "Polymaster (Masterbatch)",
+        "polydry": "Polydry (Powder)",
+        "polyadd": "Polyadd (Additives)",
+        "other": "Other / not sure yet"
+      },
+      "errors": {
+        "required": "Please fill in this field.",
+        "email": "Please enter a valid email address.",
+        "phone": "Please enter a valid phone or WhatsApp number.",
+        "tooLong": "This is too long. Please shorten it.",
+        "tooShort": "Please tell us a little more (at least 10 characters).",
+        "summary": "Please check the highlighted fields."
+      },
+      "submit": "Send enquiry",
+      "sending": "Sending…",
+      "failed": "We couldn’t send your enquiry right now. Please try again, or email us at",
+      "successTitle": "Thank you, your enquiry has been sent",
+      "successBody": "Our team will review your message and get back to you soon. For anything urgent, reach us on WhatsApp.",
+      "sendAnother": "Send another enquiry"
+    },
+    "channels": {
+      "eyebrow": "OTHER WAYS TO REACH US",
+      "title": "Prefer a conversation?",
+      "subtitle": "Choose the channel that works for you.",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "Chat with us on WhatsApp at {number} (opens in a new tab)",
+      "email": "Email",
+      "emailLabel": "Send an email to {email}",
+      "wechat": "微信",
+      "wechatName": "WeChat",
+      "wechatId": "ID: {id}",
+      "phone": "Phone",
+      "callLabel": "Call {number}"
+    },
+    "visit": {
+      "title": "Plan your visit",
+      "subtitle": "Get directions to our headquarters and manufacturing plant below.",
+      "label": "HQ & Factory",
+      "name": "PT Polycolor Prima Perkasa",
+      "address": [
+        "Jl. Jababeka XVII A Blok V No. 83 B",
+        "Cikarang Industrial Estate, Karangbaru",
+        "North Cikarang, Bekasi, West Java 17832"
+      ],
+      "button": "Google Maps",
+      "buttonLabel": "Open our location in Google Maps (opens in a new tab)",
+      "mapTitle": "Map showing PT Polycolor Prima Perkasa in Cikarang Industrial Estate"
+    }
   },
   "careersPage": {
     "metaTitle": "Careers | Polycolor",

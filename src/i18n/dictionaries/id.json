@@ -109,5 +109,95 @@
     "copy": "Salin ID",
     "copied": "Tersalin!",
     "close": "Tutup"
+  },
+  "contactPage": {
+    "meta": {
+      "title": "Hubungi Kami | Polycolor",
+      "description": "Hubungi PT Polycolor Prima Perkasa untuk masterbatch, pewarna bubuk, dan aditif plastik. Kirim pertanyaan, chat melalui WhatsApp atau WeChat, email, atau telepon kantor kami di Cikarang."
+    },
+    "hero": {
+      "eyebrow": "Hubungi Kami",
+      "title": "Mari mulai dari ide Anda berikutnya",
+      "subtitle": "Kualitas adalah inti dari semua yang kami lakukan di PT Polycolor Prima Perkasa"
+    },
+    "form": {
+      "title": "Ceritakan proyek Anda",
+      "subtitle": "Temukan peluang Anda dan jadwalkan konsultasi dengan tim kami",
+      "requiredNote": "Kolom bertanda bintang wajib diisi.",
+      "fields": {
+        "name": {
+          "label": "Nama Lengkap",
+          "placeholder": "Nama Anda"
+        },
+        "company": {
+          "label": "Perusahaan",
+          "placeholder": "Nama perusahaan"
+        },
+        "email": {
+          "label": "Alamat email",
+          "placeholder": "anda@perusahaan.com"
+        },
+        "phone": {
+          "label": "Telepon / WhatsApp",
+          "placeholder": "Nomor WhatsApp"
+        },
+        "product": {
+          "label": "Produk yang diminati",
+          "placeholder": "Pilih produk"
+        },
+        "message": {
+          "label": "Pesan Anda",
+          "placeholder": "Ceritakan aplikasi, material, dan warna target Anda"
+        }
+      },
+      "products": {
+        "polymaster": "Polymaster (Masterbatch)",
+        "polydry": "Polydry (Bubuk)",
+        "polyadd": "Polyadd (Aditif)",
+        "other": "Lainnya / belum yakin"
+      },
+      "errors": {
+        "required": "Kolom ini wajib diisi.",
+        "email": "Masukkan alamat email yang valid.",
+        "phone": "Masukkan nomor telepon atau WhatsApp yang valid.",
+        "tooLong": "Isian terlalu panjang. Mohon dipersingkat.",
+        "tooShort": "Mohon jelaskan sedikit lebih detail (minimal 10 karakter).",
+        "summary": "Mohon periksa kolom yang ditandai."
+      },
+      "submit": "Kirim pertanyaan",
+      "sending": "Mengirim…",
+      "failed": "Pertanyaan Anda belum dapat terkirim. Silakan coba lagi, atau kirim email ke",
+      "successTitle": "Terima kasih, pertanyaan Anda telah terkirim",
+      "successBody": "Tim kami akan meninjau pesan Anda dan segera menghubungi Anda. Untuk keperluan mendesak, hubungi kami melalui WhatsApp.",
+      "sendAnother": "Kirim pertanyaan lain"
+    },
+    "channels": {
+      "eyebrow": "CARA LAIN MENGHUBUNGI KAMI",
+      "title": "Lebih suka mengobrol langsung?",
+      "subtitle": "Pilih saluran yang paling nyaman untuk Anda.",
+      "whatsapp": "WhatsApp",
+      "whatsappLabel": "Chat dengan kami di WhatsApp {number} (tab baru)",
+      "email": "Email",
+      "emailLabel": "Kirim email ke {email}",
+      "wechat": "微信",
+      "wechatName": "WeChat",
+      "wechatId": "ID: {id}",
+      "phone": "Telepon",
+      "callLabel": "Telepon {number}"
+    },
+    "visit": {
+      "title": "Rencanakan kunjungan Anda",
+      "subtitle": "Petunjuk arah ke kantor pusat dan pabrik kami ada di bawah ini.",
+      "label": "Kantor Pusat & Pabrik",
+      "name": "PT Polycolor Prima Perkasa",
+      "address": [
+        "Jl. Jababeka XVII A Blok V No. 83 B",
+        "Kawasan Industri Cikarang, Karangbaru",
+        "Cikarang Utara, Bekasi, Jawa Barat 17832"
+      ],
+      "button": "Google Maps",
+      "buttonLabel": "Buka lokasi kami di Google Maps (tab baru)",
+      "mapTitle": "Peta lokasi PT Polycolor Prima Perkasa di Kawasan Industri Cikarang"
+    }
   }
 }

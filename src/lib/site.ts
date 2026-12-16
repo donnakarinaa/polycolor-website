@@ -32,5 +32,5 @@ export const isProductKey = (value: string): value is ProductKey => (productKeys
  */
 export const builtRoutes: readonly string[] = [...Object.values(routes), `${routes.careers}/*`];
 
-/** Contact page link that pre-selects a product in the inquiry form. */
-export const enquireHref = (product: ProductKey) => `${routes.contact}?product=${product}#inquiry`;
+/** Contact page link that pre-selects a product in the enquiry form. */
+export const enquireHref = (product: ProductKey) => `${routes.contact}?product=${product}#enquiry`;

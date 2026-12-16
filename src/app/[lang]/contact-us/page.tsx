@@ -1,20 +1,26 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ContactChannels } from "@/components/contact/ContactChannels";
-import { InquiryForm } from "@/components/contact/InquiryForm";
-import { Reveal } from "@/components/motion/Reveal";
+import { ChannelCards } from "@/components/contact/ChannelCards";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { VisitSection } from "@/components/contact/VisitSection";
 import { Cta } from "@/components/sections/Cta";
 import { PageHero } from "@/components/sections/PageHero";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { hasLocale } from "@/i18n/config";
+import { hasLocale, localeHref, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { heroVideos } from "@/lib/media";
+import { routes } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact-us">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
-  const t = (await getDictionary(lang)).contactPage;
-  return { title: t.metaTitle, description: t.metaDescription };
+  const { contactPage } = await getDictionary(lang);
+  return {
+    title: contactPage.meta.title,
+    description: contactPage.meta.description,
+    alternates: {
+      languages: Object.fromEntries(locales.map((l) => [l, localeHref(l, routes.contact)])),
+    },
+  };
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact-us">) {
@@ -27,38 +33,25 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
     <>
       <PageHero
         id="contact-hero-title"
-        size="compact"
-        eyebrow={<p>{t.heroEyebrow}</p>}
-        title={t.heroTitle}
-        subtitle={<p>{t.heroSubtitle}</p>}
+        eyebrow={<p>{t.hero.eyebrow}</p>}
+        title={t.hero.title}
+        subtitle={<p>{t.hero.subtitle}</p>}
         media={{ video: heroVideos.contact }}
       />
-
-      <section id="inquiry" data-anchor aria-labelledby="inquiry-title" className="px-5 py-16 md:px-8 lg:py-[100px]">
-        <div className="mx-auto grid w-full max-w-frame grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-16 lg:px-12">
-          <Reveal className="flex flex-col gap-8">
-            <div className="flex flex-col gap-3">
-              <SectionHeading id="inquiry-title" eyebrow={t.formEyebrow} title={t.formTitle} />
-              <p className="font-helixa-book text-lg text-slate">{t.formIntro}</p>
-            </div>
-            <InquiryForm lang={lang} dict={t} formDict={dict.form} productNames={dict.productNames} />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ContactChannels dict={t} chat={dict.chat} />
-          </Reveal>
-        </div>
-      </section>
-
+      <ContactForm dict={t.form} />
+      <ChannelCards dict={t.channels} chat={dict.chat} />
+      <VisitSection dict={t.visit} />
+      {/* On this page the CTA scrolls back up to the enquiry form. */}
       <Cta
-        eyebrow={t.ctaEyebrow}
+        eyebrow={dict.cta.eyebrow}
         title={
           <>
-            {t.ctaLine1}
+            {dict.cta.headlineLine1}
             <br />
-            {t.ctaLine2}
+            {dict.cta.headlineLine2}
           </>
         }
-        actions={[{ label: t.ctaButton, href: "#inquiry" }]}
+        actions={[{ label: dict.cta.button, href: "#enquiry" }]}
       />
     </>
   );

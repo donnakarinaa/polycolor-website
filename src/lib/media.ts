@@ -23,7 +23,7 @@ export const heroVideos = {
   about: { src: undefined, poster: undefined },
   products: { src: "/videos/products-hero.mp4", poster: "/images/products/products-hero-poster.jpg" },
   careers: { src: undefined, poster: undefined },
-  contact: { src: undefined, poster: undefined },
+  contact: { src: "/videos/contact-hero.mp4", poster: "/images/contact-hero-poster.jpg" },
 } satisfies Record<string, HeroVideoSource>;
 
 /** Static banner photo for /careers/[job-slug] (the one page without a hero video). */

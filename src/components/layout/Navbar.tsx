@@ -72,11 +72,12 @@ export function Navbar({ lang, dict }: NavbarProps) {
     pathname === href(path) ? "page" : path !== routes.home && pathname.startsWith(`${href(path)}/`) ? "true" : undefined;
 
   const items = [
+    // Same order as the Figma navbar.
     { key: "home", label: nav.home, path: routes.home },
-    { key: "about", label: nav.about, path: routes.about },
     { key: "products", label: nav.products, path: routes.products, menu: true },
-    { key: "careers", label: nav.careers, path: routes.careers },
+    { key: "about", label: nav.about, path: routes.about },
     { key: "contact", label: nav.contact, path: routes.contact },
+    { key: "careers", label: nav.careers, path: routes.careers },
   ];
 
   const subItems = productKeys.map((key) => ({

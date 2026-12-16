@@ -92,10 +92,10 @@ export function Footer({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               <br />
               {t.phone}{" "}
               {PHONE_NUMBERS.map((phone, i) => (
-                <span key={phone}>
+                <span key={phone.tel}>
                   {i > 0 && " / "}
-                  <a href={telUrl(phone)} className="whitespace-nowrap transition-colors hover:text-cyan">
-                    {i === 0 ? phone : phone.slice(-4)}
+                  <a href={telUrl(phone.tel)} className="whitespace-nowrap transition-colors hover:text-cyan">
+                    {i === 0 ? phone.display : phone.display.slice(-4)}
                   </a>
                 </span>
               ))}
