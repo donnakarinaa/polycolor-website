@@ -64,19 +64,20 @@
       "iso": {
         "label": "ISO Certification",
         "title": "ISO 9001:2015 Certification",
-        "description": "Quality management system certification for PT Polycolor Prima Perkasa."
+        "description": "KBS Certification Services, certificate No. KBS-IND22003. Quality management system for the manufacture of masterbatch and powder."
       },
       "halal": {
         "label": "Halal Certificate",
         "title": "Halal Certificate",
-        "description": "Halal certification for Polycolor products."
+        "description": "Badan Penyelenggara Jaminan Produk Halal, certificate No. ID32410025605190825, with the product attachment."
       },
       "dialogLabel": "Certificate preview",
       "close": "Close",
       "placeholderTitle": "Certificate file coming soon",
       "placeholderBody": "A copy of this certificate will be available here shortly. For a copy today, please contact our team.",
-      "openFile": "Open in new tab",
-      "pdfTitle": "{name} (PDF)"
+      "openFile": "Open full size",
+      "pageAlt": "{name}, page {current} of {total}",
+      "pageLabel": "Page {current} of {total}"
     }
   },
   "products": {
@@ -350,7 +351,9 @@
         "labMill": "A Polycolor technician running a lab mill",
         "labExtruder": "Sample extrusion in the Polycolor laboratory",
         "team": "The Polycolor team on the production floor"
-      }
+      },
+      "pause": "Pause photo scrolling",
+      "play": "Play photo scrolling"
     },
     "cta": {
       "eyebrow": "LET’S TALK COLOR",
