@@ -82,9 +82,8 @@ function PanelContent({ tab, dict }: { tab: TabKey; dict: Dict }) {
  * Vision / Mission / Core Values tabs (Figma "vision_mission_core_value").
  * Rotates to the next tab every 15 seconds while the section is on screen,
  * holding while the pointer is over it. Once the visitor picks a tab (click,
- * keyboard or focus) rotation stops for good and the chosen tab stays put;
- * the Play button is the only way to restart it. With reduced motion the
- * section starts paused. A WAI-ARIA tablist: arrows, Home and End move.
+ * keyboard or focus) rotation stops for good and the chosen tab stays put.
+ * With reduced motion it does not rotate. A WAI-ARIA tablist: arrows, Home and End move.
  */
 export function ValuesTabs({ id, dict }: { id: string; dict: Dict }) {
   const [view, setView] = useState({ active: 0, previous: -1 });
@@ -159,19 +158,6 @@ export function ValuesTabs({ id, dict }: { id: string; dict: Dict }) {
       </h2>
       <Reveal className="mx-auto w-full max-w-about">
         <div ref={root} className="relative">
-          <div className="mb-2 flex justify-end">
-            <button
-              type="button"
-              onClick={() => setPlaying((p) => !p)}
-              className="flex min-h-11 items-center gap-2 rounded-sm px-3 font-bold text-sm text-brand-600 transition-colors hover:bg-surface"
-            >
-              <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                {playing ? <path d="M2 1h3v10H2zM7 1h3v10H7z" /> : <path d="M2 1l9 5-9 5z" />}
-              </svg>
-              {playing ? dict.pause : dict.play}
-            </button>
-          </div>
-
           <div
             onPointerEnter={(e) => {
               if (e.pointerType === "mouse") setHovered(true);
