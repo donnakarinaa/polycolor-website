@@ -61,7 +61,6 @@ export function Navbar({ lang, dict }: NavbarProps) {
   const subItems = productKeys.map((key) => ({
     key,
     name: dict.productNames[key].name,
-    category: dict.productNames[key].category,
     path: routes[key],
   }));
 
@@ -172,7 +171,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
                   <ul
                     id="products-menu"
                     aria-label={nav.productsMenuLabel}
-                    className="w-[260px] overflow-hidden rounded-md bg-white py-2 shadow-menu"
+                    className="w-[200px] overflow-hidden rounded-md bg-white py-2 shadow-menu"
                   >
                     {subItems.map((sub) => (
                       <li key={sub.key}>
@@ -180,12 +179,9 @@ export function Navbar({ lang, dict }: NavbarProps) {
                           href={href(sub.path)}
                           aria-current={current(sub.path)}
                           onClick={() => setProductsOpen(false)}
-                          className="flex flex-col gap-0.5 px-5 py-3 transition-colors hover:bg-surface focus-visible:bg-surface"
+                          className="flex px-5 py-3 transition-colors hover:bg-surface focus-visible:bg-surface"
                         >
-                          <span className="link-underline self-start font-black text-base leading-[1.2] text-brand-700">
-                            {sub.name}
-                          </span>
-                          <span className="font-helixa-book text-sm text-slate">{sub.category}</span>
+                          <span className="link-underline font-black text-base leading-[1.2] text-brand-700">{sub.name}</span>
                         </Link>
                       </li>
                     ))}
@@ -273,10 +269,9 @@ export function Navbar({ lang, dict }: NavbarProps) {
                         href={href(sub.path)}
                         aria-current={current(sub.path)}
                         onClick={closeMobile}
-                        className="flex items-baseline gap-2 py-2.5 text-white"
+                        className="flex py-2.5 text-white"
                       >
                         <span className="link-underline font-bold text-base">{sub.name}</span>
-                        <span className="font-helixa-book text-sm text-white/75">{sub.category}</span>
                       </Link>
                     </li>
                   ))}
