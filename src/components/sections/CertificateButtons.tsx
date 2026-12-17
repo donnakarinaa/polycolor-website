@@ -4,19 +4,25 @@ import Image from "next/image";
 import { useState } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { format, type Dictionary } from "@/i18n/getDictionary";
-import { certificateFiles, type CertificateKey } from "@/lib/media";
+import { CERTIFICATE_PAGE_SIZE, certificateFiles, type CertificateKey } from "@/lib/media";
 
 type Dict = Dictionary["about"]["certificates"];
 
+const arrow = (
+  <svg aria-hidden width="18" height="18" viewBox="0 0 18 18" fill="none" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+    <path d="M12.75 12.75v-7.5h-7.5m7.5 0l-7.5 7.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+  </svg>
+);
+
 const keys: CertificateKey[] = ["iso", "halal"];
-const isPdf = (file: string) => /\.pdf($|[?#])/i.test(file);
 
-/** The attached file (PDF viewer or image), or the certification mark with a "coming soon" note. */
+/** The certificate's page images, one under another, or the certification mark with a "coming soon" note. */
 function CertificatePreview({ which, dict }: { which: CertificateKey; dict: Dict }) {
-  const { file, mark } = certificateFiles[which];
+  const { pages, mark } = certificateFiles[which];
   const name = dict[which].title;
+  const total = pages.length;
 
-  if (!file) {
+  if (total === 0) {
     return (
       <div className="flex flex-col items-center gap-6 rounded-md border-2 border-dashed border-gray-5 bg-surface px-6 py-10 text-center md:py-14">
         <div className="relative h-[120px] w-[160px]">
@@ -30,38 +36,45 @@ function CertificatePreview({ which, dict }: { which: CertificateKey; dict: Dict
     );
   }
 
-  if (isPdf(file)) {
-    return (
-      <iframe
-        src={`${file}#view=FitH`}
-        title={format(dict.pdfTitle, { name })}
-        className="h-[70dvh] max-h-[720px] w-full rounded-md border border-gray-5 bg-surface"
-      />
-    );
-  }
-
   return (
-    <div className="relative h-[70dvh] max-h-[720px] w-full">
-      <Image src={file} alt={name} fill sizes="(min-width: 1024px) 900px, 100vw" className="object-contain" />
-    </div>
+    <ol className="flex flex-col gap-6">
+      {pages.map((src, i) => (
+        <li key={src} className="flex flex-col gap-2 motion-safe:animate-[purpose-in_400ms_var(--ease-brand)_both]" style={{ animationDelay: `${i * 120}ms` }}>
+          <div className="flex items-center justify-between gap-3 text-sm">
+            <span className="font-helixa-book text-slate">{total > 1 && format(dict.pageLabel, { current: i + 1, total })}</span>
+            <a
+              href={src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex min-h-11 items-center gap-1 font-bold text-brand-600"
+            >
+              <span className="link-underline">{dict.openFile}</span>
+              {arrow}
+            </a>
+          </div>
+          <Image
+            src={src}
+            alt={format(dict.pageAlt, { name, current: i + 1, total })}
+            width={CERTIFICATE_PAGE_SIZE.width}
+            height={CERTIFICATE_PAGE_SIZE.height}
+            sizes="(min-width: 700px) 584px, 100vw"
+            className="h-auto w-full rounded-sm border border-gray-5 bg-white shadow-float"
+          />
+        </li>
+      ))}
+    </ol>
   );
 }
 
-const arrow = (
-  <svg aria-hidden width="18" height="18" viewBox="0 0 18 18" fill="none" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-    <path d="M12.75 12.75v-7.5h-7.5m7.5 0l-7.5 7.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
 
 /**
  * "ISO Certification" and "Halal Certificate" buttons in the company brief.
- * Each opens a modal preview of the file set in lib/media.ts (certificateFiles).
+ * Each opens a modal with the certificate's page images from lib/media.ts (certificateFiles).
  */
 export function CertificateButtons({ dict }: { dict: Dict }) {
   const [open, setOpen] = useState<CertificateKey | null>(null);
   // Keep the last certificate rendered while the dialog fades out.
   const [shown, setShown] = useState<CertificateKey>("iso");
-  const file = certificateFiles[shown].file;
 
   return (
     <>
@@ -90,20 +103,6 @@ export function CertificateButtons({ dict }: { dict: Dict }) {
         title={dict[shown].title}
         description={dict[shown].description}
         closeLabel={dict.close}
-        size={file ? "lg" : "md"}
-        footer={
-          file ? (
-            <a
-              href={file}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex h-11 items-center gap-2 rounded-sm bg-brand-600 px-5 font-bold text-base text-white transition-colors hover:bg-brand-700"
-            >
-              {dict.openFile}
-              {arrow}
-            </a>
-          ) : undefined
-        }
       >
         <CertificatePreview which={shown} dict={dict} />
       </Modal>

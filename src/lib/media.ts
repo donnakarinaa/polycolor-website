@@ -53,16 +53,21 @@ export const galleryImages = [
 ] as const;
 
 /**
- * ISO and Halal certificate files, opened from the "ISO Certification" and
+ * ISO and Halal certificates, opened from the "ISO Certification" and
  * "Halal Certificate" buttons on Home and About Us.
  *
- * To attach a file: put it in public/certificates and set `file`, e.g.
- * "/certificates/iso-9001-2015.pdf" or "/certificates/halal.jpg". PDFs open in
- * an embedded viewer, images (jpg, png, webp) in an image preview. Until a file
- * is set, the viewer shows the certification mark and a "coming soon" note.
+ * Each certificate is one or more page images in public/certificates (A4
+ * scans rendered from the PDFs at 150 dpi, 1240 x 1754 px). Pages show one
+ * under another in the viewer. With no pages, the viewer shows the
+ * certification mark and a "coming soon" note.
  */
 export type CertificateKey = "iso" | "halal";
-export const certificateFiles: Record<CertificateKey, { file?: string; mark: string }> = {
-  iso: { file: undefined, mark: "/images/cert-iso.png" },
-  halal: { file: undefined, mark: "/images/cert-halal.png" },
+export const certificateFiles: Record<CertificateKey, { pages: string[]; mark: string }> = {
+  iso: { pages: ["/certificates/iso-9001-2015.jpg"], mark: "/images/cert-iso.png" },
+  halal: {
+    pages: ["/certificates/halal-certificate.jpg", "/certificates/halal-certificate-attachment.jpg"],
+    mark: "/images/cert-halal.png",
+  },
 };
+/** Pixel size of every certificate page image. */
+export const CERTIFICATE_PAGE_SIZE = { width: 1240, height: 1754 } as const;

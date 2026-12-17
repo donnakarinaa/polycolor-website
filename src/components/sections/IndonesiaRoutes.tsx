@@ -32,6 +32,7 @@ const BAND_COLORS: Record<string, string> = {
   Surabaya: "#7b3fe4",
   Bali: "#7b3fe4",
   Banjarmasin: "#7b3fe4",
+  Gowa: "#7b3fe4",
 };
 
 const cities: { name: string; lat: number; lon: number }[] = [
@@ -49,6 +50,7 @@ const cities: { name: string; lat: number; lon: number }[] = [
   { name: "Salatiga", lat: -7.3305, lon: 110.5084 },
   { name: "Tegal", lat: -6.8694, lon: 109.1402 },
   { name: "Banjarmasin", lat: -3.3194, lon: 114.5908 },
+  { name: "Gowa", lat: -5.2097, lon: 119.4547 },
 ];
 
 const px = (lon: number) => (lon - LON0) * SX;
