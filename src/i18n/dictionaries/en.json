@@ -75,9 +75,10 @@
       "close": "Close",
       "placeholderTitle": "Certificate file coming soon",
       "placeholderBody": "A copy of this certificate will be available here shortly. For a copy today, please contact our team.",
-      "openFile": "Open full size",
-      "pageAlt": "{name}, page {current} of {total}",
-      "pageLabel": "Page {current} of {total}"
+      "openFile": "Open PDF in new tab",
+      "download": "Download PDF",
+      "pdfTitle": "{name} (PDF)",
+      "noViewer": "This browser can’t show the PDF here. Open it to view the full certificate."
     }
   },
   "products": {

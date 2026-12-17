@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Modal } from "@/components/ui/Modal";
 import { format, type Dictionary } from "@/i18n/getDictionary";
-import { CERTIFICATE_PAGE_SIZE, certificateFiles, type CertificateKey } from "@/lib/media";
+import { certificateFiles, type CertificateKey } from "@/lib/media";
 
 type Dict = Dictionary["about"]["certificates"];
 
@@ -16,65 +16,78 @@ const arrow = (
 
 const keys: CertificateKey[] = ["iso", "halal"];
 
-/** The certificate's page images, one under another, or the certification mark with a "coming soon" note. */
-function CertificatePreview({ which, dict }: { which: CertificateKey; dict: Dict }) {
-  const { pages, mark } = certificateFiles[which];
-  const name = dict[which].title;
-  const total = pages.length;
+const noop = () => () => {};
+/** False only where the browser says it can't show PDFs inline (most phones). */
+const usePdfViewer = () =>
+  useSyncExternalStore(
+    noop,
+    () => navigator.pdfViewerEnabled !== false,
+    () => true,
+  );
 
-  if (total === 0) {
+const buttonClass =
+  "group inline-flex h-11 items-center gap-2 rounded-sm px-5 font-bold text-base transition-colors";
+
+/** Open in a new tab and download links for the certificate PDF. */
+function PdfActions({ file, dict }: { file: string; dict: Dict }) {
+  return (
+    <div className="flex flex-wrap justify-end gap-3">
+      <a href={file} download className={`${buttonClass} border border-brand-600/30 text-brand-600 hover:bg-surface`}>
+        {dict.download}
+      </a>
+      <a href={file} target="_blank" rel="noopener noreferrer" className={`${buttonClass} bg-brand-600 text-white hover:bg-brand-700`}>
+        {dict.openFile}
+        {arrow}
+      </a>
+    </div>
+  );
+}
+
+/** The certificate PDF in the browser's viewer, or the certification mark with a note. */
+function CertificatePreview({ which, dict }: { which: CertificateKey; dict: Dict }) {
+  const { file, mark } = certificateFiles[which];
+  const canEmbed = usePdfViewer();
+  const name = dict[which].title;
+
+  if (!file || !canEmbed) {
     return (
       <div className="flex flex-col items-center gap-6 rounded-md border-2 border-dashed border-gray-5 bg-surface px-6 py-10 text-center md:py-14">
         <div className="relative h-[120px] w-[160px]">
           <Image src={mark} alt="" fill sizes="160px" className="object-contain" />
         </div>
         <div className="flex max-w-[420px] flex-col gap-2">
-          <p className="font-bold text-lg text-brand-600">{dict.placeholderTitle}</p>
-          <p className="font-helixa-book text-base leading-[1.6] text-slate">{dict.placeholderBody}</p>
+          {file ? (
+            <p className="font-helixa-book text-base leading-[1.6] text-slate">{dict.noViewer}</p>
+          ) : (
+            <>
+              <p className="font-bold text-lg text-brand-600">{dict.placeholderTitle}</p>
+              <p className="font-helixa-book text-base leading-[1.6] text-slate">{dict.placeholderBody}</p>
+            </>
+          )}
         </div>
       </div>
     );
   }
 
   return (
-    <ol className="flex flex-col gap-6">
-      {pages.map((src, i) => (
-        <li key={src} className="flex flex-col gap-2 motion-safe:animate-[purpose-in_400ms_var(--ease-brand)_both]" style={{ animationDelay: `${i * 120}ms` }}>
-          <div className="flex items-center justify-between gap-3 text-sm">
-            <span className="font-helixa-book text-slate">{total > 1 && format(dict.pageLabel, { current: i + 1, total })}</span>
-            <a
-              href={src}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex min-h-11 items-center gap-1 font-bold text-brand-600"
-            >
-              <span className="link-underline">{dict.openFile}</span>
-              {arrow}
-            </a>
-          </div>
-          <Image
-            src={src}
-            alt={format(dict.pageAlt, { name, current: i + 1, total })}
-            width={CERTIFICATE_PAGE_SIZE.width}
-            height={CERTIFICATE_PAGE_SIZE.height}
-            sizes="(min-width: 700px) 584px, 100vw"
-            className="h-auto w-full rounded-sm border border-gray-5 bg-white shadow-float"
-          />
-        </li>
-      ))}
-    </ol>
+    <iframe
+      key={file}
+      src={`${file}#view=FitH`}
+      title={format(dict.pdfTitle, { name })}
+      className="h-[68dvh] max-h-[760px] min-h-[360px] w-full rounded-sm border border-gray-5 bg-surface motion-safe:animate-[purpose-in_400ms_var(--ease-brand)_both]"
+    />
   );
 }
 
-
 /**
  * "ISO Certification" and "Halal Certificate" buttons in the company brief.
- * Each opens a modal with the certificate's page images from lib/media.ts (certificateFiles).
+ * Each opens a modal with the certificate PDF from lib/media.ts (certificateFiles).
  */
 export function CertificateButtons({ dict }: { dict: Dict }) {
   const [open, setOpen] = useState<CertificateKey | null>(null);
   // Keep the last certificate rendered while the dialog fades out.
   const [shown, setShown] = useState<CertificateKey>("iso");
+  const file = certificateFiles[shown].file;
 
   return (
     <>
@@ -103,6 +116,8 @@ export function CertificateButtons({ dict }: { dict: Dict }) {
         title={dict[shown].title}
         description={dict[shown].description}
         closeLabel={dict.close}
+        size={file ? "lg" : "md"}
+        footer={file ? <PdfActions file={file} dict={dict} /> : undefined}
       >
         <CertificatePreview which={shown} dict={dict} />
       </Modal>
