@@ -146,6 +146,7 @@ function SelectInput({
   placeholder,
   options,
   error,
+  required,
 }: {
   name: ApplicationField;
   label: string;
@@ -153,13 +154,14 @@ function SelectInput({
   placeholder: string;
   options: { value: string; label: string }[];
   error?: string;
+  required?: boolean;
 }) {
   const id = fieldId(name);
   const [empty, setEmpty] = useState(true);
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <label htmlFor={id} className="flex flex-col">
-        <LabelText>{label}</LabelText>
+        <LabelText required={required}>{label}</LabelText>
         <Hint id={`${id}-hint`}>{hint}</Hint>
       </label>
       <div className="relative">
@@ -167,6 +169,7 @@ function SelectInput({
           id={id}
           name={name}
           defaultValue=""
+          aria-required={required || undefined}
           onChange={(e) => setEmpty(e.target.value === "")}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(id, hint, error)}
@@ -668,9 +671,10 @@ export function ApplicationForm({ lang, jobSlug, jobTitle, dict, formDict }: App
               label={f.degree.label}
               placeholder={f.degree.placeholder}
               options={options(degrees, f.degree.options)}
+              required
               error={message("degree")}
             />
-            <TextInput name="study" label={f.study.label} placeholder={f.study.placeholder} error={message("study")} />
+            <TextInput name="study" label={f.study.label} placeholder={f.study.placeholder} required error={message("study")} />
           </FormGroup>
 
           <FormGroup id="apply-professional" title={dict.groups.professional}>
@@ -679,6 +683,7 @@ export function ApplicationForm({ lang, jobSlug, jobTitle, dict, formDict }: App
               label={f.employmentStatus.label}
               hint={f.employmentStatus.hint}
               placeholder={f.employmentStatus.placeholder}
+              required
               error={message("employmentStatus")}
             />
             <SelectInput
@@ -687,6 +692,7 @@ export function ApplicationForm({ lang, jobSlug, jobTitle, dict, formDict }: App
               hint={f.experience.hint}
               placeholder={f.experience.placeholder}
               options={options(experienceRanges, f.experience.options)}
+              required
               error={message("experience")}
             />
             <TextInput
@@ -695,6 +701,7 @@ export function ApplicationForm({ lang, jobSlug, jobTitle, dict, formDict }: App
               hint={f.skills.hint}
               placeholder={f.skills.placeholder}
               wide
+              required
               error={message("skills")}
             />
             {(["resume", "photo", "portfolio", "certificate"] as const).map((key) => (
