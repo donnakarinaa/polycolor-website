@@ -25,8 +25,8 @@ function Chevron({ open = false, className = "" }: { open?: boolean; className?:
 }
 
 /**
- * Desktop scroll behaviour (md and up). The bar hides when the page scrolls in
- * this direction and shows again in the other one. Mobile keeps the bar fixed.
+ * Scroll behaviour, the same on every screen size. The bar hides when the page
+ * scrolls in this direction and shows again in the other one.
  */
 const HIDE_WHEN_SCROLLING: "up" | "down" = "up";
 /** Pixels the page must move in one direction before the bar toggles (stops flicker). */
@@ -83,10 +83,9 @@ export function Navbar({ lang, dict }: NavbarProps) {
     };
   }, []);
 
-  // Show/hide on scroll for md and up. Direction changes are only counted once the
-  // page has moved SCROLL_THRESHOLD px, and the bar always shows near the top.
+  // Show/hide on scroll. Direction changes are only counted once the page has
+  // moved SCROLL_THRESHOLD px, and the bar always shows near the top.
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 768px)");
     let lastY = window.scrollY;
     let anchorY = lastY;
     let frame = 0;
@@ -94,7 +93,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
     const update = () => {
       frame = 0;
       const y = window.scrollY;
-      if (!desktop.matches || y <= TOP_OFFSET) {
+      if (y <= TOP_OFFSET) {
         setHidden(false);
         anchorY = lastY = y;
         return;
@@ -111,10 +110,8 @@ export function Navbar({ lang, dict }: NavbarProps) {
       if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    desktop.addEventListener("change", update);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      desktop.removeEventListener("change", update);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -127,7 +124,7 @@ export function Navbar({ lang, dict }: NavbarProps) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 bg-(image:--gradient-header) transition-transform duration-300 ease-brand motion-reduce:transition-none ${
-        barHidden ? "md:-translate-y-full" : ""
+        barHidden ? "-translate-y-full" : ""
       }`}
     >
       <nav aria-label={nav.label} className="mx-auto flex max-w-frame items-center justify-between gap-4 px-5 py-3 md:px-8">
