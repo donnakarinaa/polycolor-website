@@ -257,8 +257,6 @@
         "mission": "MISSION",
         "coreValues": "CORE VALUES"
       },
-      "pause": "Pause rotation",
-      "play": "Play rotation",
       "vision": "To be Indonesia’s leading manufacturer of plastic colorants, setting the standard for excellence in our industry.",
       "missionPrefix": "For",
       "mission": [
@@ -352,9 +350,7 @@
         "labMill": "A Polycolor technician running a lab mill",
         "labExtruder": "Sample extrusion in the Polycolor laboratory",
         "team": "The Polycolor team on the production floor"
-      },
-      "pause": "Pause photo scrolling",
-      "play": "Play photo scrolling"
+      }
     },
     "cta": {
       "eyebrow": "LET’S TALK COLOR",

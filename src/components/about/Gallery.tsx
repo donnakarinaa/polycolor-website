@@ -35,16 +35,16 @@ const RESUME_DELAY = 3000;
  * endless loop (the photos are rendered twice and the strip wraps at the
  * halfway point). It holds while the pointer is over it, while a photo has
  * focus, while the lightbox is open and while it is off screen, and resumes
- * a moment after a swipe or an arrow click. The Pause button stops it for
- * good; with reduced motion it starts paused. Manual scrolling and the arrow
- * buttons always work. A photo opens in a lightbox with previous and next.
- * Photos and captions come from lib/media.ts.
+ * a moment after a swipe or an arrow click. With reduced motion it stays
+ * still. Manual scrolling and the arrow buttons always work. A photo opens in
+ * a lightbox with previous and next. Photos come from lib/media.ts; their
+ * captions are used as alt text only, not shown.
  */
 export function Gallery({ dict }: { dict: Dict }) {
   const strip = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(true); // false only with reduced motion
   const total = galleryImages.length;
   const photo = galleryImages[index];
 
@@ -125,19 +125,9 @@ export function Gallery({ dict }: { dict: Dict }) {
         <Reveal>
           <SectionHeading id="gallery-title" eyebrow={dict.eyebrow} title={dict.title} />
         </Reveal>
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? dict.pause : dict.play}
-            className="flex size-11 items-center justify-center rounded-full border border-brand-600/30 bg-white text-brand-600 transition-[background-color,scale] hover:scale-105 hover:bg-surface"
-          >
-            <svg aria-hidden width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-              {playing ? <path d="M2 1h3v10H2zM7 1h3v10H7z" /> : <path d="M2.5 1l8.5 5-8.5 5z" />}
-            </svg>
-          </button>
-          <ArrowButton dir="prev" label={dict.previous} onClick={() => scrollBy(-1)} className="max-sm:hidden" />
-          <ArrowButton dir="next" label={dict.next} onClick={() => scrollBy(1)} className="max-sm:hidden" />
+        <div className="flex shrink-0 items-center gap-2 max-sm:hidden">
+          <ArrowButton dir="prev" label={dict.previous} onClick={() => scrollBy(-1)} />
+          <ArrowButton dir="next" label={dict.next} onClick={() => scrollBy(1)} />
         </div>
       </div>
 
@@ -191,9 +181,6 @@ export function Gallery({ dict }: { dict: Dict }) {
                       sizes="(min-width: 1024px) 506px, (min-width: 640px) 55vw, 82vw"
                       className="object-cover transition-[scale,opacity] duration-700 ease-brand group-hover:scale-[1.05] group-hover:opacity-90"
                     />
-                    <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-linear-to-t from-black/70 to-transparent px-5 pb-4 pt-10 text-left font-bold text-base text-white opacity-0 transition-[opacity,translate] duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                      {caption}
-                    </span>
                   </button>
                 </li>
               );
@@ -206,7 +193,6 @@ export function Gallery({ dict }: { dict: Dict }) {
         open={open}
         onClose={() => setOpen(false)}
         title={dict.eyebrow}
-        description={dict.captions[photo.caption]}
         closeLabel={dict.close}
         size="lg"
         footer={
