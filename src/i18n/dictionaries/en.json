@@ -18,9 +18,7 @@
     "productsMenuToggle": "Show product pages",
     "productsMenuLabel": "Product pages",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu",
-    "companyProfile": "Company Profile",
-    "companyProfileLabel": "Download Company Profile (PDF, opens in a new tab)"
+    "closeMenu": "Close menu"
   },
   "language": {
     "label": "Language",
@@ -60,7 +58,26 @@
     "halalAlt": "Halal certified",
     "title": "PT Polycolor Prima Perkasa",
     "lead": "Is a leading Indonesian provider of vibrant, high quality plastic colorant solutions",
-    "body": "We specialize in high-quality plastic colorants that enhance products across diverse Indonesian industries. Our commitment to quality is reflected in our ISO 9001:2015 and halal certification, a globally recognized standard for quality management, ensuring that we meet and exceed customer expectations with every product."
+    "body": "We specialize in high-quality plastic colorants that enhance products across diverse Indonesian industries. Our commitment to quality is reflected in our ISO 9001:2015 and halal certification, a globally recognized standard for quality management, ensuring that we meet and exceed customer expectations with every product.",
+    "certificates": {
+      "groupLabel": "Certificates",
+      "iso": {
+        "label": "ISO Certification",
+        "title": "ISO 9001:2015 Certification",
+        "description": "Quality management system certification for PT Polycolor Prima Perkasa."
+      },
+      "halal": {
+        "label": "Halal Certificate",
+        "title": "Halal Certificate",
+        "description": "Halal certification for Polycolor products."
+      },
+      "dialogLabel": "Certificate preview",
+      "close": "Close",
+      "placeholderTitle": "Certificate file coming soon",
+      "placeholderBody": "A copy of this certificate will be available here shortly. For a copy today, please contact our team.",
+      "openFile": "Open in new tab",
+      "pdfTitle": "{name} (PDF)"
+    }
   },
   "products": {
     "eyebrow": "OUR PRODUCTS",
@@ -221,8 +238,8 @@
     "metaTitle": "About Us | Polycolor",
     "metaDescription": "Since 2006, PT Polycolor Prima Perkasa has made plastic colorants for Indonesian industry. Our vision, mission, values and color development process.",
     "heroEyebrow": "About Us",
-    "heroTitle": "Coloring possibilities since 2006",
-    "heroSubtitle": "The people, process and standards behind every Polycolor product.",
+    "heroTitle": "25 years of industry experience",
+    "heroSubtitle": "Our team is dedicated to meeting your specific color requirements and building long-term, trust-based relationships",
     "anchorsLabel": "Sections on this page",
     "anchors": {
       "values": "Vision, Mission & Core Values",
@@ -231,133 +248,133 @@
       "distribution": "Distribution"
     },
     "values": {
-      "eyebrow": "WHO WE ARE",
       "title": "Vision, Mission & Core Values",
       "tabsLabel": "Vision, mission and core values",
       "tabs": {
-        "vision": "Vision",
-        "mission": "Mission",
-        "coreValues": "Core Values"
+        "vision": "VISION",
+        "mission": "MISSION",
+        "coreValues": "CORE VALUES"
       },
-      "vision": "To be Indonesia’s leading manufacturer of plastic colorants, setting the standard for excellence.",
+      "pause": "Pause rotation",
+      "play": "Play rotation",
+      "vision": "To be Indonesia’s leading manufacturer of plastic colorants, setting the standard for excellence in our industry.",
+      "missionPrefix": "For",
       "mission": [
         {
           "title": "Customers",
-          "body": "Deliver consistent, high quality colorants and additives with responsive service and technical support that helps our customers succeed."
+          "body": "To provide high-quality plastic development materials, including colorants and additives, that meet exact specifications and are competitively priced. We also share product knowledge and plastic processing expertise to help our customers succeed."
         },
         {
           "title": "Employees",
-          "body": "Build a safe, respectful workplace where our people grow their skills and take pride in what they make."
+          "body": "To create a safe and supportive work environment that encourages employees to develop their skills, grow and thrive, particularly in the field of plastic mastery."
         },
         {
           "title": "Shareholders",
-          "body": "Grow steadily and responsibly, creating lasting value through operational excellence and trusted partnerships."
+          "body": "To provide a stable, growth-oriented investment opportunity with continuous improvement in company performance."
         },
         {
           "title": "Environment",
-          "body": "Reduce waste and energy use in our processes, and develop solutions that support more sustainable plastics."
+          "body": "Committed to promoting reusable plastic products by encouraging customers to adopt additives that enable products to decompose within a specific time frame, and by using reusable packaging for our own products."
         }
       ],
+      "coreValuesTitle": "FORM THE PILLARS OF OUR COMMUNITY CULTURE",
       "coreValues": [
-        {
-          "title": "Integrity",
-          "body": "We do what is right, keep our commitments and hold ourselves to the same standard whether or not anyone is watching."
-        },
-        {
-          "title": "Honesty",
-          "body": "We communicate openly and transparently with customers, colleagues and partners."
-        },
-        {
-          "title": "Reliability",
-          "body": "Every batch, every delivery: our customers count on consistent quality and on time supply."
-        }
+        "INTEGRITY",
+        "HONESTY",
+        "RELIABILITY"
       ]
     },
     "why": {
-      "eyebrow": "WHY POLYCOLOR",
-      "title": "A partner built for precision",
-      "subtitle": "What sets us apart, from the lab to your production line",
+      "title": "Why Polycolor?",
+      "subtitle": "25+ years of expertise and precision formulas for color you can count on",
       "items": [
         {
-          "title": "Certified quality",
-          "body": "ISO 9001:2015 quality management and Halal certification, audited and maintained."
+          "title": "Unlimited Color Possibilities",
+          "body": "Bring your color imagination to life. We create any color you can imagine, giving your products a unique and eye-catching edge."
         },
         {
-          "title": "In-house R&D color matching",
-          "body": "Our laboratory matches your target color and verifies it with spectrophotometric analysis."
+          "title": "Unmatched Expertise & Quality",
+          "body": "Our experienced team, advanced technology and commitment to continuous improvement ensure accurate color matching and consistent quality every time."
         },
         {
-          "title": "Modern production",
-          "body": "Cutting-edge extruders and mesh systems for consistent dispersion, batch after batch."
-        },
-        {
-          "title": "Wide resin compatibility",
-          "body": "Solutions for PP, PE, PC, ABS, PS, PET, NYLON and POM across major processing methods."
-        },
-        {
-          "title": "25+ years of experience",
-          "body": "A team with deep industry knowledge that understands your process and your market."
-        },
-        {
-          "title": "Nationwide reach",
-          "body": "Reliable distribution from our Cikarang facility to industries across Indonesia."
+          "title": "Dedicated Partnership For Your Success",
+          "body": "We’re more than just a supplier; we’re your partner. We actively listen to your needs, provide personalized service and support, and respond quickly to help you achieve your goals with color."
         }
       ]
     },
     "process": {
-      "eyebrow": "OUR PROCESS",
       "title": "New Color Development Process",
-      "subtitle": "Seven steps from your idea to scheduled production",
+      "subtitle": "Seven steps from color matching to full production",
+      "stepLabel": "Step {number}: {title}",
       "steps": [
         {
           "title": "Customer Color Request",
-          "body": "You share a target color, sample or reference and your application details."
+          "body": "The process begins with a customer providing their desired color specifications or samples."
         },
         {
           "title": "R&D Color Matching",
-          "body": "Our R&D team formulates the color for your resin and process."
+          "body": "Our expert Research & Development team uses advanced color matching techniques and specialized equipment to develop a precise color formulation."
         },
         {
           "title": "Spectrophotometric Analysis",
-          "body": "Each match is measured against the target for precise, repeatable results."
+          "body": "We employ spectrophotometry to accurately measure and analyze color data, ensuring precise color matching."
         },
         {
           "title": "Sample Creation",
-          "body": "We produce a physical sample for you to test and evaluate."
+          "body": "We produce masterbatch samples along with corresponding color chips for customer evaluation."
         },
         {
           "title": "Customer Approval",
-          "body": "You review the sample and approve it, or we refine it with your feedback."
+          "body": "The customer reviews the samples and provides feedback. If the color doesn’t perfectly match their requirements, we conduct further color matching and sample creation until their expectations are met."
         },
         {
           "title": "Order Placement",
-          "body": "Once approved, you place your order with the confirmed formulation."
+          "body": "Once the customer approves the color, they place a purchase order (PO)."
         },
         {
           "title": "Production Scheduling",
-          "body": "Your order is scheduled for production and delivered on time."
+          "body": "Upon receiving the PO, our Production Planning and Inventory Control (PPIC) team schedules the production of the custom colorant."
         }
       ]
     },
     "gallery": {
       "eyebrow": "INSIDE POLYCOLOR",
-      "title": "Where color comes to life",
-      "subtitle": "Our facilities, laboratory, production floor and people",
+      "title": "A glimpse into our world",
+      "label": "Inside Polycolor photo gallery",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "enlarge": "Enlarge photo: {caption}",
+      "counter": "{current} of {total}",
+      "close": "Close",
       "captions": {
-        "facility": "Our facility in Cikarang Industrial Estate",
-        "laboratory": "Color evaluation in the laboratory",
-        "production": "Extrusion on the production floor",
-        "controlRoom": "Process control",
-        "pellets": "Finished masterbatch pellets",
-        "team": "Welcome to Polycolor"
+        "labMill": "A Polycolor technician running a lab mill",
+        "labExtruder": "Sample extrusion in the Polycolor laboratory",
+        "team": "The Polycolor team on the production floor"
       }
     },
     "cta": {
       "eyebrow": "LET’S TALK COLOR",
       "title": "Bring your perspective, build what comes next",
       "description": "Explore the people and possibilities behind our work",
-      "contact": "Contact us",
-      "careers": "Explore careers"
+      "careers": "Careers"
+    },
+    "timeline": {
+      "title": "A journey to become your trusted color partner",
+      "subtitle": "Building reliable colorant solutions one milestone at a time",
+      "items": [
+        {
+          "year": "2006",
+          "label": "Founded in Indonesia"
+        },
+        {
+          "year": "2010",
+          "label": "First facility expansion"
+        },
+        {
+          "year": "2026",
+          "label": "Second expansion"
+        }
+      ]
     }
   },
   "contactPage": {

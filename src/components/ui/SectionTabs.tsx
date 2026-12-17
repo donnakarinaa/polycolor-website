@@ -19,6 +19,8 @@ type SectionTabsProps = {
    */
   mode: "page" | "anchor";
   activeKey?: string;
+  /** Uppercase labels (Products) or as written (About Us). Defaults to uppercase. */
+  uppercase?: boolean;
   className?: string;
 };
 
@@ -27,7 +29,7 @@ type SectionTabsProps = {
  * bottom of the hero. White Helixa Black for the current item, muted Regular
  * for the rest. Scrolls sideways on narrow screens.
  */
-export function SectionTabs({ items, label, mode, activeKey, className = "" }: SectionTabsProps) {
+export function SectionTabs({ items, label, mode, activeKey, uppercase = true, className = "" }: SectionTabsProps) {
   const spied = useScrollSpy(
     items.map((i) => i.key),
     mode === "anchor",
@@ -44,7 +46,7 @@ export function SectionTabs({ items, label, mode, activeKey, className = "" }: S
               <Link
                 href={item.href}
                 aria-current={active ? (mode === "page" ? "page" : "location") : undefined}
-                className={`group flex items-start gap-0.5 uppercase leading-normal transition-colors ${
+                className={`group flex items-start gap-0.5 leading-normal transition-colors ${uppercase ? "uppercase" : ""} ${
                   active ? "font-black text-hero-text" : "font-normal text-slate hover:text-hero-text/85"
                 }`}
               >

@@ -37,7 +37,7 @@ Every page lives under a locale prefix (`/en`, `/id`); `src/proxy.ts` redirects 
 
 - `src/app/globals.css`: design tokens (colors, type scale, radius, shadows, gradients, motion)
 - `src/app/[lang]/layout.tsx`: fonts, navbar, footer and floating chat shared by every page
-- `src/components/layout`: navbar (product links, EN/ID switcher, Company Profile button), footer, floating WhatsApp/WeChat
+- `src/components/layout`: navbar (product links, EN/ID switcher; no Company Profile button), footer, floating WhatsApp/WeChat
 - `src/components/sections`: page hero, hero video, CTA banner, homepage sections
 - `src/components/{products,about,contact,careers,forms}`: page-specific components
 - `src/actions`: Server Actions for the two forms

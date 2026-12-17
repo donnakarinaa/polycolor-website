@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/about/Gallery";
 import { ProcessSteps } from "@/components/about/ProcessSteps";
+import { Timeline } from "@/components/about/Timeline";
 import { ValuesTabs } from "@/components/about/ValuesTabs";
 import { WhyPolycolor } from "@/components/about/WhyPolycolor";
 import { About } from "@/components/sections/About";
@@ -41,12 +42,14 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about-us"
         bottom={
           <SectionTabs
             mode="anchor"
+            uppercase={false}
             label={t.anchorsLabel}
             items={anchors.map((key) => ({ key, label: t.anchors[key], href: `#${key}` }))}
           />
         }
       />
       <About dict={dict.about} />
+      <Timeline dict={t.timeline} />
       <ValuesTabs id="values" dict={t.values} />
       <WhyPolycolor id="why" dict={t.why} />
       <ProcessSteps id="process" dict={t.process} />
@@ -56,10 +59,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about-us"
         eyebrow={t.cta.eyebrow}
         title={t.cta.title}
         description={t.cta.description}
-        actions={[
-          { label: t.cta.contact, href: localeHref(lang, routes.contact) },
-          { label: t.cta.careers, href: localeHref(lang, routes.careers), variant: "secondary" },
-        ]}
+        actions={[{ label: t.cta.careers, href: localeHref(lang, routes.careers) }]}
       />
     </>
   );
