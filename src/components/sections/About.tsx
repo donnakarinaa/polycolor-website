@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Reveal } from "@/components/motion/Reveal";
 import type { Dictionary } from "@/i18n/getDictionary";
+import { CertificateButtons } from "./CertificateButtons";
 import { VideoFrame } from "./VideoFrame";
 
 export function About({ dict }: { dict: Dictionary["about"] }) {
@@ -45,6 +46,7 @@ export function About({ dict }: { dict: Dictionary["about"] }) {
             <p className="text-lg leading-[30px] text-slate md:text-xl md:leading-8">
               {dict.body}
             </p>
+            <CertificateButtons dict={dict.certificates} />
           </div>
         </Reveal>
       </div>

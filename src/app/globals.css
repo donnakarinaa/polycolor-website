@@ -81,6 +81,8 @@
     linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.8) 100%);
   --gradient-hero-title: linear-gradient(90deg, #c8e6ff 13.393%, #2eeed9 87.052%);
   --gradient-card-fade: linear-gradient(0deg, #ffffff 22.6%, rgba(255, 255, 255, 0) 50%);
+  --gradient-purpose: linear-gradient(90deg, #e0f7fd, #70ddd6 50%, #3187c7); /* vision/mission/values frames and tab underline */
+  --gradient-process-rail: linear-gradient(180deg, #0044a2 0%, #008eff 36.058%, #00d2fc 68.269%, #00dfbb 100%);
 
   /* Motion: one duration and easing for the whole site */
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
@@ -197,5 +199,86 @@ body {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * Modal dialogs (components/ui/Modal.tsx): fade and scale in, fade out.
+ * @starting-style and allow-discrete let the native <dialog> animate both ways.
+ */
+.modal {
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition:
+    opacity 250ms var(--ease-brand),
+    transform 300ms var(--ease-brand),
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+.modal::backdrop {
+  background: rgb(7 20 28 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 300ms var(--ease-brand),
+    backdrop-filter 300ms var(--ease-brand),
+    overlay 300ms allow-discrete,
+    display 300ms allow-discrete;
+}
+.modal[open]::backdrop {
+  background: rgb(7 20 28 / 0.72);
+  backdrop-filter: blur(4px);
+}
+@starting-style {
+  .modal[open]::backdrop {
+    background: rgb(7 20 28 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+/* The page behind an open modal does not scroll. */
+html:has(dialog.modal[open]) {
+  overflow: hidden;
+}
+
+/* Vision, Mission & Core Values: 2px gradient frame and the tab's rotation progress bar. */
+.purpose-frame {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    var(--gradient-purpose) border-box;
+}
+@keyframes purpose-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes purpose-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes purpose-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
   }
 }

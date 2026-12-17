@@ -6,32 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { localeHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/getDictionary";
-import { COMPANY_PROFILE_PDF_URL, productKeys, routes } from "@/lib/site";
+import { productKeys, routes } from "@/lib/site";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 type NavbarProps = { lang: Locale; dict: Dictionary };
-
-function CompanyProfileLink({ label, ariaLabel, className = "" }: { label: string; ariaLabel: string; className?: string }) {
-  return (
-    <a
-      href={COMPANY_PROFILE_PDF_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={ariaLabel}
-      className={`group flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-white/80 px-4 font-black text-sm leading-[1.2] text-white transition-colors hover:bg-white/15 ${className}`}
-    >
-      {label}
-      <Image
-        src="/icons/download.svg"
-        alt=""
-        width={20}
-        height={20}
-        unoptimized
-        className="transition-transform group-hover:translate-y-0.5"
-      />
-    </a>
-  );
-}
 
 function Chevron({ open = false, className = "" }: { open?: boolean; className?: string }) {
   return (
@@ -70,8 +48,6 @@ export function Navbar({ lang, dict }: NavbarProps) {
   // Section links (Our Products, Careers) also light up on their sub-pages.
   const inSection = (path: string) =>
     pathname === href(path) ? "page" : path !== routes.home && pathname.startsWith(`${href(path)}/`) ? "true" : undefined;
-  // Job postings (/careers/[job-slug]) follow the Figma header, which has no Company Profile button.
-  const showCompanyProfile = !pathname.startsWith(`${href(routes.careers)}/`);
 
   const items = [
     // Same order as the Figma navbar.
@@ -234,9 +210,6 @@ export function Navbar({ lang, dict }: NavbarProps) {
         </ul>
 
         <div className="flex items-center gap-1 lg:gap-3">
-          {showCompanyProfile && (
-            <CompanyProfileLink label={nav.companyProfile} ariaLabel={nav.companyProfileLabel} className="hidden lg:flex" />
-          )}
           <LanguageSwitcher lang={lang} dict={dict.language} />
 
           <button
@@ -324,11 +297,6 @@ export function Navbar({ lang, dict }: NavbarProps) {
                 </Link>
               </li>
             ),
-          )}
-          {showCompanyProfile && (
-            <li className="pb-4 pt-3">
-              <CompanyProfileLink label={nav.companyProfile} ariaLabel={nav.companyProfileLabel} className="h-11 w-full sm:w-auto" />
-            </li>
           )}
         </ul>
       </div>
