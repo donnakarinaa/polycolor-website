@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ApplicationForm } from "@/components/careers/ApplicationForm";
 import { JobHero } from "@/components/careers/JobHero";
-import { HrCard } from "@/components/careers/HrCard";
+import { JobSidebar } from "@/components/careers/JobSidebar";
 import { Reveal } from "@/components/motion/Reveal";
 import { notFound } from "next/navigation";
 import { allJobSlugs, formatPostedDate, getJob } from "@/content/jobs";
@@ -80,7 +80,9 @@ export default async function JobPage({ params }: PageProps<"/[lang]/careers/[sl
         ]}
       />
 
-      <div className="mx-auto w-full max-w-frame px-5 pb-20 pt-8 sm:px-8 md:pb-24 md:pt-12 xl:pb-[120px]">
+      <div className="mx-auto grid w-full max-w-frame items-start gap-9 px-5 pb-20 pt-8 sm:px-8 md:grid-cols-[minmax(190px,23%)_minmax(0,1fr)] md:pb-24 md:pt-12 xl:grid-cols-[280px_minmax(0,1fr)] xl:gap-[68px] xl:pb-[120px]">
+        <JobSidebar dict={t} />
+
         <div className="flex min-w-0 flex-col gap-12 text-lg leading-8 text-charcoal md:text-xl">
           <ContentSection id="overview" title={t.sections.overview}>
             <dl className="grid max-w-[620px] grid-cols-[minmax(0,332fr)_minmax(0,272fr)] gap-x-4 gap-y-3">
@@ -122,8 +124,6 @@ export default async function JobPage({ params }: PageProps<"/[lang]/careers/[sl
               formDict={dict.form}
             />
           </section>
-
-          <HrCard dict={t} />
         </div>
       </div>
     </>

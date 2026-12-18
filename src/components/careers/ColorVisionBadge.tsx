@@ -1,10 +1,18 @@
+const styles = {
+  /** Job hero: a list item in the tag row, filled brand navy with a teal eye. */
+  filled: "inline-flex items-center gap-2 rounded-md bg-brand-600 p-2.5 font-bold text-base uppercase text-white ring-1 ring-teal ring-inset",
+  /** Job card: on its own line under the title, no background or border, #218DFD text and eye. */
+  outline: "inline-flex items-center gap-2 self-start font-bold text-base uppercase text-[#218dfd]",
+};
+
 /**
- * "Normal Color Vision Required" label for colour-critical jobs (Job.requiresNormalColorVision).
- * Plain #218DFD text with an eye icon, under the job title on job cards and in the job hero.
+ * "Normal Color Vision Required" badge for colour-critical jobs (Job.requiresNormalColorVision).
+ * "filled" (default) sits in the job hero's tag row; "outline" is the plain label under the title on job cards.
  */
-export function ColorVisionBadge({ label }: { label: string }) {
+export function ColorVisionBadge({ label, variant = "filled" }: { label: string; variant?: keyof typeof styles }) {
+  const Tag = variant === "filled" ? "li" : "p";
   return (
-    <p className="inline-flex items-center gap-2 self-start font-bold text-base uppercase text-[#218dfd]">
+    <Tag className={styles[variant]}>
       <svg
         aria-hidden
         viewBox="0 0 24 24"
@@ -15,12 +23,12 @@ export function ColorVisionBadge({ label }: { label: string }) {
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="shrink-0"
+        className={`shrink-0 ${variant === "filled" ? "text-teal" : ""}`}
       >
         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
         <circle cx="12" cy="12" r="3" />
       </svg>
       {label}
-    </p>
+    </Tag>
   );
 }
