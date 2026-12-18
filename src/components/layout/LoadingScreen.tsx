@@ -7,7 +7,7 @@ import { useEffect, useState, type CSSProperties } from "react";
  * a drifting blue/teal gradient that morphs between two brand states while the
  * taglines cross-fade under the logo and a thin bar fills.
  *
- * It always plays one clean cycle, screen 1 → screen 2 → back to screen 1, each
+ * It always plays one clean cycle, screen 1 → screen 2, each
  * screen settling fully before the next morph, and leaves only once that cycle is
  * done and the page underneath has finished loading.
  *
@@ -23,7 +23,7 @@ const SEEN_CLASS = "pc-loader-seen";
 export const LOADER_SEEN_SCRIPT = `try{if(sessionStorage.getItem("${STORAGE_KEY}"))document.documentElement.classList.add("${SEEN_CLASS}")}catch(e){}`;
 
 /** The cycle: which message (and its theme) is on screen in each phase. */
-const SEQUENCE = [0, 1, 0] as const;
+const SEQUENCE = [0, 1] as const;
 /** Time per phase: the 2400ms morph plus a moment to read the line (ms). */
 const PHASE = 3000;
 /** The bar fills over the whole cycle. */
