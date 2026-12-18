@@ -13,7 +13,7 @@ type JobHeroProps = {
   /** Uppercase chips above the title (employment type, location). */
   tags: string[];
   tagsLabel: string;
-  /** Set on colour-critical jobs: the "Normal Color Vision Required" badge after the tags. */
+  /** Set on colour-critical jobs: the "Normal Color Vision Required" label under the title. */
   colorVisionBadge?: string;
   image: string;
   links: { label: string; href: string }[];
@@ -69,7 +69,6 @@ export function JobHero({ title, summary, careersLabel, careersHref, department,
                     {tag}
                   </li>
                 ))}
-                {colorVisionBadge && <ColorVisionBadge label={colorVisionBadge} />}
               </ul>
             </StaggerItem>
             <StaggerItem>
@@ -77,6 +76,11 @@ export function JobHero({ title, summary, careersLabel, careersHref, department,
                 {title}
               </h1>
             </StaggerItem>
+            {colorVisionBadge && (
+              <StaggerItem>
+                <ColorVisionBadge label={colorVisionBadge} />
+              </StaggerItem>
+            )}
             <StaggerItem>
               <p className="max-w-[1280px] font-helixa-book text-lg leading-[1.6] text-hero-subtitle md:text-2xl md:leading-[38px]">{summary}</p>
             </StaggerItem>
