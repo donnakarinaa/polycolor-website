@@ -37,8 +37,8 @@ function scrollToSection(id: Section, reduce: boolean, done: () => void) {
 
 /**
  * Left column of a job posting: the "ON THIS PAGE" links and the HR card.
- * Sticky beside the content from tablet up; on phones it stacks above the
- * content as a two column grid, like the Figma mobile frame.
+ * Sticky beside the content from tablet up. On phones the links are hidden and
+ * the HR card moves below the content, under the application form.
  */
 export function JobSidebar({ dict }: { dict: Dict }) {
   const reduce = !!useReducedMotion();
@@ -69,12 +69,12 @@ export function JobSidebar({ dict }: { dict: Dict }) {
   }, []);
 
   return (
-    <aside className="flex flex-col gap-7 md:sticky md:top-[106px]">
-      <nav aria-labelledby="on-this-page" className="flex flex-col gap-4">
+    <aside className="order-last flex flex-col gap-7 md:sticky md:top-[106px] md:order-none">
+      <nav aria-labelledby="on-this-page" className="hidden flex-col gap-4 md:flex">
         <h2 id="on-this-page" className="font-black text-xl text-brand-700">
           {dict.onThisPage}
         </h2>
-        <ul className="grid grid-cols-2 md:grid-cols-1">
+        <ul className="flex flex-col">
           {jobSections.map((id) => {
             const current = active === id;
             return (

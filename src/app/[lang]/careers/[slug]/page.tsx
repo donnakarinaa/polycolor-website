@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ApplicationForm } from "@/components/careers/ApplicationForm";
+import { ColorVisionBadge } from "@/components/careers/ColorVisionBadge";
 import { JobHero } from "@/components/careers/JobHero";
 import { JobSidebar } from "@/components/careers/JobSidebar";
 import { Reveal } from "@/components/motion/Reveal";
@@ -72,7 +73,6 @@ export default async function JobPage({ params }: PageProps<"/[lang]/careers/[sl
         department={options.department[job.department]}
         tags={[options.employmentType[job.employmentType], job.location]}
         tagsLabel={t.jobTags}
-        colorVisionBadge={job.requiresNormalColorVision ? t.colorVisionBadge : undefined}
         image={jobHeroImage}
         links={[
           { label: t.applyNow, href: "#apply" },
@@ -106,9 +106,8 @@ export default async function JobPage({ params }: PageProps<"/[lang]/careers/[sl
           </ContentSection>
 
           <ContentSection id="requirements" title={t.sections.requirements}>
-            <BulletList
-              items={job.requiresNormalColorVision ? [...job.requirements, t.colorVisionRequirement] : job.requirements}
-            />
+            {job.requiresNormalColorVision && <ColorVisionBadge label={t.colorVisionBadge} />}
+            <BulletList items={job.requirements} />
           </ContentSection>
 
           <section id="apply" data-anchor tabIndex={-1} aria-labelledby="apply-title" className="flex flex-col gap-5 focus:outline-none">
