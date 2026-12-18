@@ -69,7 +69,7 @@ function JobCard({ job, lang, dict }: { job: Job; lang: Locale; dict: Dict }) {
           </p>
         </div>
         <h3 className="font-bold text-[28px] leading-[1.25] text-brand-700 md:text-4xl">{job.title}</h3>
-        {job.requiresNormalColorVision && <ColorVisionBadge label={dict.colorVisionBadge} />}
+        {job.requiresNormalColorVision && <ColorVisionBadge label={dict.colorVisionBadge} variant="outline" />}
       </div>
       <p className="text-xl text-black">{job.summary}</p>
       <div className="flex flex-wrap items-center justify-between gap-4">
