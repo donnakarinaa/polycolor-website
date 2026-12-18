@@ -49,10 +49,13 @@ export function Navbar({ lang, dict }: NavbarProps) {
   const inSection = (path: string) =>
     pathname === href(path) ? "page" : path !== routes.home && pathname.startsWith(`${href(path)}/`) ? "true" : undefined;
 
+  // "Our Products" has no page of its own: it only opens the list of product pages.
+  const productsSection = "/products";
+
   const items = [
     // Same order as the Figma navbar.
     { key: "home", label: nav.home, path: routes.home },
-    { key: "products", label: nav.products, path: routes.products, menu: true },
+    { key: "products", label: nav.products, path: productsSection, menu: true },
     { key: "about", label: nav.about, path: routes.about },
     { key: "contact", label: nav.contact, path: routes.contact },
     { key: "careers", label: nav.careers, path: routes.careers },
@@ -142,25 +145,17 @@ export function Navbar({ lang, dict }: NavbarProps) {
                 onMouseEnter={() => setProductsOpen(true)}
                 onMouseLeave={() => setProductsOpen(false)}
               >
-                <div className="flex items-center gap-1">
-                  <Link
-                    href={href(item.path)}
-                    aria-current={inSection(item.path)}
-                    className="whitespace-nowrap py-2 font-black text-base leading-[1.2] text-white"
-                  >
-                    <span className="link-underline">{item.label}</span>
-                  </Link>
-                  <button
-                    type="button"
-                    aria-expanded={productsOpen}
-                    aria-controls="products-menu"
-                    aria-label={nav.productsMenuToggle}
-                    onClick={() => setProductsOpen((v) => !v)}
-                    className="flex size-6 items-center justify-center rounded-xs"
-                  >
-                    <Chevron open={productsOpen} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  aria-expanded={productsOpen}
+                  aria-controls="products-menu"
+                  aria-current={inSection(item.path)}
+                  onClick={() => setProductsOpen((v) => !v)}
+                  className="flex items-center gap-1 whitespace-nowrap rounded-xs py-2 font-black text-base leading-[1.2] text-white"
+                >
+                  <span className="link-underline">{item.label}</span>
+                  <Chevron open={productsOpen} />
+                </button>
 
                 {/* pt-3 bridges the gap so the pointer can travel into the panel */}
                 <div
@@ -242,26 +237,18 @@ export function Navbar({ lang, dict }: NavbarProps) {
           {items.map((item) =>
             item.menu ? (
               <li key={item.key}>
-                <div className="flex items-center justify-between">
-                  <Link
-                    href={href(item.path)}
-                    aria-current={current(item.path)}
-                    onClick={closeMobile}
-                    className="py-3 font-black text-lg leading-[1.2] text-white"
-                  >
-                    <span className="link-underline">{item.label}</span>
-                  </Link>
-                  <button
-                    type="button"
-                    aria-expanded={mobileProductsOpen}
-                    aria-controls="mobile-products-menu"
-                    aria-label={nav.productsMenuToggle}
-                    onClick={() => setMobileProductsOpen((v) => !v)}
-                    className="flex size-11 items-center justify-center rounded-md"
-                  >
+                <button
+                  type="button"
+                  aria-expanded={mobileProductsOpen}
+                  aria-controls="mobile-products-menu"
+                  onClick={() => setMobileProductsOpen((v) => !v)}
+                  className="flex w-full items-center justify-between text-left font-black text-lg leading-[1.2] text-white"
+                >
+                  <span className="link-underline">{item.label}</span>
+                  <span className="flex size-11 items-center justify-center">
                     <Chevron open={mobileProductsOpen} />
-                  </button>
-                </div>
+                  </span>
+                </button>
                 <ul id="mobile-products-menu" hidden={!mobileProductsOpen} aria-label={nav.productsMenuLabel} className="mb-2 border-l-2 border-white/30 pl-4">
                   {subItems.map((sub) => (
                     <li key={sub.key}>

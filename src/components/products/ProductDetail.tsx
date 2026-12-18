@@ -13,7 +13,7 @@ export type ProductCopy = {
 };
 
 type ProductDetailProps = {
-  /** Section id, also the anchor target on /products (e.g. "polymaster"). */
+  /** Section id (e.g. "polymaster"). */
   id: string;
   name: string;
   /** 1-based position in the product line, shown as "( 1 )". */
@@ -21,9 +21,9 @@ type ProductDetailProps = {
   copy: ProductCopy;
   image: string;
   labels: Pick<Dictionary["productsPage"], "isoAlt" | "halalAlt">;
-  /** h1 on a product's own page, h2 when listed on /products. */
+  /** Heading level for the product name. */
   headingLevel?: "h1" | "h2";
-  /** Extra row under the lists, e.g. the enquire button on /products. */
+  /** Extra row under the lists. */
   footer?: ReactNode;
   preloadImage?: boolean;
 };
@@ -89,12 +89,12 @@ export function ProductDetail({
           <div className={`flex min-w-0 flex-col gap-6 ${hasApplications ? "lg:flex-1" : "w-full"}`}>
             <p className="text-lg leading-[30px] text-graphite md:text-xl md:leading-8">{copy.listIntro}</p>
             <ul
-              className="grid grid-cols-1 gap-y-3 sm:grid-flow-col sm:grid-cols-[repeat(2,max-content)] sm:gap-x-[42px] lg:grid-cols-[minmax(266px,max-content)_minmax(271px,max-content)]"
+              className="grid grid-flow-col grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-[repeat(2,max-content)] sm:gap-x-[42px] lg:grid-cols-[minmax(266px,max-content)_minmax(271px,max-content)]"
               style={{ gridTemplateRows: `repeat(${rows}, auto)` }}
             >
               {copy.list.map((item) => (
-                <li key={item} className="flex items-center gap-1">
-                  <Image src="/icons/chevron-right-navy.svg" alt="" width={24} height={24} unoptimized className="shrink-0" />
+                <li key={item} className="flex min-w-0 items-start gap-1 sm:items-center">
+                  <Image src="/icons/chevron-right-navy.svg" alt="" width={24} height={24} unoptimized className="mt-1 shrink-0 sm:mt-0" />
                   <span className="font-black text-lg leading-8 text-brand-600 md:text-xl lg:whitespace-nowrap">{item}</span>
                 </li>
               ))}

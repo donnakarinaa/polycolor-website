@@ -10,7 +10,7 @@ const tabKeys = ["vision", "mission", "coreValues"] as const;
 type TabKey = (typeof tabKeys)[number];
 
 /** Time each tab stays up while the section rotates on its own. */
-const ROTATION_DELAY = 15_000;
+const ROTATION_DELAY = 10_000;
 /** Cross-fade between panels. */
 const DISSOLVE = 300;
 
@@ -80,7 +80,7 @@ function PanelContent({ tab, dict }: { tab: TabKey; dict: Dict }) {
 
 /**
  * Vision / Mission / Core Values tabs (Figma "vision_mission_core_value").
- * Rotates to the next tab every 15 seconds while the section is on screen,
+ * Rotates to the next tab every 10 seconds while the section is on screen,
  * holding while the pointer is over it. Once the visitor picks a tab (click,
  * keyboard or focus) rotation stops for good and the chosen tab stays put.
  * With reduced motion it does not rotate. A WAI-ARIA tablist: arrows, Home and End move.
@@ -182,14 +182,14 @@ export function ValuesTabs({ id, dict }: { id: string; dict: Dict }) {
                     tabIndex={selected ? 0 : -1}
                     onClick={() => select(index)}
                     onKeyDown={(e) => onKeyDown(e, index)}
-                    className="relative min-h-11 px-1 pb-[14px] font-bold text-[clamp(14px,3.5vw,36px)] leading-[1.2] text-[#bfbfbf] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-(image:--gradient-purpose) after:opacity-0 after:transition-opacity after:duration-300 hover:text-brand-600 aria-selected:text-brand-600 aria-selected:after:opacity-100"
+                    className="relative min-h-11 px-1 pb-[14px] font-bold text-[clamp(14px,3.5vw,36px)] leading-[1.2] text-[#bfbfbf] transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-(image:--gradient-purpose) after:opacity-0 after:transition-opacity after:duration-300 hover:text-brand-600 aria-selected:text-brand-600 aria-selected:after:opacity-100"
                   >
                     {dict.tabs[key]}
-                    {/* Fills over 15 seconds while rotating; restarts whenever rotation resumes. */}
+                    {/* Fills over 10 seconds while rotating; restarts whenever rotation resumes. */}
                     {selected && running && (
                       <span
                         aria-hidden
-                        className="absolute inset-x-0 bottom-0 z-10 h-0.5 origin-left bg-brand-600/70 motion-reduce:hidden"
+                        className="absolute inset-x-0 bottom-0 z-10 h-[2px] origin-left bg-brand-600/70 motion-reduce:hidden"
                         style={{ animation: `purpose-progress ${ROTATION_DELAY}ms linear both` }}
                       />
                     )}

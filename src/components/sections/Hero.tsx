@@ -56,7 +56,7 @@ export function Hero({ lang, dict }: { lang: Locale; dict: Dictionary["hero"] })
             </StaggerItem>
           </div>
           <StaggerItem className="flex flex-wrap items-center gap-x-[42px] gap-y-4">
-            <HeroLink href={localeHref(lang, routes.products)} label={dict.products} icon="/icons/arrow-diagonal.svg" />
+            <HeroLink href={`${localeHref(lang, routes.home)}#products`} label={dict.products} icon="/icons/arrow-diagonal.svg" />
             <HeroLink
               href={COMPANY_PROFILE_PDF_URL}
               external

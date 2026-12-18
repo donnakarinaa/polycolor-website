@@ -4,6 +4,8 @@
     "description": "PT Polycolor Prima Perkasa is a leading Indonesian provider of vibrant, high quality plastic colorant solutions: masterbatch, powder colorants and plastic additives."
   },
   "common": {
+    "loading": "Loading Polycolor",
+    "loaderMessages": ["Commitment To Quality and Precision", "Integrity, Honesty and Reliability"],
     "skipToContent": "Skip to content",
     "homeLabel": "Polycolor home",
     "logoAlt": "Polycolor"
@@ -15,7 +17,6 @@
     "products": "Our Products",
     "careers": "Careers",
     "contact": "Contact Us",
-    "productsMenuToggle": "Show product pages",
     "productsMenuLabel": "Product pages",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -83,7 +84,6 @@
   "products": {
     "eyebrow": "OUR PRODUCTS",
     "title": "Three ways to bring color to life",
-    "viewAll": "View all products",
     "discoverMore": "Discover more",
     "discoverMoreLabel": "Discover more about {name}",
     "items": {
@@ -150,8 +150,6 @@
     }
   },
   "productsPage": {
-    "metaTitle": "Our Products | Polycolor",
-    "metaDescription": "Polymaster masterbatch, Polydry powder colorants and Polyadd plastic additives from PT Polycolor Prima Perkasa.",
     "heroEyebrow": "Our Products",
     "heroTitle": "Commitment To Quality and Precision",
     "heroSubtitle": "Quality is at the heart of everything we do at PT Polycolor Prima Perkasa.",
@@ -159,11 +157,8 @@
     "isoAlt": "ISO 9001:2015 certified",
     "halalAlt": "Halal Indonesia certified",
     "enquire": "Enquire about {name}",
-    "viewPage": "View {name} page",
     "ctaEyebrow": "LET’S TALK COLOR",
     "ctaButton": "Contact us",
-    "overviewCtaTitle": "Not sure which product fits your process?",
-    "overviewCtaDescription": "Tell us your resin and application and our R&D team will recommend the right solution.",
     "items": {
       "polymaster": {
         "metaDescription": "Polymaster masterbatch in round and cylindrical cuts for PP, PE, PC, ABS, PS, PET, NYLON and POM resin carriers.",
@@ -197,13 +192,13 @@
         "listIntro": "Below are the types of resin carrier that we can produce into powder :",
         "list": [
           "PP",
-          "PE",
           "PC",
           "ABS",
-          "PS",
+          "PE (LLDPE, LDPE, HDPE)",
           "PET",
           "NYLON",
-          "POM"
+          "POM",
+          "PS (HIPS, GPPS, AS, SAN)"
         ],
         "applicationsIntro": "Suitable for application such as :",
         "applications": [
@@ -366,11 +361,11 @@
           "label": "Founded in Indonesia"
         },
         {
-          "year": "2010",
+          "year": "2013",
           "label": "First facility expansion"
         },
         {
-          "year": "2026",
+          "year": "2027",
           "label": "Second expansion"
         }
       ]
@@ -449,7 +444,8 @@
       "wechatName": "WeChat",
       "wechatId": "ID: {id}",
       "phone": "Phone",
-      "callLabel": "Call {number}"
+      "callLabel": "Call {number}",
+      "or": "or"
     },
     "visit": {
       "title": "Plan your visit",

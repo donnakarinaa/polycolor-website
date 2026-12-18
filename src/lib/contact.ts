@@ -16,8 +16,8 @@ export const HR_EMAIL = "hr@polycolor.co.id";
 
 /** Office lines: `display` is what visitors read, `tel` is what their phone dials. */
 export const PHONE_NUMBERS = [
-  { display: "(021) 89840297", tel: "+622189840297" },
-  { display: "(021) 89840298", tel: "+622189840298" },
+  { display: "(021) 8984 0297", tel: "+622189840297" },
+  { display: "(021) 8984 0298", tel: "+622189840298" },
 ] as const;
 
 export const MAPS_URL =
