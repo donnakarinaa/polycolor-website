@@ -7,6 +7,10 @@ import { useEffect, useState, type CSSProperties } from "react";
  * a drifting blue/teal gradient that morphs between two brand states while the
  * taglines cross-fade under the logo and a thin bar fills.
  *
+ * It always plays one clean cycle, screen 1 → screen 2 → back to screen 1, each
+ * screen settling fully before the next morph, and leaves only once that cycle is
+ * done and the page underneath has finished loading.
+ *
  * It plays once per browser session. The markup is in the server HTML so it covers
  * the page from the first paint; LOADER_SEEN_SCRIPT (run in <head>) hides it before
  * paint on later page loads, refreshes and page changes in the same session.
@@ -18,8 +22,13 @@ const SEEN_CLASS = "pc-loader-seen";
 /** Inline <head> script: hide the loader before first paint once it has played this session. */
 export const LOADER_SEEN_SCRIPT = `try{if(sessionStorage.getItem("${STORAGE_KEY}"))document.documentElement.classList.add("${SEEN_CLASS}")}catch(e){}`;
 
-/** Time for the bar to fill, and the pauses around the exit (ms), as in the artifact. */
-const DURATION = 6000;
+/** The cycle: which message (and its theme) is on screen in each phase. */
+const SEQUENCE = [0, 1, 0] as const;
+/** Time per phase: the 2400ms morph plus a moment to read the line (ms). */
+const PHASE = 3000;
+/** The bar fills over the whole cycle. */
+const DURATION = PHASE * SEQUENCE.length;
+/** Pauses around the exit (ms), as in the artifact. */
 const HOLD_AFTER_COMPLETE = 500;
 const TEXT_OUT = 420;
 const TEXT_IN = 620;
@@ -76,37 +85,36 @@ export function LoadingScreen({ messages, label }: { messages: readonly string[]
   const [progress, setProgress] = useState(0);
   /** Message on screen, and the one fading out. */
   const [text, setText] = useState({ current: 0, leaving: -1, entered: false });
+  /** Cycle finished and the page has loaded: time to leave. */
+  const [ready, setReady] = useState(false);
   const [done, setDone] = useState(false);
 
-  const index = Math.min(messages.length - 1, Math.floor(progress * messages.length));
-  const theme = THEMES[index % THEMES.length];
+  const theme = THEMES[text.current % THEMES.length];
 
   // Decide once, on mount: skip if it has already played this session.
   useEffect(() => {
-    let seen = document.documentElement.classList.contains(SEEN_CLASS);
+    // The head script marks a session that has already seen it. (Only that class is
+    // checked, not sessionStorage, so a second mount in development replays rather than vanishing.)
+    if (document.documentElement.classList.contains(SEEN_CLASS)) return;
     try {
-      seen ||= sessionStorage.getItem(STORAGE_KEY) !== null;
       sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
       // Storage blocked: play it, it just may play again.
-    }
-    if (seen) {
-      // Hidden by CSS; make sure even if the head script could not run.
-      document.documentElement.classList.add(SEEN_CLASS);
-      return;
     }
 
     const timers: number[] = [];
     let frame = 0;
     let start = 0;
-    let shown = 0;
+    let shown: number = SEQUENCE[0];
     const tick = (now: number) => {
       start ||= now;
-      const t = Math.min(1, (now - start) / DURATION);
-      const p = ease(t);
-      setProgress(p);
+      const elapsed = now - start;
+      const t = Math.min(1, elapsed / DURATION);
+      setProgress(ease(t));
+      // Phase by time, so every screen gets the same time to settle.
+      const phase = Math.min(SEQUENCE.length - 1, Math.floor(elapsed / PHASE));
+      const next = Math.min(messages.length - 1, SEQUENCE[phase]);
       // Sequential text cross-fade: the old line leaves, then the new one comes in.
-      const next = Math.min(messages.length - 1, Math.floor(p * messages.length));
       if (next !== shown) {
         const leaving = shown;
         shown = next;
@@ -115,25 +123,34 @@ export function LoadingScreen({ messages, label }: { messages: readonly string[]
         timers.push(window.setTimeout(() => setText((v) => ({ ...v, leaving: -1 })), TEXT_OUT + 50));
       }
       if (t < 1) frame = requestAnimationFrame(tick);
+      else whenLoaded(() => setReady(true));
+    };
+    // Waits for the page's images, video posters and fonts before the exit.
+    const onLoad: Array<() => void> = [];
+    const whenLoaded = (fn: () => void) => {
+      if (document.readyState === "complete") return fn();
+      onLoad.push(fn);
+      window.addEventListener("load", fn, { once: true });
     };
     frame = requestAnimationFrame(tick);
     timers.push(window.setTimeout(() => setText((v) => ({ ...v, entered: true })), 50));
     return () => {
       cancelAnimationFrame(frame);
       timers.forEach(window.clearTimeout);
+      onLoad.forEach((fn) => window.removeEventListener("load", fn));
     };
   }, [messages.length]);
 
-  // Full: rest a moment, fade out, then leave the DOM.
+  // Cycle done and page loaded: rest a moment, fade out, then leave the DOM.
   useEffect(() => {
-    if (progress < 1) return;
+    if (!ready) return;
     const exit = window.setTimeout(() => setDone(true), HOLD_AFTER_COMPLETE + TEXT_IN);
     const remove = window.setTimeout(() => setShow(false), HOLD_AFTER_COMPLETE + TEXT_IN + EXIT);
     return () => {
       window.clearTimeout(exit);
       window.clearTimeout(remove);
     };
-  }, [progress]);
+  }, [ready]);
 
   if (!show) return null;
 
