@@ -69,6 +69,7 @@ function JobCard({ job, lang, dict }: { job: Job; lang: Locale; dict: Dict }) {
           </p>
         </div>
         <h3 className="font-bold text-[28px] leading-[1.25] text-brand-700 md:text-4xl">{job.title}</h3>
+        {job.requiresNormalColorVision && <ColorVisionBadge label={dict.colorVisionBadge} variant="outline" />}
       </div>
       <p className="text-xl text-black">{job.summary}</p>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -76,7 +77,6 @@ function JobCard({ job, lang, dict }: { job: Job; lang: Locale; dict: Dict }) {
           <Tag>{dict.options.employmentType[job.employmentType]}</Tag>
           <Tag>{dict.options.level[job.level]}</Tag>
           <Tag>{job.location}</Tag>
-          {job.requiresNormalColorVision && <ColorVisionBadge label={dict.colorVisionBadge} />}
         </ul>
         {/* The link's ::after covers the whole card, so the card is one big click target. */}
         <Link
