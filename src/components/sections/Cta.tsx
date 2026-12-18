@@ -48,19 +48,25 @@ export function Cta({ id = "cta-title", eyebrow, title, description, actions, ed
         </div>
 
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row md:flex-col lg:flex-row">
-          {actions.map((action) =>
-            action.variant === "secondary" ? (
-              <Link
+          {actions.map((action) => {
+            // External links (e.g. WhatsApp) open in a new tab instead of going through next/link.
+            const external = /^https?:\/\//.test(action.href);
+            const ActionLink = external ? "a" : Link;
+            const externalProps = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+            return action.variant === "secondary" ? (
+              <ActionLink
                 key={action.href}
                 href={action.href}
+                {...externalProps}
                 className={`${buttonBase} border border-white/80 text-white hover:-translate-y-0.5 hover:bg-white/10`}
               >
                 {action.label}
-              </Link>
+              </ActionLink>
             ) : (
-              <Link
+              <ActionLink
                 key={action.href}
                 href={action.href}
+                {...externalProps}
                 className={`${buttonBase} bg-white text-brand-600 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-8px_rgba(8,42,89,0.45)]`}
               >
                 {action.label}
@@ -72,9 +78,9 @@ export function Cta({ id = "cta-title", eyebrow, title, description, actions, ed
                   unoptimized
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
-              </Link>
-            ),
-          )}
+              </ActionLink>
+            );
+          })}
         </div>
       </Reveal>
     </section>

@@ -7,6 +7,7 @@ import { Cta } from "@/components/sections/Cta";
 import { PageHero } from "@/components/sections/PageHero";
 import { hasLocale, localeHref, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
+import { whatsappMessageUrl } from "@/lib/contact";
 import { heroVideos } from "@/lib/media";
 import { routes } from "@/lib/site";
 
@@ -41,7 +42,6 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
       <ContactForm dict={t.form} />
       <ChannelCards dict={t.channels} chat={dict.chat} />
       <VisitSection dict={t.visit} />
-      {/* On this page the CTA scrolls back up to the enquiry form. */}
       <Cta
         eyebrow={dict.cta.eyebrow}
         title={
@@ -51,7 +51,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             {dict.cta.headlineLine2}
           </>
         }
-        actions={[{ label: dict.cta.button, href: "#enquiry" }]}
+        actions={[{ label: dict.cta.button, href: whatsappMessageUrl() }]}
       />
     </>
   );

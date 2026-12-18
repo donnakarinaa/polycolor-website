@@ -4,9 +4,9 @@ import { Cta } from "@/components/sections/Cta";
 import { Hero } from "@/components/sections/Hero";
 import { MapSection } from "@/components/sections/MapSection";
 import { Products } from "@/components/sections/Products";
-import { hasLocale, localeHref } from "@/i18n/config";
+import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
-import { routes } from "@/lib/site";
+import { whatsappMessageUrl } from "@/lib/contact";
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -29,7 +29,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
             {dict.cta.headlineLine2}
           </>
         }
-        actions={[{ label: dict.cta.button, href: localeHref(lang, routes.contact) }]}
+        actions={[{ label: dict.cta.button, href: whatsappMessageUrl() }]}
       />
     </>
   );
