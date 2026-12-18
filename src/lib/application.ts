@@ -22,10 +22,11 @@ export const fileFields = ["resume", "photo", "portfolio", "certificate"] as con
 
 export type ApplicationTextField = (typeof textFields)[number];
 export type ApplicationFileField = (typeof fileFields)[number];
-export type ApplicationField = ApplicationTextField | ApplicationFileField | "consent";
+/** "colorVision" is the normal colour vision confirmation, only on jobs that require it. */
+export type ApplicationField = ApplicationTextField | ApplicationFileField | "colorVision" | "consent";
 
 /** Field order on the page, used to focus the first invalid field. */
-export const fieldOrder: ApplicationField[] = [...textFields, ...fileFields, "consent"];
+export const fieldOrder: ApplicationField[] = [...textFields, ...fileFields, "colorVision", "consent"];
 
 export const genders = ["male", "female"] as const;
 export const degrees = ["highSchool", "diploma", "bachelor", "master", "doctorate", "other"] as const;
@@ -71,7 +72,11 @@ function checkBirthdate(value: string): FieldError | undefined {
   return undefined;
 }
 
-export function validateApplication(data: FormData) {
+/**
+ * `requiresNormalColorVision` comes from the job (see src/content/jobs.ts), never from
+ * the submitted form: when set, the colour vision confirmation must be ticked.
+ */
+export function validateApplication(data: FormData, { requiresNormalColorVision }: { requiresNormalColorVision: boolean }) {
   const values = Object.fromEntries(textFields.map((key) => [key, text(data, key)])) as Record<ApplicationTextField, string>;
 
   const errors = compact<ApplicationField>({
@@ -87,8 +92,12 @@ export function validateApplication(data: FormData) {
     experience: oneOf(values.experience, experienceRanges, true),
     skills: checkText(values.skills, { required: true, max: 500 }),
     ...Object.fromEntries(fileFields.map((key) => [key, checkFile(data.get(key), fileRules[key].kind, fileRules[key].required)])),
+    colorVision: requiresNormalColorVision && !data.get("colorVision") ? "colorVision" : undefined,
     consent: data.get("consent") ? undefined : "consent",
   });
 
-  return { values, errors };
+  /** Sent with the application: true when the candidate ticked the confirmation. */
+  const normalColorVisionConfirmed = requiresNormalColorVision && Boolean(data.get("colorVision"));
+
+  return { values, errors, normalColorVisionConfirmed };
 }

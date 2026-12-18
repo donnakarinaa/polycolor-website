@@ -72,6 +72,7 @@ export default async function JobPage({ params }: PageProps<"/[lang]/careers/[sl
         department={options.department[job.department]}
         tags={[options.employmentType[job.employmentType], job.location]}
         tagsLabel={t.jobTags}
+        colorVisionBadge={job.requiresNormalColorVision ? t.colorVisionBadge : undefined}
         image={jobHeroImage}
         links={[
           { label: t.applyNow, href: "#apply" },
@@ -105,14 +106,23 @@ export default async function JobPage({ params }: PageProps<"/[lang]/careers/[sl
           </ContentSection>
 
           <ContentSection id="requirements" title={t.sections.requirements}>
-            <BulletList items={job.requirements} />
+            <BulletList
+              items={job.requiresNormalColorVision ? [...job.requirements, t.colorVisionRequirement] : job.requirements}
+            />
           </ContentSection>
 
           <section id="apply" data-anchor tabIndex={-1} aria-labelledby="apply-title" className="flex flex-col gap-5 focus:outline-none">
             <h2 id="apply-title" className="font-bold text-3xl leading-[1.33] text-brand-700 sm:text-4xl">
               {t.sections.apply}
             </h2>
-            <ApplicationForm lang={lang} jobSlug={job.slug} jobTitle={job.title} dict={t} formDict={dict.form} />
+            <ApplicationForm
+              lang={lang}
+              jobSlug={job.slug}
+              jobTitle={job.title}
+              requiresNormalColorVision={job.requiresNormalColorVision}
+              dict={t}
+              formDict={dict.form}
+            />
           </section>
         </div>
       </div>

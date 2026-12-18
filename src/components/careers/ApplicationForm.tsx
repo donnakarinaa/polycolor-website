@@ -41,6 +41,8 @@ type ApplicationFormProps = {
   lang: Locale;
   jobSlug: string;
   jobTitle: string;
+  /** Adds the required "normal colour vision" confirmation above the consent checkbox. */
+  requiresNormalColorVision: boolean;
   dict: Dict;
   formDict: FormDict;
 };
@@ -423,12 +425,13 @@ function UploadField({
   );
 }
 
-function ConsentField({ label, error }: { label: string; error?: string }) {
-  const id = fieldId("consent");
+/** A required checkbox: the consent at the end of the form, or the colour vision confirmation. */
+function ConsentField({ name = "consent", label, error }: { name?: "consent" | "colorVision"; label: string; error?: string }) {
+  const id = fieldId(name);
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="group flex cursor-pointer items-start gap-3">
-        <input id={id} type="checkbox" name="consent" value="yes" aria-required aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} className="peer sr-only" />
+        <input id={id} type="checkbox" name={name} value="yes" aria-required aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-error` : undefined} className="peer sr-only" />
         <span
           aria-hidden
           className={`mt-1.5 grid size-5 shrink-0 place-items-center rounded-[5px] border bg-white text-white shadow-[0_1px_2px_#0000000d] transition-[background-color,border-color,box-shadow] duration-200 group-hover:border-brand-500 peer-checked:border-brand-600 peer-checked:bg-brand-600 peer-focus-visible:ring-3 peer-focus-visible:ring-brand-600/25 [&>svg>path]:[stroke-dashoffset:16] peer-checked:[&>svg>path]:[stroke-dashoffset:0] ${
@@ -523,11 +526,12 @@ function Success({ lang, jobTitle, dict }: { lang: Locale; jobTitle: string; dic
 
 /**
  * Figma "Apply Now" form: personal data, education, professional background
- * with uploads, and the consent checkbox. Checks every field in the browser
+ * with uploads, the colour vision confirmation (only on jobs that require it)
+ * and the consent checkbox. Checks every field in the browser
  * first (files stay attached), then sends through the Server Action, which
  * checks again. Swaps to an animated "Application sent" state on success.
  */
-export function ApplicationForm({ lang, jobSlug, jobTitle, dict, formDict }: ApplicationFormProps) {
+export function ApplicationForm({ lang, jobSlug, jobTitle, requiresNormalColorVision, dict, formDict }: ApplicationFormProps) {
   const reduce = useReducedMotion();
   const [state, dispatch, pending] = useActionState(submitApplication, initialState);
   const [formKey, setFormKey] = useState(0);
@@ -563,7 +567,7 @@ export function ApplicationForm({ lang, jobSlug, jobTitle, dict, formDict }: App
     event.preventDefault();
     if (pending) return;
     const data = new FormData(event.currentTarget);
-    const result = validateApplication(data);
+    const result = validateApplication(data, { requiresNormalColorVision });
     setTried(true);
     const first = fieldOrder.find((key) => result.errors[key]);
     if (first) {
@@ -710,6 +714,9 @@ export function ApplicationForm({ lang, jobSlug, jobTitle, dict, formDict }: App
           </FormGroup>
 
           <div className="grid justify-items-start gap-6 p-4 pt-0 sm:p-6 sm:pt-0">
+            {requiresNormalColorVision && (
+              <ConsentField name="colorVision" label={f.colorVision} error={message("colorVision")} />
+            )}
             <ConsentField label={f.consent} error={message("consent")} />
 
             <AnimatePresence initial={false}>

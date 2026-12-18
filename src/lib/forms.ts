@@ -13,7 +13,8 @@ export type FieldError =
   | "fileSize"
   | "date"
   | "choice"
-  | "consent";
+  | "consent"
+  | "colorVision";
 
 export type FormState<F extends string> = {
   status: "idle" | "success" | "error";

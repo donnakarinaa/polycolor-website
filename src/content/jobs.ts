@@ -17,6 +17,12 @@ export type Job = {
   location: string;
   /** ISO date (YYYY-MM-DD) the posting went live. */
   postedAt: string;
+  /**
+   * Colour-critical role: candidates need normal colour vision (no colour blindness).
+   * Shows a badge on the job card and job page, adds a line to the requirements and a
+   * required confirmation to the application form. Defaults to false (later a CMS toggle).
+   */
+  requiresNormalColorVision: boolean;
   /** One or two sentences for the job card and search. */
   summary: string;
   overview: string[];
@@ -33,6 +39,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-26",
+    requiresNormalColorVision: false,
     summary:
       "Join us to for Finance & Tax Consultant staff. Requirements min. 3 years of experience working with tax, finance and accounting. Need to be able to speak fluent English & Bahasa.",
     overview: [
@@ -62,6 +69,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-22",
+    requiresNormalColorVision: true,
     summary: "Lead a production shift on our extrusion lines, balancing output, quality and safety for every masterbatch order.",
     overview: [
       "Lead a shift team on our extrusion and mixing lines. You plan the shift, keep the lines running smoothly and make sure every order is produced safely, on time and to specification.",
@@ -87,6 +95,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-20",
+    requiresNormalColorVision: true,
     summary: "Match customer target colors for masterbatch and powder formulations using spectrophotometric analysis.",
     overview: [
       "Join our R&D laboratory and turn customer color requests into precise, repeatable formulations. You will work closely with sales and production to take each new color from first request to approved sample.",
@@ -112,6 +121,7 @@ const en: Job[] = [
     employmentType: "contract",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-18",
+    requiresNormalColorVision: true,
     summary: "Test colorant samples, document results and help keep every batch within ISO 9001:2015 standards.",
     overview: [
       "As part of the Quality Control team, you make sure every Polycolor batch meets specification before it reaches our customers. This is a 12 month contract with the option to extend.",
@@ -137,6 +147,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Jakarta, Indonesia",
     postedAt: "2026-10-15",
+    requiresNormalColorVision: false,
     summary: "Build customer relationships and recommend the right color and additive solutions to plastic manufacturers.",
     overview: [
       "Represent Polycolor to plastic manufacturers across Indonesia. You will understand each customer’s process and connect them with the right Polymaster, Polydry or Polyadd solution.",
@@ -162,6 +173,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-12",
+    requiresNormalColorVision: true,
     summary: "Lead colorant and additive development projects from initial lab testing through to full scale production.",
     overview: [
       "Lead the team that creates Polycolor’s next generation of masterbatch, dry colorant and additive products, from customer brief to production ready formulation.",
@@ -187,6 +199,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-09",
+    requiresNormalColorVision: false,
     summary: "Support financial reporting, balance sheet reconciliations and month-end closing for our Cikarang operation.",
     overview: ["Keep Polycolor’s books accurate and up to date as part of a small, hands-on finance team."],
     responsibilities: [
@@ -210,6 +223,7 @@ const en: Job[] = [
     employmentType: "contract",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-06",
+    requiresNormalColorVision: false,
     summary: "Operate mixing and extrusion equipment and keep our manufacturing process running safely and smoothly.",
     overview: [
       "Work on our production floor operating mixers, extruders and pelletizers. Full training is provided. This is a 12 month contract with the option to extend.",
@@ -235,6 +249,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Cikarang, Indonesia",
     postedAt: "2026-10-02",
+    requiresNormalColorVision: false,
     summary: "Handle recruitment, onboarding, payroll inputs and employee relations for a growing manufacturing team.",
     overview: ["Be the go-to person for our people, supporting the whole employee journey from first interview to daily HR needs."],
     responsibilities: [
@@ -258,6 +273,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Cikarang, Indonesia",
     postedAt: "2026-09-28",
+    requiresNormalColorVision: false,
     summary: "Coordinate warehouse operations and deliveries so customers across Indonesia receive their orders on time.",
     overview: ["Lead our warehouse and delivery team and keep materials and finished goods moving efficiently."],
     responsibilities: [
@@ -281,6 +297,7 @@ const en: Job[] = [
     employmentType: "fullTime",
     location: "Jakarta, Indonesia",
     postedAt: "2026-09-24",
+    requiresNormalColorVision: false,
     summary: "Grow long term partnerships with our largest packaging and consumer goods customers.",
     overview: ["Own Polycolor’s most important customer relationships and turn them into long term partnerships."],
     responsibilities: [
@@ -304,6 +321,7 @@ const en: Job[] = [
     employmentType: "internship",
     location: "Cikarang, Indonesia",
     postedAt: "2026-09-20",
+    requiresNormalColorVision: false,
     summary: "Learn how our finance team handles reporting, documentation and day to day transactions in a six month internship.",
     overview: ["A six month internship in our finance team, with hands-on work across accounting, tax and reporting."],
     responsibilities: [
@@ -325,6 +343,7 @@ const en: Job[] = [
     employmentType: "internship",
     location: "Cikarang, Indonesia",
     postedAt: "2026-09-16",
+    requiresNormalColorVision: false,
     summary: "Support stock administration and shipment preparation in a six month internship with our logistics team.",
     overview: [
       "A six month internship in our warehouse and logistics team. Learn how materials and finished goods move through a manufacturing plant.",

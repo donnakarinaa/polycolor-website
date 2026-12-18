@@ -19,7 +19,9 @@ export async function submitApplication(prev: ApplicationState, data: FormData):
   const job = getJob(lang, text(data, "job"));
   if (!job) return { status: "error", attempt };
 
-  const { values, errors } = validateApplication(data);
+  const { values, errors, normalColorVisionConfirmed } = validateApplication(data, {
+    requiresNormalColorVision: job.requiresNormalColorVision,
+  });
   if (Object.keys(errors).length > 0) return { status: "error", errors, values, attempt };
 
   const files = Object.fromEntries(
@@ -38,6 +40,8 @@ export async function submitApplication(prev: ApplicationState, data: FormData):
       certificate: files.certificate,
       jobSlug: job.slug,
       jobTitle: job.title,
+      requiresNormalColorVision: job.requiresNormalColorVision,
+      normalColorVisionConfirmed,
       locale: lang,
     });
   } catch (error) {

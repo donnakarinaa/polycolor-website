@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { StaggerItem, StaggerOnLoad } from "@/components/motion/Stagger";
 import { AppLink as Link } from "@/components/ui/AppLink";
+import { ColorVisionBadge } from "./ColorVisionBadge";
 
 type JobHeroProps = {
   title: string;
@@ -12,6 +13,8 @@ type JobHeroProps = {
   /** Uppercase chips above the title (employment type, location). */
   tags: string[];
   tagsLabel: string;
+  /** Set on colour-critical jobs: the "Normal Color Vision Required" badge after the tags. */
+  colorVisionBadge?: string;
   image: string;
   links: { label: string; href: string }[];
 };
@@ -34,7 +37,7 @@ function Arrow() {
  * site's dark overlay, with the breadcrumb, tags, title, summary and two
  * in-page links.
  */
-export function JobHero({ title, summary, careersLabel, careersHref, department, tags, tagsLabel, image, links }: JobHeroProps) {
+export function JobHero({ title, summary, careersLabel, careersHref, department, tags, tagsLabel, colorVisionBadge, image, links }: JobHeroProps) {
   return (
     <section aria-labelledby="job-title" className="relative isolate overflow-hidden bg-ink">
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -66,6 +69,7 @@ export function JobHero({ title, summary, careersLabel, careersHref, department,
                     {tag}
                   </li>
                 ))}
+                {colorVisionBadge && <ColorVisionBadge label={colorVisionBadge} />}
               </ul>
             </StaggerItem>
             <StaggerItem>
