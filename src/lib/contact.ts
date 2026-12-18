@@ -28,6 +28,15 @@ export const MAPS_EMBED_URL =
   "https://maps.google.com/maps?q=PT%20Polycolor%20Prima%20Perkasa%2C%20Cikarang&ll=-6.2682666,107.1431579&z=16&output=embed";
 
 export const whatsappUrl = `https://wa.me/${WA_NUMBER}`;
+
+/** Default WhatsApp greeting used by the "Contact us" CTA buttons. */
+export const WA_DEFAULT_MESSAGE = "Hi, Polycolor! Saya ingin bertanya mengenai...";
+/** WhatsApp greeting for a product page, e.g. "...mengenai produk POLYMASTER". */
+export const waProductMessage = (productName: string) =>
+  `Hi, Polycolor! Saya ingin bertanya mengenai produk ${productName.toUpperCase()}`;
+/** WhatsApp chat link with a pre-filled message. */
+export const whatsappMessageUrl = (message: string = WA_DEFAULT_MESSAGE) =>
+  `${whatsappUrl}?text=${encodeURIComponent(message)}`;
 export const emailUrl = `mailto:${CONTACT_EMAIL}`;
 export const hrEmailUrl = `mailto:${HR_EMAIL}`;
 export const telUrl = (tel: string) => `tel:${tel}`;

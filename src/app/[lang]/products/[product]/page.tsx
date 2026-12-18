@@ -3,10 +3,11 @@ import { notFound } from "next/navigation";
 import { ProductDetail } from "@/components/products/ProductDetail";
 import { ProductsHero } from "@/components/products/ProductsHero";
 import { Cta } from "@/components/sections/Cta";
-import { hasLocale, localeHref } from "@/i18n/config";
+import { hasLocale } from "@/i18n/config";
 import { format, getDictionary } from "@/i18n/getDictionary";
+import { waProductMessage, whatsappMessageUrl } from "@/lib/contact";
 import { productImages } from "@/lib/media";
-import { enquireHref, isProductKey, productKeys } from "@/lib/site";
+import { isProductKey, productKeys } from "@/lib/site";
 
 /** /products/polymaster, /products/polydry and /products/polyadd. */
 export function generateStaticParams() {
@@ -43,7 +44,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
       <Cta
         eyebrow={t.ctaEyebrow}
         title={format(t.enquire, { name: name.toUpperCase() })}
-        actions={[{ label: t.ctaButton, href: localeHref(lang, enquireHref(product)) }]}
+        actions={[{ label: t.ctaButton, href: whatsappMessageUrl(waProductMessage(name)) }]}
       />
     </>
   );
