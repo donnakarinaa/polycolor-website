@@ -143,6 +143,7 @@
       "fileRequired": "Please attach this file.",
       "fileSize": "The file must be 5 MB or smaller.",
       "consent": "Please agree before submitting.",
+      "colorVision": "Please confirm that you have normal color vision.",
       "filePdf": "Upload a PDF file.",
       "fileImage": "Upload a PNG or JPG image.",
       "date": "Enter a valid date of birth.",
@@ -486,6 +487,7 @@
     "showingOne": "Showing 1 of 1 opening",
     "datePosted": "Date Posted:",
     "jobTags": "Job details",
+    "colorVisionBadge": "Normal Color Vision Required",
     "viewDetails": "View Details",
     "viewDetailsLabel": "View details: {title}",
     "noResultsTitle": "No matching openings",
@@ -518,8 +520,10 @@
     }
   },
   "jobPage": {
+    "colorVisionRequirement": "Normal color vision required (no color blindness).",
     "breadcrumb": "Careers",
     "jobTags": "Job details",
+    "colorVisionBadge": "Normal Color Vision Required",
     "applyNow": "Apply Now",
     "viewDetails": "View Details",
     "onThisPage": "ON THIS PAGE",
@@ -626,6 +630,7 @@
         "label": "Certificate (if any)",
         "hint": "Upload certificate (PDF) max 5 MB"
       },
+      "colorVision": "I confirm that I have normal color vision (no color blindness) as required for this position.",
       "consent": "By submitting, you agree that we may process your data for recruitment purposes."
     },
     "upload": {

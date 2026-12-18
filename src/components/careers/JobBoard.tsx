@@ -9,6 +9,7 @@ import { localeHref, type Locale } from "@/i18n/config";
 import { format, type Dictionary } from "@/i18n/getDictionary";
 import { MOTION_DURATION, MOTION_EASE } from "@/lib/motion";
 import { routes } from "@/lib/site";
+import { ColorVisionBadge } from "./ColorVisionBadge";
 
 type Dict = Dictionary["careersPage"];
 type FilterKey = "employmentType" | "department" | "level";
@@ -75,6 +76,7 @@ function JobCard({ job, lang, dict }: { job: Job; lang: Locale; dict: Dict }) {
           <Tag>{dict.options.employmentType[job.employmentType]}</Tag>
           <Tag>{dict.options.level[job.level]}</Tag>
           <Tag>{job.location}</Tag>
+          {job.requiresNormalColorVision && <ColorVisionBadge label={dict.colorVisionBadge} />}
         </ul>
         {/* The link's ::after covers the whole card, so the card is one big click target. */}
         <Link
