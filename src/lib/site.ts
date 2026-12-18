@@ -5,7 +5,6 @@
 export const routes = {
   home: "/",
   about: "/about-us",
-  products: "/products",
   polymaster: "/products/polymaster",
   polydry: "/products/polydry",
   polyadd: "/products/polyadd",

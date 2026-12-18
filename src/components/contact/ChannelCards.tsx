@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { WeChatPopover } from "@/components/layout/WeChatPopover";
 import { Reveal } from "@/components/motion/Reveal";
 import { StaggerInView, StaggerItem } from "@/components/motion/Stagger";
@@ -120,16 +120,18 @@ export function ChannelCards({ dict, chat }: Props) {
 
         <Card icon="phone" title={dict.phone}>
           {/* Two separate tel: links with full-size tap targets, so either line can be called. */}
-          {PHONE_NUMBERS.map((phone) => (
-            <a
-              key={phone.tel}
-              href={telUrl(phone.tel)}
-              aria-label={format(dict.callLabel, { number: phone.display })}
-              className={`${actionLink} whitespace-nowrap max-sm:text-[15px]`}
-            >
-              <span className={actionLabel}>{phone.display}</span>
-              <Arrow className="max-sm:hidden" />
-            </a>
+          {PHONE_NUMBERS.map((phone, i) => (
+            <Fragment key={phone.tel}>
+              {i > 0 && <span className="font-helixa-book text-base text-slate">{dict.or}</span>}
+              <a
+                href={telUrl(phone.tel)}
+                aria-label={format(dict.callLabel, { number: phone.display })}
+                className={`${actionLink} whitespace-nowrap max-sm:text-[15px]`}
+              >
+                <span className={actionLabel}>{phone.display}</span>
+                <Arrow className="max-sm:hidden" />
+              </a>
+            </Fragment>
           ))}
         </Card>
       </StaggerInView>

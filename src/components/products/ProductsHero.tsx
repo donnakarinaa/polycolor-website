@@ -8,8 +8,8 @@ import { productKeys, routes, type ProductKey } from "@/lib/site";
 type ProductsHeroProps = {
   lang: Locale;
   dict: Dictionary;
-  /** Set on a product's own page: tabs link to the sibling pages. Unset on /products: tabs jump to sections. */
-  activeProduct?: ProductKey;
+  /** The product whose page this is; the tabs link to the sibling pages. */
+  activeProduct: ProductKey;
 };
 
 /** Figma product hero with the POLYMASTER ( 1 ) / POLYDRY ( 2 ) / POLYADD ( 3 ) row along its bottom edge. */
@@ -18,7 +18,7 @@ export function ProductsHero({ lang, dict, activeProduct }: ProductsHeroProps) {
   const items = productKeys.map((key) => ({
     key,
     label: dict.productNames[key].name,
-    href: activeProduct ? localeHref(lang, routes[key]) : `#${key}`,
+    href: localeHref(lang, routes[key]),
   }));
 
   return (
@@ -32,7 +32,7 @@ export function ProductsHero({ lang, dict, activeProduct }: ProductsHeroProps) {
         <SectionTabs
           label={t.tabsLabel}
           items={items}
-          mode={activeProduct ? "page" : "anchor"}
+          mode="page"
           activeKey={activeProduct}
         />
       }

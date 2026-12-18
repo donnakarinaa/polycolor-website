@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { FloatingChat } from "@/components/layout/FloatingChat";
 import { Footer } from "@/components/layout/Footer";
+import { LOADER_SEEN_SCRIPT, LoadingScreen } from "@/components/layout/LoadingScreen";
 import { Navbar } from "@/components/layout/Navbar";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -57,8 +58,16 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
 
   // Header, footer and the floating WhatsApp / WeChat widget are shared by every page.
   return (
-    <html lang={lang} className={`${helixa.variable} ${helixaBook.variable} ${inter.variable}`}>
+    // suppressHydrationWarning: the head script may add the "loader seen" class before React loads.
+    <html lang={lang} className={`${helixa.variable} ${helixaBook.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LOADER_SEEN_SCRIPT }} />
+        <noscript>
+          <style>{".pc-loader{display:none}"}</style>
+        </noscript>
+      </head>
       <body>
+        <LoadingScreen messages={dict.common.loaderMessages} label={dict.common.loading} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-brand-700"

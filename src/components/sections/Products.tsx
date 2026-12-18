@@ -1,5 +1,3 @@
-import Image from "next/image";
-import { AppLink as Link } from "@/components/ui/AppLink";
 import { Reveal } from "@/components/motion/Reveal";
 import { ProductCard, type ProductImage } from "@/components/ui/ProductCard";
 import { localeHref, type Locale } from "@/i18n/config";
@@ -37,8 +35,6 @@ type ProductsProps = {
 };
 
 export function Products({ lang, dict, names }: ProductsProps) {
-  const productsHref = localeHref(lang, routes.products);
-
   return (
     <section id="products" aria-labelledby="products-title" className="bg-surface">
       <div className="mx-auto flex max-w-frame flex-col gap-10 px-5 py-16 md:px-10 lg:gap-[72px] lg:px-20 lg:py-[100px]">
@@ -49,20 +45,6 @@ export function Products({ lang, dict, names }: ProductsProps) {
               {dict.title}
             </h2>
           </div>
-          <Link
-            href={productsHref}
-            className="group flex shrink-0 items-center gap-1 font-bold text-xl text-brand-600"
-          >
-            <span className="link-underline">{dict.viewAll}</span>
-            <Image
-              src="/icons/chevron-diagonal-32.svg"
-              alt=""
-              width={32}
-              height={32}
-              unoptimized
-              className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-            />
-          </Link>
         </Reveal>
 
         <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-[25px]">

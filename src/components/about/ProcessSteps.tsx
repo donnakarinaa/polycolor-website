@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { format, type Dictionary } from "@/i18n/getDictionary";
@@ -16,6 +16,9 @@ const artwork = [
   { width: 76, height: 73, angle: 242.3 },
   { width: 74, height: 73, angle: 243.97 },
 ];
+
+/** Time each step stays open while the steps play on their own. */
+const AUTOPLAY_DELAY = 5_000;
 
 function StepArtwork({ index }: { index: number }) {
   const art = artwork[index];
@@ -40,12 +43,53 @@ function StepArtwork({ index }: { index: number }) {
  * that step's details. Desktop (container 850px and up): gradient rails that
  * widen into a white card. Narrower: a stack of gradient bars that open like
  * an accordion. Arrow keys, Home and End move between steps.
+ * While the steps are on screen the next one opens every 5 seconds (held while
+ * the mouse is over them); once the visitor clicks a step, autoplay stops for good.
+ * With reduced motion it does not autoplay.
  */
 export function ProcessSteps({ id, dict }: { id: string; dict: Dictionary["aboutPage"]["process"] }) {
   const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [inView, setInView] = useState(false);
   const buttons = useRef<Array<HTMLButtonElement | null>>([]);
+  const list = useRef<HTMLOListElement>(null);
   const base = useId();
   const count = dict.steps.length;
+
+  // Reduced motion: no autoplay.
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (query.matches) setPlaying(false);
+    };
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
+  // Only count down while the steps are on screen, so visitors arrive on step 01.
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.35 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const running = playing && inView && !hovered;
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => setActive((a) => (a + 1) % count), AUTOPLAY_DELAY);
+    return () => window.clearTimeout(timer);
+  }, [running, active, count]);
+
+  /** A manual choice: open this step and stop autoplay. */
+  function select(index: number) {
+    setPlaying(false);
+    setActive(index);
+  }
 
   function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const next =
@@ -67,7 +111,14 @@ export function ProcessSteps({ id, dict }: { id: string; dict: Dictionary["about
         </Reveal>
 
         <Reveal className="@container w-full">
-          <ol className="flex flex-col gap-2 [--gap:8px] [--inset:20px] [--number-top:12px] @min-[850px]:flex-row @min-[850px]:[--inset:clamp(24px,3.125cqw,40px)] @min-[850px]:[--number-top:40px] @min-[850px]:[--rail:clamp(52px,5.84cqw,74.833px)] @min-[850px]:[--panel:calc(100cqw-6*var(--rail)-6*var(--gap))]">
+          <ol
+            ref={list}
+            onPointerEnter={(e) => {
+              if (e.pointerType === "mouse") setHovered(true);
+            }}
+            onPointerLeave={() => setHovered(false)}
+            className="flex flex-col gap-2 [--gap:8px] [--inset:20px] [--number-top:12px] @min-[850px]:flex-row @min-[850px]:[--inset:clamp(24px,3.125cqw,40px)] @min-[850px]:[--number-top:40px] @min-[850px]:[--rail:clamp(52px,5.84cqw,74.833px)] @min-[850px]:[--panel:calc(100cqw-6*var(--rail)-6*var(--gap))]"
+          >
             {dict.steps.map((step, index) => {
               const open = active === index;
               const number = String(index + 1).padStart(2, "0");
@@ -100,7 +151,7 @@ export function ProcessSteps({ id, dict }: { id: string; dict: Dictionary["about
                     aria-label={format(dict.stepLabel, { number, title: step.title })}
                     aria-controls={panelId}
                     aria-expanded={open}
-                    onClick={() => setActive(index)}
+                    onClick={() => select(index)}
                     onKeyDown={(e) => moveFocus(e, index)}
                     className="absolute inset-x-0 top-0 z-10 h-full cursor-pointer rounded-[inherit] text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white aria-expanded:h-[54px] aria-expanded:cursor-default aria-expanded:focus-visible:outline-brand-700 @min-[850px]:aria-expanded:h-[88px]"
                   >

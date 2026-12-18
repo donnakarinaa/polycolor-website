@@ -11,8 +11,8 @@ type Dict = Dictionary["aboutPage"]["why"];
 /** Photo per card, how much of the card it covers, and its zoom (Figma crops). */
 const photos = [
   { src: "/images/about/why-color.jpg", box: "h-[85%]", zoom: 1, origin: "50% 50%" },
-  { src: "/images/about/why-expertise.jpg", box: "h-full", zoom: 1.05, origin: "60% 30%" },
-  { src: "/images/about/why-partnership.jpg", box: "h-full", zoom: 1.5, origin: "50% 30%" },
+  { src: "/images/about/why-expertise.jpg", box: "h-full", zoom: 1, origin: "50% 30%" },
+  { src: "/images/about/why-partnership.jpg", box: "h-full", zoom: 1, origin: "50% 40%" },
 ];
 
 function BenefitCard({ item, index }: { item: Dict["items"][number]; index: number }) {
